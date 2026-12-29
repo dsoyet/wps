@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$Installer,
     [string]$Source,
+    [switch]$WithoutLearningTips,
     [string]$Archive="$PSScriptRoot\..\dist\portable-candidate.zip"
 )
 $ErrorActionPreference='Stop'
@@ -23,6 +24,11 @@ foreach ($row in ($csv | ConvertFrom-Csv)) {
     $bytes+=[long]$row.bytes
 }
 if ($files.Count -ne $profile.files -or $bytes -ne $profile.bytes) {throw 'Unexpected closure'}
+if ($WithoutLearningTips) {
+    $tips=@($files.Keys | Where-Object { $_.StartsWith('office6/addons/klearningtips/') })
+    if ($tips.Count -ne 4) {throw 'Unexpected learning tips manifest'}
+    foreach ($entry in $tips) {$files.Remove($entry)}
+}
 $launcher="$PSScriptRoot\start-editor.ps1"
 $files.Add('start-editor.ps1',(Get-FileHash -LiteralPath $launcher).Hash)
 $target=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Archive)

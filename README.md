@@ -1,5 +1,29 @@
 # WPS International 12.2.0.23196 离线实验
 
+## 第七轮　普通用户免安装候选（仅 Win11 实验）
+
+**严格 Portable 未通过。** [专项检测 P01–P08](reports/portable-detection.md) · [网络归因](research/m20.md) · [构建清单与路径](research/m21.md) · [复验与盲区](reports/m22.md)
+
+[portable-candidate](profiles/portable-candidate.json) 独立于已安装的 minimal-local-v2。干净 Windows 11 Enterprise 26300.9457 上，普通用户可直接运行 Writer、Spreadsheets、Presentation，完成六格式编辑保存、打印和 Writer 本地导出。依赖 Windows 的 x86 支持、字体及打印功能。无需在目标上安装 WPS、注册 COM 或设置默认关联。换用未运行的副本到另一干净用户和含空格路径仍可启动。使用 Ctrl+N / Ctrl+O 或直接传入本地文档。
+
+- 构建仅在专用构建环境使用自己持有的锁定原包及已验证的 Win11 M19 版本目录。命令核验签名和清单，已存在的 ZIP 仅复验，不覆盖。只传递全新本地归档，不携带账户、授权或同意状态，不分发厂商程序。
+- 目标以普通用户解压到空目录。下例在首次启动时显式写入三个持久 HKCU 设置，其他同用户安装也可能读到，**不要在已有 WPS 的主机或用户上试用**。首次隐私、授权界面按原厂流程操作。实验未同意设置默认应用。未经三键配置的独立实验出现了提权请求、插件回补和后台驻留。
+- 加三键后仍见域配置和学习帮助外联，包括隐私选择前的连接。存在注册表、缓存、日志与备份外写。观察期未见 WPS 服务、任务或退出后 WPS 进程，但无法证明从未尝试注册，打印后系统辅助进程仍在。不要依赖删除程序目录恢复用户状态。回退实验请使用未运行的只读父盘新建覆盖盘，已安装版仍按原 restore 流程处理。
+
+```powershell
+# Build guest, from this repository
+$src = "$env:LOCALAPPDATA\Kingsoft\WPS Office\12.2.0.23196"
+task portable -- -Installer C:\Lab\WPSOffice_23196.exe -Source "$src"
+# Clean target, after copying dist/portable-candidate.zip
+$dest = "$env:USERPROFILE\Portable Experiment"
+Expand-Archive .\portable-candidate.zip -DestinationPath $dest
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "$dest\start-editor.ps1" wps -LocalSettings
+```
+
+可用 et、wpp 替换 wps，编辑器名后可传入文档绝对路径。另有仅短测的构建参数 `-WithoutLearningTips -Archive dist/tips-test.zip`，隔离 Writer 学习提示仍不能禁止表格帮助或共享域请求。默认构建保留完整验收树。专用客体用 `task detect` 或原生脚本分阶段记录，再在 CS64 运行 `task evidence` 和 `task test -- dist/run22 --gui`，参数及前置见 [M22](reports/m22.md)。
+
+## 已安装版实验
+
 本轮支持下表注明的两套专用 x64 实验客体。固定版本也会冻结安全修复，请仅打开可信文档。宿主机不要运行安装和裁剪。详见[原版](reports/baseline.md)、[组件](research/components.md)、[实验](research/experiments.md)。
 
 第六轮 [minimal-local-v2](profiles/minimal-local-v2.json) 适用于全新安装。见 [M17 原厂新建](research/m17.md)、[M18 剩余依赖和数据事件](research/m18.md)、[M19 部署](research/m19.md) 和[双系统验收](reports/m19.md)。**请用第二行工具栏的空白纸张和文件夹，或 Ctrl+N / Ctrl+O**。标题栏 Home 与 + New 仍是失效入口。未在宿主机现有安装部署。

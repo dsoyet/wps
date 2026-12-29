@@ -1,4 +1,5 @@
-﻿$ErrorActionPreference='Stop'
+﻿param([string]$Candidate)
+$ErrorActionPreference='Stop'
 if ($env:COMPUTERNAME -ne 'WPS-LAB' -or !(Get-Process -Id $PID).SessionId -or !(Test-Path "$PSScriptRoot\lab.pub")) {throw 'Wrong session'}
 Set-Location $PSScriptRoot
 Add-Type -AssemblyName System.Windows.Forms
@@ -68,7 +69,14 @@ while ((Get-Date) -lt $until) {
                     if ($value -notmatch '^[a-z0-9-]+\.(docx?|xlsx?|pptx?)$') {throw 'Unexpected document'}
                     Start-Process explorer.exe -ArgumentList "/select,$PSScriptRoot\$value"
                 }
-                open {Start-Process -FilePath $value}
+                open {
+                    if (!$Candidate) {Start-Process -FilePath $value}
+                    else {
+                        if ($value -notmatch '^[a-z0-9-]+\.(docx?|xlsx?|pptx?)$') {throw 'Unexpected document'}
+                        $app=switch -Regex ($value) { '\.docx?$' {'wps'} '\.xlsx?$' {'et'} '\.pptx?$' {'wpp'} }
+                        & "$Candidate\start-editor.ps1" $app "$PSScriptRoot\$value" -LocalSettings
+                    }
+                }
                 shot {
                     $screen=[Windows.Forms.Screen]::PrimaryScreen.Bounds
                     $bmp=New-Object Drawing.Bitmap($screen.Width,$screen.Height)

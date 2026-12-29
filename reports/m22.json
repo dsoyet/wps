@@ -1,0 +1,595 @@
+{
+  "version": "12.2.0.23196",
+  "build": "26300.9457",
+  "archiveSHA256": "2F3C024B2A11982F5613B0E6395D6C066E513A52743C721331589E48CACE2493",
+  "integrity": "Medium / S-1-16-8192",
+  "verdict": {
+    "P01": "fail",
+    "P02": "partial",
+    "P03": "partial",
+    "P04": "partial",
+    "P05": "pass",
+    "P06": "fail",
+    "P07": "pass",
+    "P08": "pass"
+  },
+  "windows": {
+    "events": {
+      "etl": "7e5b5eb0136b8acbcdd4a60d0d0d3c4b5d4c72d12fec854285f993ef6d090ae9",
+      "pcap": "ffc752ee3debdc01a3de4f1199fa8cff9f0bacb072e260ce4054ce95523b6e5f",
+      "loss": [
+        0,
+        0
+      ],
+      "probesMatched": true,
+      "clockOffsetsSeconds": [
+        57600.53221607208,
+        57600.53245782852
+      ],
+      "flows": {
+        "tcp 156.227.14.33 55351/443": {
+          "etw12": 1,
+          "pid": "7804",
+          "firstETW": 1798607349.373117,
+          "etw10": 3,
+          "outPackets": 30,
+          "syn": 1,
+          "synTime": 1798549748.842129,
+          "inPackets": 55,
+          "synAck": 1,
+          "sni": "cloud.wpscdn.com",
+          "serverHello": 1,
+          "deltaSeconds": 0.00123
+        },
+        "tcp 110.238.109.205 55354/443": {
+          "etw12": 1,
+          "pid": "9760",
+          "firstETW": 1798607390.322657,
+          "etw10": 3,
+          "outPackets": 15,
+          "syn": 1,
+          "synTime": 1798549789.790209,
+          "inPackets": 45,
+          "synAck": 1,
+          "sni": "api-academy.wps.com",
+          "serverHello": 1,
+          "deltaSeconds": -0.00023
+        },
+        "tcp 110.238.109.205 50312/443": {
+          "etw12": 1,
+          "pid": "1576",
+          "firstETW": 1798607431.789047,
+          "etw10": 3,
+          "outPackets": 20,
+          "syn": 1,
+          "synTime": 1798549831.255256,
+          "inPackets": 54,
+          "synAck": 1,
+          "sni": "api-academy.wps.com",
+          "serverHello": 1,
+          "deltaSeconds": -0.00157
+        }
+      },
+      "otherFlows": 166,
+      "unmatchedFlows": 6,
+      "events": {
+        "start": 42,
+        "module": 4355,
+        "registry": 5866,
+        "create": 354,
+        "write": 5328,
+        "dns": 12,
+        "afd": 6,
+        "tcp": 12,
+        "stop": 41
+      },
+      "background": {
+        "task": 118,
+        "service": 113
+      },
+      "unresolvedWrites": 484,
+      "dns3008": {
+        "87": 3,
+        "0": 3
+      },
+      "AFD": {
+        "1018": 3,
+        "1017": 3
+      },
+      "modules": {
+        "wps.exe": 220,
+        "splwow64.exe": 65,
+        "et.exe": 199,
+        "wpp.exe": 219
+      },
+      "activeAtEnd": {
+        "5024": "splwow64.exe"
+      },
+      "servicesKeyDenied": 30,
+      "phases": {
+        "run-begin": {
+          "utc": "2026-12-30T05:08:07.3323371Z",
+          "tcp443": true,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 0,
+          "files": 0,
+          "vendorFiles": 0,
+          "vendorBytes": 0,
+          "vendorValues": 0,
+          "run": [],
+          "startup": [],
+          "processes": [],
+          "services": [],
+          "tasks": []
+        },
+        "copy-snapshot": {
+          "utc": "2026-12-30T05:08:41.2957919Z",
+          "tcp443": null,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 488189428,
+          "files": 2121,
+          "vendorFiles": 0,
+          "vendorBytes": 0,
+          "vendorValues": 0,
+          "run": [],
+          "startup": [],
+          "processes": [],
+          "services": [],
+          "tasks": [],
+          "changed": []
+        },
+        "exit-snapshot": {
+          "utc": "2026-12-30T05:14:27.5193261Z",
+          "tcp443": null,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 488189428,
+          "files": 2121,
+          "vendorFiles": 46,
+          "vendorBytes": 83024302,
+          "vendorValues": 1124,
+          "run": [],
+          "startup": [],
+          "processes": [],
+          "services": [],
+          "tasks": [],
+          "changed": []
+        },
+        "wait-snapshot": {
+          "utc": "2026-12-30T05:15:02.9908598Z",
+          "tcp443": null,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 488189428,
+          "files": 2121,
+          "vendorFiles": 48,
+          "vendorBytes": 87133371,
+          "vendorValues": 1125,
+          "run": [],
+          "startup": [],
+          "processes": [
+            "8752"
+          ],
+          "services": [],
+          "tasks": [],
+          "changed": []
+        },
+        "run-end": {
+          "utc": "2026-12-30T05:15:54.3003033Z",
+          "tcp443": true,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 488189428,
+          "files": 2121,
+          "vendorFiles": 52,
+          "vendorBytes": 83338609,
+          "vendorValues": 1123,
+          "run": [],
+          "startup": [],
+          "processes": [],
+          "services": [],
+          "tasks": [],
+          "changed": []
+        }
+      },
+      "user": "Reader",
+      "lastEditorExit": "2026-12-30T05:15:18.747+00:00",
+      "writes": [
+        [
+          "2026-12-30T05:09:10.919+00:00",
+          "7804",
+          "domain_85089cf25fd708beaadf52f039aac2fe.cfg",
+          "45952"
+        ],
+        [
+          "2026-12-30T05:09:52.734+00:00",
+          "9760",
+          "wps_learningtips.dat",
+          "44462"
+        ],
+        [
+          "2026-12-30T05:10:33.953+00:00",
+          "1576",
+          "help.dat",
+          "56964"
+        ]
+      ]
+    },
+    "post": {
+      "etl": "6ec08fcd986834ee8b2ca864620ef11decb3397d078597569a50426e30804f4c",
+      "pcap": "7e8e1c4f050164bb2cb1fdbec4741c6f3b54432e3201b4145137a7682056e06f",
+      "loss": [
+        0,
+        0
+      ],
+      "probesMatched": true,
+      "clockOffsetsSeconds": [
+        57599.47163319588,
+        57599.4722571373
+      ],
+      "flows": {},
+      "otherFlows": 9,
+      "unmatchedFlows": 0,
+      "events": {
+        "start": 8,
+        "module": 822,
+        "registry": 808,
+        "create": 25,
+        "write": 120,
+        "stop": 8
+      },
+      "background": {
+        "task": 104,
+        "service": 332
+      },
+      "unresolvedWrites": 49,
+      "dns3008": {},
+      "AFD": {},
+      "modules": {
+        "wps.exe": 141,
+        "et.exe": 127,
+        "wpp.exe": 141
+      },
+      "activeAtEnd": {},
+      "servicesKeyDenied": 8,
+      "phases": {
+        "run-begin": {
+          "utc": "2026-12-30T05:17:42.9717575Z",
+          "tcp443": true,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 488189428,
+          "files": 2121,
+          "vendorFiles": 52,
+          "vendorBytes": 83338609,
+          "vendorValues": 1123,
+          "run": [],
+          "startup": [],
+          "processes": [],
+          "services": [],
+          "tasks": [],
+          "changed": []
+        },
+        "run-end": {
+          "utc": "2026-12-30T05:18:57.7882488Z",
+          "tcp443": true,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 488189428,
+          "files": 2121,
+          "vendorFiles": 58,
+          "vendorBytes": 83644051,
+          "vendorValues": 1124,
+          "run": [],
+          "startup": [],
+          "processes": [],
+          "services": [],
+          "tasks": [],
+          "changed": []
+        }
+      },
+      "user": "Reader",
+      "lastEditorExit": "2026-12-30T05:18:22.817+00:00",
+      "writes": []
+    },
+    "short/tips": {
+      "etl": "498fdc0eb8e3890b75a76b2861fff3445e02b4743fbcd2e5c3953666ad949fde",
+      "pcap": "7e8e1c4f050164bb2cb1fdbec4741c6f3b54432e3201b4145137a7682056e06f",
+      "loss": [
+        0,
+        0
+      ],
+      "probesMatched": true,
+      "clockOffsetsSeconds": [
+        57599.47301411629,
+        57599.47286391258
+      ],
+      "flows": {
+        "tcp 156.227.14.33 61027/443": {
+          "etw12": 1,
+          "pid": "2896",
+          "firstETW": 1798608015.871815,
+          "etw10": 4,
+          "outPackets": 35,
+          "syn": 1,
+          "synTime": 1798550416.399131,
+          "inPackets": 62,
+          "synAck": 1,
+          "sni": "cloud.wpscdn.com",
+          "serverHello": 1,
+          "deltaSeconds": 0.00033
+        },
+        "tcp 156.227.14.33 61031/443": {
+          "etw12": 1,
+          "pid": "2372",
+          "firstETW": 1798608017.159986,
+          "etw10": 4,
+          "outPackets": 34,
+          "syn": 1,
+          "synTime": 1798550417.686699,
+          "inPackets": 59,
+          "synAck": 1,
+          "sni": "cloud.wpscdn.com",
+          "serverHello": 1,
+          "deltaSeconds": -0.00027
+        },
+        "tcp 110.238.109.205 56882/443": {
+          "etw12": 1,
+          "pid": "1888",
+          "firstETW": 1798608072.734058,
+          "etw10": 3,
+          "outPackets": 20,
+          "syn": 1,
+          "synTime": 1798550473.262183,
+          "inPackets": 54,
+          "synAck": 1,
+          "sni": "api-academy.wps.com",
+          "serverHello": 1,
+          "deltaSeconds": 0.00114
+        }
+      },
+      "otherFlows": 72,
+      "unmatchedFlows": 0,
+      "events": {
+        "start": 9,
+        "module": 917,
+        "write": 1163,
+        "registry": 2099,
+        "afd": 9,
+        "create": 102,
+        "dns": 12,
+        "tcp": 14,
+        "stop": 8
+      },
+      "background": {
+        "task": 70,
+        "service": 63
+      },
+      "unresolvedWrites": 239,
+      "dns3008": {
+        "87": 3,
+        "0": 3
+      },
+      "AFD": {
+        "1020": 3,
+        "1018": 3,
+        "1017": 3
+      },
+      "modules": {
+        "wps.exe": 179,
+        "splwow64.exe": 43,
+        "et.exe": 139,
+        "wpp.exe": 149
+      },
+      "activeAtEnd": {
+        "2756": "splwow64.exe"
+      },
+      "servicesKeyDenied": 8,
+      "phases": {
+        "run-begin": {
+          "utc": "2026-12-30T05:20:04.4363446Z",
+          "tcp443": true,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 0,
+          "files": 0,
+          "vendorFiles": 0,
+          "vendorBytes": 0,
+          "vendorValues": 0,
+          "run": [],
+          "startup": [],
+          "processes": [],
+          "services": [],
+          "tasks": []
+        },
+        "run-end": {
+          "utc": "2026-12-30T05:22:10.0766601Z",
+          "tcp443": true,
+          "index": false,
+          "pool": 0,
+          "treeBytes": 488034025,
+          "files": 2117,
+          "vendorFiles": 25,
+          "vendorBytes": 81281781,
+          "vendorValues": 1092,
+          "run": [],
+          "startup": [],
+          "processes": [],
+          "services": [],
+          "tasks": [],
+          "changed": []
+        }
+      },
+      "user": "Tips",
+      "lastEditorExit": "2026-12-30T05:21:29.940+00:00",
+      "writes": [
+        [
+          "2026-12-30T05:20:17.700+00:00",
+          "2896",
+          "domain_85089cf25fd708beaadf52f039aac2fe.cfg",
+          "45952"
+        ],
+        [
+          "2026-12-30T05:20:18.707+00:00",
+          "2372",
+          "domain_85089cf25fd708beaadf52f039aac2fe.cfg",
+          "45952"
+        ],
+        [
+          "2026-12-30T05:21:15.370+00:00",
+          "1888",
+          "help.dat",
+          "56964"
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "W02": {
+      "status": "PASS",
+      "evidence": [
+        "入库单 Item list第二页 ApprovalSigned by: 验收 Sample 23196",
+        "724f8108e2eb783b572b224f715521a764f614cf5ac4773ea5b8344415b7f196"
+      ]
+    },
+    "E01": {
+      "status": "PASS",
+      "evidence": "FF77BBEE"
+    },
+    "E02": {
+      "status": "PASS",
+      "evidence": [
+        "A2:C4",
+        "B3:B4",
+        63
+      ]
+    },
+    "P01-pptx": {
+      "status": "PASS",
+      "evidence": [
+        "Local review 测试 23196",
+        "汇总 Total"
+      ]
+    },
+    "W01": {
+      "status": "PASS",
+      "evidence": [
+        "M22 Writer 测试 Writer 23196",
+        1,
+        1
+      ]
+    },
+    "W03": {
+      "status": "PASS",
+      "evidence": [
+        "WordDocument",
+        "M22Doc",
+        true
+      ]
+    },
+    "P01": {
+      "status": "PASS",
+      "evidence": [
+        "PowerPoint Document",
+        "M22Slide",
+        true
+      ]
+    },
+    "E03": {
+      "status": "PASS",
+      "evidence": [
+        [
+          "测试",
+          42.0
+        ],
+        700
+      ]
+    },
+    "new-sheet": {
+      "status": "PASS",
+      "evidence": "Book22"
+    },
+    "new-slide": {
+      "status": "PASS",
+      "evidence": "Deck22"
+    },
+    "R01-writer": {
+      "status": "PASS",
+      "evidence": [
+        [
+          [
+            595,
+            842
+          ],
+          "Inventory 23196\nLocal review\n入库单Item list\nName\nCount\n蓝色\n17",
+          "5417a83572a47678668fa07b59ff615a55427cc08c4dc95ef8aaf4af33dd92a3"
+        ],
+        [
+          [
+            595,
+            842
+          ],
+          "Inventory 23196\nLocal review\n第二页Approval\nSigned by: 验收Sample 23196",
+          "9decb73cbadded7270e846d2cc1233b5928095e2643fa4da63e860035f74477c"
+        ]
+      ]
+    },
+    "R01-sheet": {
+      "status": "PASS",
+      "evidence": [
+        [
+          [
+            595,
+            842
+          ],
+          "库存 Stock\nItem\nCount\nCost\nBlue\n5\n35\nRed\n4\n28",
+          "916f9cc575c65b672dc1b7ce102d9a8e25606d5d29ee5ccafe43e3b3b73e17da"
+        ]
+      ]
+    },
+    "R01-slides": {
+      "status": "PASS",
+      "evidence": [
+        [
+          [
+            842,
+            595
+          ],
+          "Local review 测试 23196",
+          "9de4394976f2cd96d40ba5d0aee0cf4f94bd19789acd302bdac366996a5af3d7"
+        ],
+        [
+          [
+            842,
+            595
+          ],
+          "汇总 Total",
+          "11f0c071426777cf932f6499b2533f3696a92cd4461c36fa05b0f3e157e7ee22"
+        ]
+      ]
+    },
+    "R02": {
+      "status": "PASS",
+      "evidence": [
+        [
+          [
+            595,
+            842
+          ],
+          "Inventory 23196\nLocal review\n入库单Item list\nName\nCount\n蓝色\n17",
+          "a31369c83faea0b18dc1a712692e176b5289cbeece42aef904d7a7dfaf5dd7e0"
+        ],
+        [
+          [
+            595,
+            842
+          ],
+          "Inventory 23196\nLocal review\n第二页Approval\nSigned by: 验收Sample 23196",
+          "f968622dec4d384777d9f55b2ce2fdbd048b8a0da0f11588f8ef1570aef8b0ff"
+        ]
+      ]
+    }
+  }
+}

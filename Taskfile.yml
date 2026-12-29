@@ -19,3 +19,14 @@ tasks:
     desc: Build or verify a local portable candidate from a verified M19 tree
     cmds:
       - pwsh -NoProfile -File scripts/portable.ps1 {{.CLI_ARGS}}
+  detect:
+    desc: Record an observation phase in the dedicated Windows guest
+    cmds:
+      - powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/detect.ps1 {{.CLI_ARGS}}
+  evidence:
+    desc: Decode a local Windows 26300 PortableAudit capture and compare snapshots
+    cmds:
+      - uv run scripts/events.py "{{.DIRNAME}}"
+      - uv run --no-project python scripts/evidence.py "{{.DIRNAME}}" {{.CLI_ARGS}}
+    requires:
+      vars: [DIRNAME]

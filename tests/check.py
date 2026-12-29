@@ -1,5 +1,5 @@
 # /// script
-# dependencies = ["pymupdf", "python-docx", "python-pptx", "openpyxl"]
+# dependencies = ["pymupdf", "python-docx", "python-pptx", "openpyxl", "olefile", "xlrd"]
 # ///
 """Validate collected outputs, using original rendered pages for comparisons."""
 import hashlib
@@ -47,10 +47,36 @@ slides = Presentation(run / "review.pptx").slides
 check("P01-pptx", len(slides) == 2 and "测试 23196" in slides[0].shapes.title.text
       and all(any(s.shape_type == 13 for s in page.shapes) for page in slides),
       [page.shapes.title.text for page in slides])
-legacy = (run / "legacy.log").read_text(encoding="utf-8-sig", errors="replace")
-for case, app in {"W01": "KWPS", "W03": "KWPS", "E03": "KET", "P01": "KWPP"}.items():
-    check(case, case + " reopened" in legacy and app + " success" in legacy
-          and app + " failed" not in legacy, "legacy.log")
+if "--gui" in sys.argv[2:]:
+    import olefile
+    import xlrd
+
+    log = (run / "gui.log").read_text(encoding="utf-8-sig")
+    def reopened(name):
+        return log.count(f"matched {name} - WPS Office") >= 2 and f"open {name}" in log
+
+    new = Document(run / "new.docx")
+    check("W01", reopened("new.docx") and "M22" in new.paragraphs[0].text
+          and new.paragraphs[0].runs[0].bold and len(new.inline_shapes) == 1 and len(new.tables) == 1,
+          [new.paragraphs[0].text, len(new.inline_shapes), len(new.tables)])
+    for case, name, stream, marker in (("W03", "old.doc", "WordDocument", "M22Doc"),
+                                       ("P01", "old.ppt", "PowerPoint Document", "M22Slide")):
+        with olefile.OleFileIO(str(run / name)) as ole:
+            data = ole.openstream(stream).read()
+        found = marker.encode("utf-16le") in data or marker.encode() in data
+        check(case, reopened(name) and found, [stream, marker, found])
+    legacy_book = xlrd.open_workbook(str(run / "old.xls"), formatting_info=True)
+    sheet = legacy_book.sheet_by_index(0)
+    font = legacy_book.xf_list[sheet.cell_xf_index(0, 0)].font_index
+    check("E03", reopened("old.xls") and sheet.cell_value(0, 0) == "测试"
+          and legacy_book.font_list[font].weight == 700 and sheet.cell_value(0, 1) == 42, [sheet.row_values(0), legacy_book.font_list[font].weight])
+    check("new-sheet", reopened("new.xlsx") and load_workbook(run / "new.xlsx").active["A1"].value == "Book22", "Book22")
+    check("new-slide", reopened("new.pptx") and Presentation(run / "new.pptx").slides[0].shapes.title.text == "Deck22", "Deck22")
+else:
+    legacy = (run / "legacy.log").read_text(encoding="utf-8-sig", errors="replace")
+    for case, app in {"W01": "KWPS", "W03": "KWPS", "E03": "KET", "P01": "KWPP"}.items():
+        check(case, case + " reopened" in legacy and app + " success" in legacy
+              and app + " failed" not in legacy, "legacy.log")
 
 for file, markers in {"writer": ["蓝色", "验收"], "sheet": ["35"],
                       "slides": ["23196", "汇总"], "filled": ["蓝色", "验收"]}.items():

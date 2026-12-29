@@ -1,0 +1,10 @@
+﻿version: '3'
+tasks:
+  lab:
+    desc: Manage the dedicated local QEMU guest
+    cmds:
+      - pwsh -NoProfile -File scripts/lab.ps1 {{.CLI_ARGS}}
+  installer:
+    desc: Check the local WPS installer without running it
+    cmds:
+      - pwsh -NoProfile -File scripts/check.ps1 {{.CLI_ARGS}}

@@ -1,0 +1,12 @@
+{
+  "version": "12.2.0.23196",
+  "installerArchitecture": "x86",
+  "bytes": 267308336,
+  "sha256": "12417429E8A02E43CB089AB4A2CB449A9F15AD428AF69F1F2F5277571046DDBD",
+  "signature": "Valid",
+  "signer": "Zhuhai Kingsoft Office Software Co., Ltd.",
+  "thumbprint": "C2DED3FF5C28973EBD4773E6CF15BF933B707CE0",
+  "source": "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/12.2.0.23196/500.1001/WPSOffice_23196.exe",
+  "manifest": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/k/Kingsoft/WPSOffice/12.2.0.23196/Kingsoft.WPSOffice.installer.yaml",
+  "filesSha256": "B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A"
+}

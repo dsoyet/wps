@@ -1,0 +1,120 @@
+{
+  "W02": {
+    "status": "PASS",
+    "evidence": [
+      "入库单 Item list第二页 ApprovalSigned by: 验收 Sample 23196",
+      "724f8108e2eb783b572b224f715521a764f614cf5ac4773ea5b8344415b7f196"
+    ]
+  },
+  "E01": {
+    "status": "PASS",
+    "evidence": "FF77BBEE"
+  },
+  "E02": {
+    "status": "PASS",
+    "evidence": [
+      "A2:C4",
+      "B3:B4",
+      63
+    ]
+  },
+  "P01-pptx": {
+    "status": "PASS",
+    "evidence": [
+      "Local review 测试 23196",
+      "汇总 Total"
+    ]
+  },
+  "W01": {
+    "status": "PASS",
+    "evidence": "legacy.log"
+  },
+  "W03": {
+    "status": "PASS",
+    "evidence": "legacy.log"
+  },
+  "E03": {
+    "status": "PASS",
+    "evidence": "legacy.log"
+  },
+  "P01": {
+    "status": "PASS",
+    "evidence": "legacy.log"
+  },
+  "R01-writer": {
+    "status": "PASS",
+    "evidence": [
+      [
+        [
+          595,
+          842
+        ],
+        "Inventory 23196\nLocal review\n入库单Item list\nName\nCount\n蓝色\n17",
+        "bdb322ed977a0853760ad799651f3753bf0e01317a4c0274b641ab18894e2d0b"
+      ],
+      [
+        [
+          595,
+          842
+        ],
+        "Inventory 23196\nLocal review\n第二页Approval\nSigned by: 验收Sample 23196",
+        "c545f297cc311f783999a3dffaccef80b875bbca8ee240b56ccc1c5a9bb29f48"
+      ]
+    ]
+  },
+  "R01-sheet": {
+    "status": "PASS",
+    "evidence": [
+      [
+        [
+          595,
+          842
+        ],
+        "库存 Stock\nItem\nCount\nCost\nBlue\n5\n35\nRed\n4\n28",
+        "916f9cc575c65b672dc1b7ce102d9a8e25606d5d29ee5ccafe43e3b3b73e17da"
+      ]
+    ]
+  },
+  "R01-slides": {
+    "status": "PASS",
+    "evidence": [
+      [
+        [
+          842,
+          595
+        ],
+        "Local review 测试 23196",
+        "9de4394976f2cd96d40ba5d0aee0cf4f94bd19789acd302bdac366996a5af3d7"
+      ],
+      [
+        [
+          842,
+          595
+        ],
+        "汇总 Total",
+        "11f0c071426777cf932f6499b2533f3696a92cd4461c36fa05b0f3e157e7ee22"
+      ]
+    ]
+  },
+  "R02": {
+    "status": "PASS",
+    "evidence": [
+      [
+        [
+          595,
+          842
+        ],
+        "Inventory 23196\nLocal review\n入库单Item list\nName\nCount\n蓝色\n17",
+        "263e8f77b11c62b1503fa638de967132b1ec3c165e7bc4b617460a6b3801e5b9"
+      ],
+      [
+        [
+          595,
+          842
+        ],
+        "Inventory 23196\nLocal review\n第二页Approval\nSigned by: 验收Sample 23196",
+        "eb41737c2d69e09215b57a8d00f48b97d066ec4131cd641dabbb750099a5d3e5"
+      ]
+    ]
+  }
+}

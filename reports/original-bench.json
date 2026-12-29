@@ -1,0 +1,74 @@
+[
+  {
+    "editor": "wps",
+    "trial": 1,
+    "windowMs": 270,
+    "copyMs": 2129,
+    "workingSet": 393043968,
+    "private": 190689280
+  },
+  {
+    "editor": "wps",
+    "trial": 2,
+    "windowMs": 217,
+    "copyMs": 1997,
+    "workingSet": 393199616,
+    "private": 190005248
+  },
+  {
+    "editor": "wps",
+    "trial": 3,
+    "windowMs": 409,
+    "copyMs": 2226,
+    "workingSet": 393867264,
+    "private": 190119936
+  },
+  {
+    "editor": "et",
+    "trial": 1,
+    "windowMs": 408,
+    "copyMs": 1760,
+    "workingSet": 248139776,
+    "private": 123072512
+  },
+  {
+    "editor": "et",
+    "trial": 2,
+    "windowMs": 419,
+    "copyMs": 1749,
+    "workingSet": 247435264,
+    "private": 122400768
+  },
+  {
+    "editor": "et",
+    "trial": 3,
+    "windowMs": 416,
+    "copyMs": 1772,
+    "workingSet": 247054336,
+    "private": 122077184
+  },
+  {
+    "editor": "wpp",
+    "trial": 1,
+    "windowMs": 419,
+    "copyMs": 2121,
+    "workingSet": 284987392,
+    "private": 160702464
+  },
+  {
+    "editor": "wpp",
+    "trial": 2,
+    "windowMs": 205,
+    "copyMs": 1528,
+    "workingSet": 285691904,
+    "private": 162095104
+  },
+  {
+    "editor": "wpp",
+    "trial": 3,
+    "windowMs": 203,
+    "copyMs": 1511,
+    "workingSet": 281141248,
+    "private": 159870976
+  }
+]

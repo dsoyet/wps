@@ -1,0 +1,31 @@
+Presentation1 - WPS Office KPromeMainWindow 373
+QWidget  0,0,1280,752
+KPromeDockMainWindow  0,0,1280,752
+QWidget  0,0,1280,752
+KPromeHeaderBar  0,0,1280,40
+KPromeTabBar2024  4,0,946,40
+3 KPromeTabFileListButton  926,8,24,24
+QWidget  6,0,70,40
+KPromeTab  6,0,70,40
+New KPromeNewTabButton  808,5,70,30
+QScrollArea  76,0,732,40
+QWidget  76,0,732,40
+QWidget  76,0,732,40
+KPromeTab  76,0,244,40
+KPromeTab  320,0,244,40
+KPromeTab  564,0,244,40
+KPromeWindowContainerTabCloseButton  782,12,16,16
+KWindowMultiTitleButtonGroup  1160,0,120,40
+KPromeMinButton  1160,0,40,40
+KPromeRestoreMaxButton  1200,0,40,40
+KPromeCloseButton  1240,0,40,40
+KPromeHeaderAvatar  960,8,69,24
+Free Trial KPromeHeaderUpgrade  1049,8,97,24
+KSeparatorLine  1156,9,1,20
+KPromeHeaderBarShadowLineWidget  0,35,1272,5
+KPromeCentralArea  0,40,1280,712
+KPromeWpsPage  0,40,1280,712
+KPromeWindowBlankWidget  0,40,1280,712
+KPromeWindowLoadingWidget  0,40,1280,712
+KPromeWindowContainerWidget  0,40,1280,712
+Presentation1 - WPS Slides KxWppMainWindow  0,40,1280,712

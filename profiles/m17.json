@@ -1,0 +1,101 @@
+{
+  "version": "12.2.0.23196",
+  "evidence": "research/m17.md",
+  "groups": [],
+  "tabs": [
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wpsongmani.kui",
+      "edits": [
+        {
+          "before": "\t\t\t\t<command filter=\"screenType=touch\" idQ=\"TouchUiMode\"/>\n\t\t\t\t<command idQ=\"Undo\"/>\n\t\t\t\t<command idQ=\"Redo\"/>\n",
+          "after": "\t\t\t\t<command filter=\"screenType=touch\" idQ=\"TouchUiMode\"/>\n\t\t\t\t<command idQ=\"Undo\"/>\n\t\t\t\t<command idQ=\"Redo\"/>\n\t\t\t\t<command idQ=\"NewBlankFile\"/>\n\t\t\t\t<command idQ=\"OpenFile\"/>\n"
+        }
+      ],
+      "sha256": "AE24051931DDA9D63AD0A55489103770BE9D9B02EF3FB77CA44ED3099C87B9F7",
+      "bytes": 54071
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\ongmani\\CT_File.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<KxFileMenuOpenUrlCommand hotKey=\"S\" icon=\"StudyOnline\" id=\"RbFileMenuStudyOnline\" idKey=\"WPSStudyOnlinePage\" ksourl=\"WPSStudyOnlinePage\" qtspyName=\"StudyOnline\" text=\"@Study Online\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxFileMenuFeedbackCommand hotKey=\"F\" icon=\"OS_CloudFeedback\" id=\"UserFeedbackByWeb\" idKey=\"WPSUserFeedbackByWeb\" ksourl=\"UserFeedbackPage\" showIconAndText=\"1\" text=\"@User Feedback\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxFileMenuFeedbackCommand entrance=\"wps_help_menu\" hotKey=\"F\" icon=\"Feedback_p\" id=\"UserFeedbackByWeb\" idKey=\"CommonWPSUserFeedbackByWeb\" ksourl=\"UserFeedbackPage\" showIconAndText=\"1\" text=\"@User Feedback\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxFileMenuOpenUrlCommand hotKey=\"f\" icon=\"Facebook\" id=\"RbFileMenuKingsoftOfficeFacebook\" idKey=\"XaFacebookInMenu\" ksourl=\"WPSFacebook\" qtspyName=\"KingsoftOfficeFacebook\" text=\"@WPS Office Facebook\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "64EA96B24FE17D727F610C08CE30511AFDB41C9104E2030672D26153EB119003",
+      "bytes": 23689
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\etongmani.kui",
+      "edits": [
+        {
+          "before": "\t\t\t\t<command filter=\"screenType=touch\" idQ=\"TouchUiMode\"/>\n\t\t\t\t<command idQ=\"Undo\"/>\n\t\t\t\t<command idQ=\"Redo\"/>\n",
+          "after": "\t\t\t\t<command filter=\"screenType=touch\" idQ=\"TouchUiMode\"/>\n\t\t\t\t<command idQ=\"Undo\"/>\n\t\t\t\t<command idQ=\"Redo\"/>\n\t\t\t\t<command idQ=\"NewBlankFile\"/>\n\t\t\t\t<command idQ=\"OpenFile\"/>\n"
+        }
+      ],
+      "sha256": "94C5FA8E01C37C7241D11FACED0D4D3FA5577DE52795CE8EF99005E70178ADBB",
+      "bytes": 35730
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\et\\ongmani\\CT_File.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<KxFileMenuOpenUrlCommand hotKey=\"S\" icon=\"StudyOnline\" id=\"RbFileMenuStudyOnline\" idKey=\"WPSStudyOnlinePage\" ksourl=\"WPSStudyOnlinePage:value\" qtspyName=\"StudyOnline\" text=\"@Study Online\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxFileMenuFeedbackCommand entrance=\"et_help_menu\" hotKey=\"F\" icon=\"Feedback_p\" id=\"UserFeedbackByWeb\" idKey=\"FeedbackByWebInFileMenu\" ksourl=\"Product:UserFeedbackPage\" showIconAndText=\"1\" text=\"@User Feedback\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxFileMenuOpenUrlCommand hotKey=\"f\" icon=\"Facebook\" id=\"RbFileMenuKingsoftOfficeFacebook\" idKey=\"FileMenuHelpFacebook\" ksourl=\"WPSFacebook\" qtspyName=\"KingsoftOfficeFacebook\" text=\"@WPS Office Facebook\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "A7EBDC11D5632E88B7862EA8E3F8312DDDE31BCE9602BAA62272996B3C9B17A5",
+      "bytes": 22720
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wppongmani.kui",
+      "edits": [
+        {
+          "before": "\t\t\t\t<command filter=\"screenType=touch\" idQ=\"TouchUiMode\"/>\n\t\t\t\t<command idQ=\"Undo\"/>\n\t\t\t\t<command idQ=\"Redo\"/>\n",
+          "after": "\t\t\t\t<command filter=\"screenType=touch\" idQ=\"TouchUiMode\"/>\n\t\t\t\t<command idQ=\"Undo\"/>\n\t\t\t\t<command idQ=\"Redo\"/>\n\t\t\t\t<command idQ=\"NewBlankFile\"/>\n\t\t\t\t<command idQ=\"OpenFile\"/>\n"
+        }
+      ],
+      "sha256": "08876A5E1F2708D84092D24C44037833826BA6A77F0A2E55A30C4AEE79CBB842",
+      "bytes": 27950
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\ongmani\\CT_File.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<KxFileMenuOpenUrlCommand hotKey=\"S\" icon=\"StudyOnline\" id=\"RbFileMenuStudyOnline\" idKey=\"WPSStudyOnlinePage\" ksourl=\"WPSStudyOnlinePage:value\" qtspyName=\"StudyOnline\" text=\"@Study Online\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxFileMenuFeedbackCommand entrance=\"wpp_help_menu\" hotKey=\"F\" icon=\"Feedback_p\" id=\"UserFeedbackByWeb\" idKey=\"WPPUserFeedbackByWeb\" ksourl=\"Product:UserFeedbackPage\" showIconAndText=\"1\" text=\"@User Feedback\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxFileMenuOpenUrlCommand hotKey=\"f\" icon=\"Facebook\" id=\"RbFileMenuKingsoftOfficeFacebook\" idKey=\"WPPRbFileMenuKingsoftOfficeFacebook\" ksourl=\"WPSFacebook\" qtspyName=\"KingsoftOfficeFacebook\" text=\"@WPS Office Facebook\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "FFF0C7FB3BF04A7368F4926752B81D63C5CE81007BC15AC581496BB70AC28686",
+      "bytes": 22995
+    }
+  ]
+}

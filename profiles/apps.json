@@ -1,0 +1,1280 @@
+{
+  "version": "12.2.0.23196",
+  "baseline": "B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A",
+  "evidence": "research/m15.md",
+  "groups": [
+    {
+      "id": "photos",
+      "reason": "WPS Photos standalone viewer, editing plugins and theme",
+      "coverage": "W01 W02 E01 P01 R01 R02",
+      "dependencies": "Keep native document picture tools, Qt codecs and qingipc",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kappessframework\\mui\\default\\theme\\kappessframework_photo.kuip",
+          "sha256": "5862B4BCA5250BF155CC48D5D3E1B00B8E656ADC1C8694D6FBF6CAE69AA8C89E",
+          "bytes": 27821
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kappessframework\\mui\\default\\theme\\palette_photo.kuip",
+          "sha256": "88BDE579D5512697F908E7BFC53B2F2031541B47BF8EF6364C936B46BF59CCA6",
+          "bytes": 453
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kapplist\\winappext\\winappicon\\photoeditrepair.ico",
+          "sha256": "41F95B9D78EB4D567EA5B5AB707C9472B6F69E1ED27E6312F23E290DB8CDA384",
+          "bytes": 4286
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\kximagemodule.dll",
+          "sha256": "93C7BEBDD96DD1E34C12649343B083652E9890D1B34385BB6F2055BF28CAAEDB",
+          "bytes": 444920
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\default\\multiview.rcc",
+          "sha256": "94556BECC609340E28C7EB28AB55DAE3D1109F84249490096A381D72FA3D42EB",
+          "bytes": 1109203
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\default\\picture\\compress.jpg",
+          "sha256": "19A8D362F72CD3888A1B16D7F2EE008C2EAA0334E693C6766347E2E4A0C58A0D",
+          "bytes": 931790
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\en_US\\applistres.rcc",
+          "sha256": "D1D427046A3A07FC37F7E8BA4525D937F217E54C99D477661C79108FDF839494",
+          "bytes": 111996
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\en_US\\photo.qm",
+          "sha256": "387F260CBC87AA6600AB29071641B82006E692DCCBAF137763650531DD0BF882",
+          "bytes": 52318
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\en_US\\photomultiview.qm",
+          "sha256": "BD4BB60FE09A27E6328AC01ABCCD73521FDFFC33C3744F3D4D751728802F085C",
+          "bytes": 23250
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html\\index.html",
+          "sha256": "2F641E334D05954A9EABC02DCDC781F5948AEA4992EF585A778C6C260565A591",
+          "bytes": 2432
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html\\static\\css\\app.css",
+          "sha256": "3A9DC32245C8806469F8494E990498957B459A3B57C2EF93DF2165F007C80F26",
+          "bytes": 88973
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html\\static\\css\\chunk-vendors.css",
+          "sha256": "3C96E5059CCB4000D437C52E73C08A30FEE7FD0A15EFB7282CEFB95CEA53E736",
+          "bytes": 4554
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html\\static\\js\\app.js",
+          "sha256": "CF97620C5B5AC2B5EA9E4BEB028220B86A5A92975E4A5467FF76576DB8B3FE54",
+          "bytes": 1090063
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html\\static\\js\\chunk-vendors.js",
+          "sha256": "5503AD9086D58BD3AE3B2839CB1A719115FEBD94FE0E3A88C632F0E414E56FA5",
+          "bytes": 413044
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html_loginmenu\\index.html",
+          "sha256": "5F5666DFD4F7F717E265F7FC9D314583542DE5365DD78C5F075C4B92EFAE6D20",
+          "bytes": 1712
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html_loginmenu\\run.ini",
+          "sha256": "3AB7BB6175885FC6ACBF5EED0062B0D00C059CB4C68BD2EF90149B2C8763E658",
+          "bytes": 171
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html_loginmenu\\static\\css\\app.css",
+          "sha256": "EBFC59B5ED75760DD30338434DC19F6D429E37F606B08C0C61EF98A9738D0F14",
+          "bytes": 6303
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html_loginmenu\\static\\js\\app.js",
+          "sha256": "6461F99EAA034BE0365244B8CCB1CFF7777E3894DEBD250603D181C80A356B56",
+          "bytes": 45037
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html_loginmenu\\static\\js\\manifest.js",
+          "sha256": "77B87F2E8468B07DF6DCB7C12FE7CEDC619153BB8489B20E12FB5092136CC948",
+          "bytes": 800
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\mui\\html_loginmenu\\static\\js\\vendor.js",
+          "sha256": "CB1F1CA903D2C03709FF466FA2921D41B74E7BCD005924F882B153535D1BE8A8",
+          "bytes": 174183
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\photo.dll",
+          "sha256": "19A2ABA3FA516999935B5C381678CE1D2B276CF73E6E02B4CE1806DA251B02F1",
+          "bytes": 13553656
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\photoconfig.ini",
+          "sha256": "3B444904C1977D57E56C99016C1175A1D6138476FE2405BFB5520DD7F37E5675",
+          "bytes": 27
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\photomultiview.dll",
+          "sha256": "9BE19209071C6005785C5E9F83646033B965D352F44906EECEABAB53323CEBB3",
+          "bytes": 6257656
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\skins\\phantom\\default.rcc",
+          "sha256": "544896AAC0DBC291F7F94C35EC0FCE26DC835DF6E63A5393D6274E3B7FAE2ABB",
+          "bytes": 761313
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\skins\\phantom\\meta.xml",
+          "sha256": "4592F5E8DBE1B6739C3B32A4B1AC3C8D92A5946366604D81C6EC40D8820D5036",
+          "bytes": 207
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\photo\\skins\\phantom\\theme.xml",
+          "sha256": "7BDAF769F7DB3EA90276632C8E2CA501ABD176610AF31933D8B1BC6561EE7CB0",
+          "bytes": 43575
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\photolaunch.exe",
+          "sha256": "30B4BCA122947AB9E5DF436670E72BF196D43DEDC3C1A28755C0C9E498ABD939",
+          "bytes": 1100280
+        }
+      ]
+    },
+    {
+      "id": "pdf-reader",
+      "reason": "WPS PDF and e-book shell, editor engine and page plugins",
+      "coverage": "W01 W02 E01 P01 R01 R02",
+      "dependencies": "Keep native Export to PDF, advancedexportpdf, qpdfpaint, watermark and shared print resources",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\kassistpdf.dll",
+          "sha256": "166411E19505DFAD2021A5DBBDE054A8AEA80FB594BB647546AC99E748418D10",
+          "bytes": 440312
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\css\\app.css",
+          "sha256": "759B2303D77A863A5100276625929422A2CBDA1F87037B0492C42D5C4D386E44",
+          "bytes": 4229
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\favicon.ico",
+          "sha256": "06D22C71C9645BE77752F254EFDF765D894F921CE853A7DB16370E8E47C75202",
+          "bytes": 16958
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\img\\clear.svg",
+          "sha256": "87219E926C4A7DF1422AE47802CC0E36C80E47949304EA8812AEF3321BC20CD1",
+          "bytes": 1075
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\img\\close.svg",
+          "sha256": "E876EBF320233109C033EA12A3FD3CFD8118F3CA4679A698BD078B236169C3E3",
+          "bytes": 816
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\img\\feedback.svg",
+          "sha256": "A08BDC5CF5B168440816E3529247D9AA0AADA15529BA4AC495B8D6AC5FB11F92",
+          "bytes": 1269
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\index.html",
+          "sha256": "E773B85F26E3A35825B82985C5C5F18B1502ED0B623D8E50A44DC01AB997B485",
+          "bytes": 1254
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\js\\app.js",
+          "sha256": "858CE58EE8B59FA76C8866CCD61C6932DAC5F495CD061BD00530639DED1C8E7A",
+          "bytes": 19804
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\js\\chunk-vendors.js",
+          "sha256": "C4E2713E9F90C6A50CE46C8D1C1618AFE30E1E049DCD54B2CDEFAF7D59FD0080",
+          "bytes": 1317442
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\default\\html\\run.ini",
+          "sha256": "3AB7BB6175885FC6ACBF5EED0062B0D00C059CB4C68BD2EF90149B2C8763E658",
+          "bytes": 171
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\en_US\\kassistpdf.qm",
+          "sha256": "6B53924EB067EA10EB5DD42561F21C2B60D4DBF75D3B6EA655C6999FA4B66B07",
+          "bytes": 1442
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kassistpdf\\mui\\zh_HK\\kassistpdf.qm",
+          "sha256": "AA7504D6399A406F93E1A75D37C5D0FB941A95CDC659B6F3C53928CBA1829180",
+          "bytes": 893
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpageheaderfooter\\mui\\en_US\\pdfpageheaderfooter.qm",
+          "sha256": "12023D1E28506406B3CC731ED1ACE7F65D630925E10615E97CD2996C9B6FB2A0",
+          "bytes": 5418
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpageheaderfooter\\mui\\zh_HK\\pdfpageheaderfooter.qm",
+          "sha256": "1F644575B3E87910E5C35AB2F08B7134E6F2B0F8FAE5A1A6CF2FFB0A2971E726",
+          "bytes": 3297
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpageheaderfooter\\pdfpageheaderfooter.dll",
+          "sha256": "36D16E0F5F6B642AB445ABC449456BEA3346D24F88674193C131C6BCF976BE82",
+          "bytes": 802808
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpageoperator\\mui\\en_US\\pdfpageoperator.qm",
+          "sha256": "BE5D382F539DE81DAB1CD5A81145E714EDE469CBD655DADDE521E2D29F9F3B44",
+          "bytes": 5972
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpageoperator\\mui\\zh_CN\\pdfpageoperator.qm",
+          "sha256": "5141D1DD2D672C42289096C9C9919AF097BFDD0E592EA2A52E91F6A75B1356C1",
+          "bytes": 3233
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpageoperator\\mui\\zh_HK\\pdfpageoperator.qm",
+          "sha256": "25EF3029743B38C2A37EDA0C261835AED04AC6C7FB14EED8A2CAD9CC9325E563",
+          "bytes": 3219
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpageoperator\\mui\\zh_TW\\pdfpageoperator.qm",
+          "sha256": "986F596D03E5370A83722ADF87F9197437FD7FEC3D0F0C741EB7D00EDF31604C",
+          "bytes": 3183
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpageoperator\\pdfpageoperator.dll",
+          "sha256": "5464A3BBDB498EBAF2E4124518D364603C7354D0EE233F187AE4A5A303969628",
+          "bytes": 823800
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpagesize\\mui\\en_GB\\pdfsetpagesize.qm",
+          "sha256": "7FF961A0A0CCF06CD99856F4DEEEAA48E53E6E1C98927E39A5FFDC4583E82392",
+          "bytes": 556
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpagesize\\mui\\en_US\\pdfsetpagesize.qm",
+          "sha256": "1452D10482DEFAC0963782A379078E1799B0ACBC8D5DB226A8982FC0FBB8178E",
+          "bytes": 2994
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpagesize\\mui\\zh_HK\\pdfsetpagesize.qm",
+          "sha256": "FC04F3BFCD710FD7C4607065E77D1B8FF67E2EE62719538B4BB231A11847014F",
+          "bytes": 2175
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\pdfpagesize\\pdfpagesize.dll",
+          "sha256": "F3F22D82C29A7D0F20224CEEA2C3FB71ECE3CBE9565A1EF9FEDC83402A6CC60F",
+          "bytes": 615416
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\pdfapi.dll",
+          "sha256": "273141A3AE36368A6CAC310D7E1FCBB4A093747EFF036BCD51C6224DD9996A40",
+          "bytes": 246264
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\pdfcore.dll",
+          "sha256": "0AF1B2287E160DFE67E7FA0048AFBBFDF7FEA4AB48A67BC66B203E08296D899B",
+          "bytes": 30043640
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\pdfmain.dll",
+          "sha256": "6B77CABF65D329504DA3D1CEB9E6A6C83C259F638090885ADBD75900051D72FB",
+          "bytes": 15815672
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\PdfPreAddFunctions.ini",
+          "sha256": "742973D50A3690808CF72936A72FF7268211DE9B926CEB0DDAB91AAE2E2B8794",
+          "bytes": 727
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\pdftransaction.dll",
+          "sha256": "83219D5571718C8497C29E943CDDB74BCD7D7FF7394F306920E7F3CC3987D270",
+          "bytes": 485368
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\pdfuil.dll",
+          "sha256": "D48FAC9D18D3DB5716CCD7E06C0260A22BF558C1B51AB6370ABE6DE334B97F07",
+          "bytes": 979960
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\pdfwritedocs.dll",
+          "sha256": "38113518737F99740C94348E57137439808B04D648C72A632E92F80ECA121144",
+          "bytes": 84984
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\wpspdf.exe",
+          "sha256": "F2BEE5A7B17D2218A3C2FBAF6DD7C2A70E06D1927748BFF5661E83B7AC6CE9CB",
+          "bytes": 1458680
+        }
+      ]
+    },
+    {
+      "id": "pdf-ui",
+      "reason": "Dedicated PDF commands, skins and translations",
+      "coverage": "W01 W02 E01 P01 R01 R02",
+      "dependencies": "Keep shared themes, notices, file dialog and export resources",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\pdf_printtemplate_thumbnail\\0.png",
+          "sha256": "1F2E203D39197A9F7605CAA378347E4A9BD3F2BAC4086DF91F728FFED53CC8E8",
+          "bytes": 403
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\pdf_printtemplate_thumbnail\\1.png",
+          "sha256": "4661D75ED45A899BE11FE0E49E3A105A45C9E8273F0B7C9864504689608FCB84",
+          "bytes": 444
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\pdf_printtemplate_thumbnail\\2.png",
+          "sha256": "65DECB3FFC0DD2981C4922DABA1D29144BE720CECE3C76409AAFF8218BA10A72",
+          "bytes": 1040
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\pdf_printtemplate_thumbnail\\3.png",
+          "sha256": "811449270014DF9C374EC4B4E78E3F01734CEFA750562BC2EE933AED0EBE0047",
+          "bytes": 787
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\pdf_printtemplate_thumbnail\\4.png",
+          "sha256": "3FE7DA7A0F26F0A9CEEED4A6FD55A041BEEAD6CA268A67B0876125C1C5208F31",
+          "bytes": 392
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\pdf_printtemplate_thumbnail\\5.png",
+          "sha256": "864016D63750A291A0531FA8FCD12E4F700D52A7F9FE5D09F322404E7927BF35",
+          "bytes": 520
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\pdf.qm",
+          "sha256": "CD632070F43910E68C8AEFEAA482C3A791C0E0BA35C9819C1C532CDA02DEC905",
+          "bytes": 369845
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\pdftips.qm",
+          "sha256": "5B21207409D64F5801712DF47A1EAC3F8C1DED49CDB6F212037CC2B55F13C03E",
+          "bytes": 55124
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\classics\\Full_Screen.kuip",
+          "sha256": "778FA7190277138235660E0FC8FB183318EA1782AB4FB7E485008017E5486D57",
+          "bytes": 1020
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Convert.kuip",
+          "sha256": "697307E2D139F678B3FF4CEA914DD87282A209E6683164AD035E6B360BF95A23",
+          "bytes": 5045
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Correct.kuip",
+          "sha256": "CBC597E1CAC160D043B5B5B1370FB34BEF641055039E90E7F55B44E0FE809AC2",
+          "bytes": 699
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_EbookFile.kuip",
+          "sha256": "FE948E0E231774FDCFC3E204707201DAEEDBEBA470F28257592626686CB88E50",
+          "bytes": 992
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_EbookRead.kuip",
+          "sha256": "8988515DA0C74056E3065B042F9B7EFD58C610D252589C7C2901CBDC6C52E34B",
+          "bytes": 1648
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Edit.kuip",
+          "sha256": "597B73074D37074128488F34B9EE6D469AEE11AA3FB4A17DA876A3AE0E330DBA",
+          "bytes": 7800
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_File.kuip",
+          "sha256": "2CC0B9BD1A174215040D2B2CE8D28F1AB16BECC7A8E54C2D2726E1606509E2C9",
+          "bytes": 14763
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Font.kuip",
+          "sha256": "945253F87FB52C06721A2E2C5FB7A52BCA1D7ECD0697055547DEE14AD636A948",
+          "bytes": 3077
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_FormEdit.kuip",
+          "sha256": "D36B851D22E2FB511CF5AA817EB4A8039BE060F30A99A1C0666DB526558837BB",
+          "bytes": 5155
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_FormFilling.kuip",
+          "sha256": "67540CD1CA76B1CD7E8D424A74A8EA227AB68635A5F23FC00C85E7E63BDE75F3",
+          "bytes": 4134
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Graffiti.kuip",
+          "sha256": "9227A4111F0B3E1EFC4F6D20DFF2EFEBBB770C1ECCCA58D29B7A73744D1AD032",
+          "bytes": 3326
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Home.kuip",
+          "sha256": "71F8E23422885C5187A729A29D9159B9B8E96A070804D9CDC32C019BF3176A89",
+          "bytes": 13770
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Insertion.kuip",
+          "sha256": "AC203C0D675BCC41F4F98270B35ECF536740720F0408DED18D4818D54B318C50",
+          "bytes": 8666
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_InstructBox.kuip",
+          "sha256": "CE152F6FD84EC16674F19187F41D36732F0AABC7A8D81595E3BE7DFCA7F0A331",
+          "bytes": 6324
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Invoice.kuip",
+          "sha256": "F419546987545CC7B7603D0A934E4175CCEDFFFAD6D3FCBEC89CC7C77FD0D94B",
+          "bytes": 2983
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_MeasureTool.kuip",
+          "sha256": "35DC49B83F8BBDDD4BB954AB5E0178180901E6B4B1412CC366C15A1E6E3FD2CF",
+          "bytes": 3697
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Media.kuip",
+          "sha256": "469D2F5D825846136FFD2BC26C99BC8C6894C25EA7974449551F031C3624CC30",
+          "bytes": 2468
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Merge.kuip",
+          "sha256": "9FC3705CBB66F0DDAC240B81ECC0C55C6BAED4BD3AC4C0194BBC62204BFCBF4D",
+          "bytes": 3052
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_NewFillSign.kuip",
+          "sha256": "62A103D36AB9BF01BF9860A2B952868C46B43B113F6F2C8E29DFD5CF34B1B859",
+          "bytes": 3095
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_NewHome.kuip",
+          "sha256": "63ADC3EB79DD7FD0087F7369B69B1562FD05DDA7BA0BF2E06D405EE7B97E9BDB",
+          "bytes": 12241
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Page.kuip",
+          "sha256": "0526927828EE57FBFD7E4EA1F4018ABE785E917629FCB8FC70263D216B8E54F4",
+          "bytes": 9038
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_PathStyle.kuip",
+          "sha256": "BF873FBADF87E4B476AC03AA47A2C8E142704B0FB269A35F72B94AB5B8F05136",
+          "bytes": 7007
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_PdfProofread.kuip",
+          "sha256": "00EF606683F4170E90B32C44D2CBBFAF1287162340B390BC6DB616FD76F88C67",
+          "bytes": 3236
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_PictureEdit.kuip",
+          "sha256": "3D277A3E53478D65DC3CC651F2858323200F167DCA5FE93B89C84E64CB708ADF",
+          "bytes": 3931
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Postil.kuip",
+          "sha256": "0BE1944C95C7518CDEA438307F44C7D4F63F7894FEE398825DC6855C3658DDED",
+          "bytes": 8043
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Protect.kuip",
+          "sha256": "85B16579868D76AFE4C8564C47DD2CC8B490718CC531CEC9ECD46BD9BF78752F",
+          "bytes": 6566
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_ScannedEditPro.kuip",
+          "sha256": "5F6F43DC37D15416A97DB7632D7592B3AFBEA9AF88D9174CF3A89ACE8492A78B",
+          "bytes": 2678
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_ShapeStyle.kuip",
+          "sha256": "6A1CE32B53B3B132D54F71DDECC8CB5203B922843B3C00D4801F01C18DA48ABB",
+          "bytes": 3861
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_TableEdit.kuip",
+          "sha256": "94E959A8B26C11563834F0D80AAD40F3529384C466694CA68D34D916D1348312",
+          "bytes": 10257
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_TextCommentBox.kuip",
+          "sha256": "F6CE05A19EAA21500A538443FEF0DC91D20632B59B308FCF4D47868F1BEC8035",
+          "bytes": 5682
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_TextEdit.kuip",
+          "sha256": "DA3386AC81100180F0868BB19511C47BF0C28CC86E383921C4CED638C8199F01",
+          "bytes": 8259
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_Tools.kuip",
+          "sha256": "CD8D25DD4A30C3DB5FF313D125918EDB4EEF5C8155E293CE478D50355899C798",
+          "bytes": 4907
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\CT_WorkSpace.kuip",
+          "sha256": "08B2FD84E9663A26A6C0C255B937C2C6B13AA41F3235292B6763AB43A72ED53C",
+          "bytes": 2815
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\ongmani\\ProxyCommands.kuip",
+          "sha256": "32D0C13011AC8D78A878071256D486BA40E8BFD6BD3E643D89F385696EEE4B8E",
+          "bytes": 23445
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\pdf\\PopupMenu.kuip",
+          "sha256": "8BC1B797B20DF12249E23EE675EF2AE64DC0BC5183ABFCD7A3E9AA72EC386F82",
+          "bytes": 151304
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\pdfcommon.kuip",
+          "sha256": "2FFCDD5DCF7F499A9F91CFF0FF334D9A197E58A6BCB0A6B85D7398311B9AF62A",
+          "bytes": 183636
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\pdfcommon_readonly.kuip",
+          "sha256": "BF4C0A938D1E168D1D78DB0409CDE02E75E015BBD4D677762DD37A903E6412E6",
+          "bytes": 62198
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\pdfentries.kuip",
+          "sha256": "B11C4DCE68DC6929D54CB64642C36B9548850C4329F93043172A4B80CFB60987",
+          "bytes": 83480
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\pdfongmani.kui",
+          "sha256": "AA91D357C15490765942E06C1A6826C98845637E696538B80D2E91896C8D5DDA",
+          "bytes": 30571
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\pdfongmani_readonly.kui",
+          "sha256": "434A85AA332D461AA606B039E3DF790AF1CA33F64BBAE008ED705D379B124A4D",
+          "bytes": 9529
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\themes\\ongmanipdf.kuip",
+          "sha256": "5BC5D1391F6BFDA64C091A7C6306AC85C72658E7FE7949E7EE392ABEFFD34912",
+          "bytes": 85912
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\themes\\palette-pdf.kuip",
+          "sha256": "C024C0E02EABD92183B9E9448EBC5B8B29A38D2FCD272E2012C7D8FC8F3FFAEB",
+          "bytes": 695
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\themes\\prometheuspdf.kuip",
+          "sha256": "A0F368D57498CD492F5BE07D6106D5D6E6878F48485BE864267702962D9ED6C2",
+          "bytes": 83227
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\res\\themes\\uicontrolpdf.kuip",
+          "sha256": "C19B26FA9374CC761CE0436A66F23FAEEB7876DE49CCB8611377C655D5DA6708",
+          "bytes": 61813
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\skins\\2018white_dark\\palette-pdf.kuip",
+          "sha256": "4AC0D7352FCC44BC2A136FFDD8C2A43C02C8D237FEA796B4FC763246475742D1",
+          "bytes": 589
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\skins\\2018white_dark\\pdf.kuip",
+          "sha256": "8E3D8A70120B6B6452CD6CA78D0484354E53B273E870CA1039D38AE0E99BE210",
+          "bytes": 122580
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\skins\\2019dark\\palette-pdf.kuip",
+          "sha256": "A8AD6AD71F4C23A6D1E989608E115E10A7E06C40BC7D46400484F64F7E03174C",
+          "bytes": 589
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\skins\\2019dark\\pdf.kuip",
+          "sha256": "28CEE014611D84515EEC67F883ADA29F7A4087E221BA0A53C9288BE61EB2FF90",
+          "bytes": 45018
+        }
+      ]
+    },
+    {
+      "id": "pdf-external",
+      "reason": "External Microsoft Office PDF converters",
+      "coverage": "W01 W02 E01 P01 R01 R02",
+      "dependencies": "No MS Office integration in the lab. Keep WPS native export and the registered HTML converter",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\kmso2pdfplugins.dll",
+          "sha256": "70A8D8E63ECAB5E3C4CC01C8D42704EA7E2C4EB03E3968A0857F9A5D1B5F9BDF",
+          "bytes": 1944568
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\kmso2pdfplugins64.dll",
+          "sha256": "DC59AC3D333C6C27E6E9A3D07998203CF312B6AED5116E5481F6378B22C3C3F2",
+          "bytes": 2213880
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kapplist\\winappext\\menu_winapp.xml",
+      "sha256": "E175EC21A388D05DB7E6B1C2E7E5F193FB90D222B37B6BB8732695925F552002",
+      "bytes": 627,
+      "edits": [
+        {
+          "before": "\t<triggerCmdPhotoEdit id=\"photoeditrepair\"  appId=\"photoeditapp\" pluginName=\"photoeditapp\" action=\"repair/restoration\" onlyFmts=\"true\" text=\"@photoeditrepair\" icon=\"photoeditrepair\" fmts=\"png|bmp|jpg|jpeg|jpe|tiff|tif|dng|nef|ico|psd|svg|tga|arw|cr2|crw|heic|jfif|mrw|orf|pef|psb|raf|x3f|webp|wdp|xbm|xpm|svgz|tbi\" max=\"1\" weight=\"97\"/>\r\n",
+          "after": ""
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "root": "Applications\\photolaunch.exe",
+      "keys": [
+        {
+          "key": "",
+          "values": []
+        },
+        {
+          "key": "shell",
+          "values": []
+        },
+        {
+          "key": "shell\\open",
+          "values": [
+            {
+              "name": "FriendlyAppName",
+              "value": "WPS Photos"
+            }
+          ]
+        },
+        {
+          "key": "shell\\open\\command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\12.2.0.23196\\office6\\photolaunch.exe\" /photo /view \"%1\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "Applications\\wpspdf.exe",
+      "keys": [
+        {
+          "key": "",
+          "values": []
+        },
+        {
+          "key": "shell",
+          "values": []
+        },
+        {
+          "key": "shell\\open",
+          "values": [
+            {
+              "name": "FriendlyAppName",
+              "value": "WPS PDF"
+            }
+          ]
+        },
+        {
+          "key": "shell\\open\\command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\12.2.0.23196\\office6\\wps.exe\" /prometheus /wps \"%1\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "KWPS.PDF.9",
+      "keys": [
+        {
+          "key": "",
+          "values": [
+            {
+              "name": "",
+              "value": "WPS PDF Document"
+            },
+            {
+              "name": "AppUserModelID",
+              "value": "Kingsoft.Office.KPrometheus"
+            }
+          ]
+        },
+        {
+          "key": "DefaultIcon",
+          "values": [
+            {
+              "name": "",
+              "value": "%office%\\12.2.0.23196\\office6\\wpsofficeicon.dll,13"
+            }
+          ]
+        },
+        {
+          "key": "shell",
+          "values": [
+            {
+              "name": "",
+              "value": "open"
+            }
+          ]
+        },
+        {
+          "key": "shell\\open",
+          "values": [
+            {
+              "name": "",
+              "value": "&Open"
+            }
+          ]
+        },
+        {
+          "key": "shell\\open\\command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\12.2.0.23196\\office6\\wps.exe\" /prometheus /pdf \"%1\""
+            }
+          ]
+        },
+        {
+          "key": "shell\\print",
+          "values": [
+            {
+              "name": "",
+              "value": "&Print"
+            }
+          ]
+        },
+        {
+          "key": "shell\\print\\command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\12.2.0.23196\\office6\\wps.exe\" /prometheus /pdf /n /p \"%1\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "KWPS.EPUB.9",
+      "keys": [
+        {
+          "key": "",
+          "values": [
+            {
+              "name": "",
+              "value": "EPUB \u6587\u4ef6"
+            }
+          ]
+        },
+        {
+          "key": "DefaultIcon",
+          "values": [
+            {
+              "name": "",
+              "value": "%office%\\12.2.0.23196\\office6\\wpsofficeicon.dll,40"
+            }
+          ]
+        },
+        {
+          "key": "shell",
+          "values": []
+        },
+        {
+          "key": "shell\\open",
+          "values": [
+            {
+              "name": "FriendlyAppName",
+              "value": "WPS Office"
+            }
+          ]
+        },
+        {
+          "key": "shell\\open\\command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\12.2.0.23196\\office6\\wps.exe\" /prometheus /pdf \"%1\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "KWPS.MOBI.9",
+      "keys": [
+        {
+          "key": "",
+          "values": [
+            {
+              "name": "",
+              "value": "MOBI \u6587\u4ef6"
+            }
+          ]
+        },
+        {
+          "key": "DefaultIcon",
+          "values": [
+            {
+              "name": "",
+              "value": "%office%\\12.2.0.23196\\office6\\wpsofficeicon.dll,40"
+            }
+          ]
+        },
+        {
+          "key": "shell",
+          "values": []
+        },
+        {
+          "key": "shell\\open",
+          "values": [
+            {
+              "name": "FriendlyAppName",
+              "value": "WPS Office"
+            }
+          ]
+        },
+        {
+          "key": "shell\\open\\command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\12.2.0.23196\\office6\\wps.exe\" /prometheus /pdf \"%1\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": ".pdfwpsshellnew",
+      "keys": [
+        {
+          "key": "",
+          "values": [
+            {
+              "name": "",
+              "value": "KWPS.PDF.9"
+            }
+          ]
+        },
+        {
+          "key": "ShellNew",
+          "values": [
+            {
+              "name": "Command",
+              "value": "\"%office%\\ksolaunch.exe\" /prometheus /from=shellnew plugin://pageNewDocs?from=newfilecontextmenu&tabType=26"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "SystemFileAssociations\\.pdf\\shell\\   print",
+      "keys": [
+        {
+          "key": "",
+          "values": [
+            {
+              "name": "",
+              "value": "&Print"
+            },
+            {
+              "name": "Icon",
+              "value": "%office%\\12.2.0.23196\\office6\\mui\\default\\resource\\print\\print.ico"
+            }
+          ]
+        },
+        {
+          "key": "command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\ksolaunch.exe\" /prometheus /pdf /from=context_menu_print /n /p \"%1\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "KWPS.PDF.9.ksobak",
+      "keys": [
+        {
+          "key": "",
+          "values": [
+            {
+              "name": "",
+              "value": "WPS PDF Document"
+            },
+            {
+              "name": "AppUserModelID",
+              "value": "Kingsoft.Office.KPrometheus"
+            }
+          ]
+        },
+        {
+          "key": "DefaultIcon",
+          "values": [
+            {
+              "name": "",
+              "value": "%office%\\12.2.0.23196\\office6\\wpsofficeicon.dll,13"
+            }
+          ]
+        },
+        {
+          "key": "shell",
+          "values": [
+            {
+              "name": "",
+              "value": "open"
+            }
+          ]
+        },
+        {
+          "key": "shell\\open",
+          "values": [
+            {
+              "name": "",
+              "value": "&Open"
+            },
+            {
+              "name": "FriendlyAppName",
+              "value": "WPS PDF"
+            }
+          ]
+        },
+        {
+          "key": "shell\\open\\command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\12.2.0.23196\\office6\\wps.exe\" /prometheus /pdf \"%1\""
+            }
+          ]
+        },
+        {
+          "key": "shell\\print",
+          "values": [
+            {
+              "name": "",
+              "value": "&Print"
+            }
+          ]
+        },
+        {
+          "key": "shell\\print\\command",
+          "values": [
+            {
+              "name": "",
+              "value": "\"%office%\\12.2.0.23196\\office6\\wps.exe\" /prometheus /pdf /n /p \"%1\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": ".pdf\\KWPS.PDF.9",
+      "keys": [
+        {
+          "key": "",
+          "values": []
+        }
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "ext": "ai",
+      "icon": 24,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "arw",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "bmp",
+      "icon": 1,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "cr2",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "cr3",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "crw",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "dng",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "emf",
+      "icon": 17,
+      "spaces": 1,
+      "associated": false
+    },
+    {
+      "ext": "gif",
+      "icon": 2,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "heic",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "ico",
+      "icon": 3,
+      "spaces": 1,
+      "associated": false
+    },
+    {
+      "ext": "jfif",
+      "icon": 4,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "jpe",
+      "icon": 4,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "jpeg",
+      "icon": 19,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "jpg",
+      "icon": 4,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "mrw",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "nef",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "orf",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "pbm",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "pcx",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "pef",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "pgm",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "png",
+      "icon": 5,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "ppm",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "psb",
+      "icon": 6,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "psd",
+      "icon": 7,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "raf",
+      "icon": 12,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "ras",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "rw2",
+      "icon": 12,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "svg",
+      "icon": 18,
+      "spaces": 1,
+      "associated": false
+    },
+    {
+      "ext": "svgz",
+      "icon": 18,
+      "spaces": 1,
+      "associated": false
+    },
+    {
+      "ext": "tbi",
+      "icon": 4,
+      "spaces": 1,
+      "associated": false
+    },
+    {
+      "ext": "tga",
+      "icon": 15,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "tif",
+      "icon": 8,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "tiff",
+      "icon": 8,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "wap",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "wbm",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "wbmp",
+      "icon": 23,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "wdp",
+      "icon": 9,
+      "spaces": 1,
+      "associated": false
+    },
+    {
+      "ext": "webp",
+      "icon": 13,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "wmf",
+      "icon": 16,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "x3f",
+      "icon": 12,
+      "spaces": 2,
+      "associated": true
+    },
+    {
+      "ext": "xbm",
+      "icon": 10,
+      "spaces": 1,
+      "associated": true
+    },
+    {
+      "ext": "xmind",
+      "icon": 20,
+      "spaces": 2,
+      "associated": false
+    },
+    {
+      "ext": "xpm",
+      "icon": 11,
+      "spaces": 1,
+      "associated": true
+    }
+  ],
+  "shortcuts": [
+    {
+      "folder": "Desktop",
+      "args": "/prometheus /newFromJumplist=pdf /from=installer_desktop_shortcut"
+    },
+    {
+      "folder": "Programs",
+      "args": "/prometheus /fromksolaunch /from=installer_startmenu"
+    }
+  ]
+}

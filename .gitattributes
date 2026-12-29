@@ -7,3 +7,4 @@ profiles/compact.json -text
 profiles/home.json -text whitespace=cr-at-eol
 profiles/apps.json -text
 profiles/minimal-local.json -text
+profiles/m18.json -text

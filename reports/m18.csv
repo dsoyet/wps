@@ -1,0 +1,392 @@
+component,category,m16Files,m16Bytes,peCount,peBytes,nonPEBytes,importers,delayImporters,m16Snapshots,probeFileCreates,removedFiles,removedBytes,xmlSavings,remainingBytes
+wpscore.dll,editor and shared libraries,1,29779448,1,29779448,0,3,0,editors16|export16|first16|spell16,3,0,0,0,29779448
+kso.dll,editor and shared libraries,1,26258424,1,26258424,0,66,1,editors16|export16|first16|spell16,135,0,0,0,26258424
+kshell.dll,editor and shared libraries,1,25592824,1,25592824,0,29,0,editors16|export16|first16|spell16,17,0,0,0,25592824
+etcore.dll,editor and shared libraries,1,25039352,1,25039352,0,7,0,editors16,3,0,0,0,25039352
+etmain.dll,editor and shared libraries,1,17370616,1,17370616,0,0,0,editors16,4,0,0,0,17370616
+wpsmain.dll,editor and shared libraries,1,15938040,1,15938040,0,0,0,editors16|export16|first16|spell16,4,0,0,0,15938040
+addons/khyperion,home-file-panel,10,13915248,1,11854328,2060920,0,0,,0,10,13915248,0,0
+wppcore.dll,editor and shared libraries,1,13395960,1,13395960,0,5,0,editors16,0,0,0,0,13395960
+mui/default/prometheus_kso_res.rcc,editor resources,1,11506271,0,0,11506271,0,0,,0,0,0,0,11506271
+utility/diffbase,maintenance,21,11462131,11,10272848,1189283,0,0,,0,0,0,0,11462131
+ksolite.dll,editor and shared libraries,1,11256312,1,11256312,0,73,1,editors16|export16|first16|spell16,44,0,0,0,11256312
+wppmain.dll,editor and shared libraries,1,11232248,1,11232248,0,0,0,editors16,0,0,0,0,11232248
+etapi.dll,editor and shared libraries,1,10773496,1,10773496,0,0,0,editors16,3,0,0,0,10773496
+wpsofficeicon.dll,shell,1,10697208,1,10697208,0,0,0,,0,0,0,0,10697208
+kprometheus.dll,editor and shared libraries,1,9277944,1,9277944,0,17,0,editors16|export16|first16|spell16,19,0,0,0,9277944
+wpsapi.dll,editor and shared libraries,1,8475128,1,8475128,0,0,0,editors16|export16|first16|spell16,3,0,0,0,8475128
+data/chinesesegment,editor resources,32,8411811,0,0,8411811,0,0,,0,0,0,0,8411811
+mui/default/public_res.rcc,editor resources,1,7345397,0,0,7345397,0,0,,4,0,0,0,7345397
+wpsart,editor resources,322,6543511,0,0,6543511,0,0,,0,0,0,0,6543511
+res,editor resources,148,5964482,0,0,5964482,0,0,,62,0,0,10735,5953747
+Qt5GuiKso.dll,runtime,1,5596664,1,5596664,0,106,0,editors16|export16|first16|spell16,34,0,0,0,5596664
+addons/kpluginconfigcenter,plugin or service,6,5409308,3,5408744,564,0,0,editors16|export16|first16|spell16,85,0,0,0,5409308
+qt,runtime,15,5391752,15,5391752,0,0,0,editors16|export16|first16|spell16,86,0,0,0,5391752
+skins,editor resources,33,5374911,0,0,5374911,0,0,,0,0,0,0,5374911
+Qt5CoreKso.dll,runtime,1,5340664,1,5340664,0,148,0,editors16|export16|first16|spell16,56,0,0,0,5340664
+Qt5WidgetsKso.dll,runtime,1,4677112,1,4677112,0,60,0,editors16|export16|first16|spell16,25,0,0,0,4677112
+jsetapi.dll,editor-js,1,4439544,1,4439544,0,1,0,,0,1,4439544,0,0
+addons/kdocercore,docer,18,4329972,1,3443704,886268,0,0,,0,18,4329972,0,0
+ksoapi.dll,editor and shared libraries,1,4322808,1,4322808,0,5,0,editors16|export16|first16|spell16,6,0,0,0,4322808
+wpsuil.dll,editor and shared libraries,1,3930104,1,3930104,0,0,0,editors16|export16|first16|spell16,3,0,0,0,3930104
+wpsio.dll,editor and shared libraries,1,3892728,1,3892728,0,1,0,editors16|export16|first16|spell16,5,0,0,0,3892728
+qingipc.dll,plugin or service,1,3773944,1,3773944,0,1,0,editors16|export16|first16|spell16,15,0,0,0,3773944
+jswpsapi.dll,editor-js,1,3767800,1,3767800,0,1,0,,0,1,3767800,0,0
+kqingaccountsdk.dll,plugin or service,1,3738616,1,3738616,0,0,0,,0,0,0,0,3738616
+mui/default/prometheus_wpsoffice_res.rcc,editor resources,1,3703918,0,0,3703918,0,0,,6,0,0,0,3703918
+addons/kqingaccountsdk,plugin or service,62,3661405,0,0,3661405,0,0,,0,0,0,0,3661405
+ksomisc.exe,editor and shared libraries,1,3592184,1,3592184,0,0,0,,0,0,0,0,3592184
+wppapi.dll,editor and shared libraries,1,3495416,1,3495416,0,0,0,editors16,0,0,0,0,3495416
+addons/kcloudfiledialog,plugin or service,6,3217203,1,2416120,801083,0,0,editors16|spell16,10,0,0,0,3217203
+utility/uninst.exe,maintenance,1,3115736,1,3115736,0,0,0,,0,0,0,0,3115736
+data/WordDic.dic,editor resources,1,3047976,0,0,3047976,0,0,,0,0,0,0,3047976
+aeocenter.dll,editor and shared libraries,1,3024888,1,3024888,0,1,0,,0,0,0,0,3024888
+addons/kqingdlg,plugin or service,4,2926834,1,2736632,190202,0,0,editors16|export16|first16|spell16,7,0,0,0,2926834
+addons/kappessframework,plugin or service,13,2773896,3,2349032,424864,0,0,,0,0,0,0,2773896
+xlsxrw.dll,editor and shared libraries,1,2755576,1,2755576,0,0,0,,3,0,0,0,2755576
+addons/yunkitapi,plugin or service,1,2718712,1,2718712,0,0,0,,0,0,0,0,2718712
+libcrypto-kso-1_1.dll,runtime,1,2684408,1,2684408,0,5,1,editors16|export16|first16|spell16,11,0,0,0,2684408
+kaccountsdk.dll,plugin or service,1,2563576,1,2563576,0,0,0,editors16|export16|first16|spell16,25,0,0,0,2563576
+excelrw.dll,editor and shared libraries,1,2503160,1,2503160,0,0,0,,0,0,0,0,2503160
+wps_mojo.dll,editor and shared libraries,1,2391032,1,2391032,0,0,0,,0,0,0,0,2391032
+mui/en_US/templates/coverpage,editor resources,46,2382565,0,0,2382565,0,0,,0,0,0,0,2382565
+jswppapi.dll,editor-js,1,2331128,1,2331128,0,1,0,,0,1,2331128,0,0
+xercesc3.dll,runtime,1,2283000,1,2283000,0,1,0,,0,0,0,0,2283000
+addons/kuninstallui,maintenance,46,2192083,2,506864,1685219,0,0,,0,0,0,0,2192083
+KsoPost.exe,editor and shared libraries,1,2153976,1,2153976,0,0,0,,0,0,0,0,2153976
+addons/kpromeworkarea,plugin or service,6,2076787,1,1754104,322683,0,0,editors16|export16|first16|spell16,3,0,0,0,2076787
+ksouil.dll,editor and shared libraries,1,1991160,1,1991160,0,6,0,editors16|export16|first16|spell16,16,0,0,0,1991160
+wpsupdate_res.dll,maintenance,1,1948664,1,1948664,0,0,0,,0,0,0,0,1948664
+dicts/spellcheck,editor resources,15,1944240,0,0,1944240,0,0,,0,0,0,0,1944240
+addons/everythingsearch,plugin or service,6,1907165,2,1906328,837,0,0,,0,0,0,0,1907165
+qpdfpaint.dll,editor and shared libraries,1,1900024,1,1900024,0,0,0,export16,0,0,0,0,1900024
+mui/default/ico.rcc,editor resources,1,1892951,0,0,1892951,0,0,,0,0,0,0,1892951
+wpshtmlrw.dll,editor and shared libraries,1,1691128,1,1691128,0,0,0,,0,0,0,0,1691128
+xlsbrw.dll,editor and shared libraries,1,1658872,1,1658872,0,0,0,,0,0,0,0,1658872
+menuext,shell,4,1535985,1,1461240,74745,0,0,,0,0,0,0,1535985
+inkobj.dll,editor and shared libraries,1,1519104,1,1519104,0,0,0,,0,0,0,0,1519104
+wpsxmlrw.dll,editor and shared libraries,1,1469432,1,1469432,0,0,0,,0,0,0,0,1469432
+gdiplus.dll,runtime,1,1449984,1,1449984,0,1,17,,0,0,0,0,1449984
+addons/kwpsartstyleborder,plugin or service,2,1429194,1,189432,1239762,0,0,,0,0,0,0,1429194
+addons/kbasewebapi,web-api,1,1387512,1,1387512,0,0,0,,0,1,1387512,0,0
+pptxrw.dll,editor and shared libraries,1,1326584,1,1326584,0,0,0,editors16,0,0,0,0,1326584
+auth.dll,plugin or service,1,1311736,1,1311736,0,0,0,editors16|export16|first16|spell16,15,0,0,0,1311736
+mui/default/rainbow_res.rcc,editor resources,1,1282260,0,0,1282260,0,0,,0,0,0,0,1282260
+krt.dll,editor and shared libraries,1,1249272,1,1249272,0,121,0,editors16|export16|first16|spell16,19,0,0,0,1249272
+addons/kdcsdk,plugin or service,2,1235457,1,1215480,19977,0,0,editors16|export16|first16|spell16,35,0,0,0,1235457
+wordml12w.dll,editor and shared libraries,1,1231352,1,1231352,0,0,0,,0,0,0,0,1231352
+dbghelp.dll,maintenance,1,1213200,1,1213200,0,1,0,,0,0,0,0,1213200
+docwriter.dll,editor and shared libraries,1,1205752,1,1205752,0,0,0,,0,0,0,0,1205752
+jsapiservice.dll,editor-js,1,1203192,1,1203192,0,0,0,,0,1,1203192,0,0
+addons/kprivilegeresource,plugin or service,1,1196536,1,1196536,0,0,0,editors16|export16|first16|spell16,3,0,0,0,1196536
+ethtmlrw2.dll,editor and shared libraries,1,1178616,1,1178616,0,0,0,,0,0,0,0,1178616
+ucrtbase.dll,runtime,1,1168840,1,1168840,0,0,0,,0,0,0,0,1168840
+addons/kscreengrab,plugin or service,5,1166932,1,883704,283228,0,0,,0,0,0,0,1166932
+addons/kwebwpsmathor,plugin or service,4,1140145,0,0,1140145,0,0,,0,0,0,0,1140145
+Qt5NetworkKso.dll,runtime,1,1117688,1,1117688,0,46,0,editors16|export16|first16|spell16,15,0,0,0,1117688
+html2.dll,editor and shared libraries,1,1117176,1,1117176,0,3,0,,0,0,0,0,1117176
+wps.exe,editor and shared libraries,1,1111544,1,1111544,0,0,0,editors16|export16|first16|spell16,126,0,0,0,1111544
+wpsoffice.exe,editor and shared libraries,1,1111544,1,1111544,0,0,0,,0,0,0,0,1111544
+wpscenter.exe,editor and shared libraries,1,1085432,1,1085432,0,0,0,,0,0,0,0,1085432
+et.exe,editor and shared libraries,1,1081336,1,1081336,0,0,0,editors16,15,0,0,0,1081336
+wpp.exe,editor and shared libraries,1,1078776,1,1078776,0,0,0,editors16,0,0,0,0,1078776
+addons/ksolitejsapi,web-api,1,1062904,1,1062904,0,0,0,,0,1,1062904,0,0
+mui/en_US/et.qm,editor resources,1,1053815,0,0,1053815,0,0,,0,0,0,0,1053815
+addons/advancedexportpdf,plugin or service,4,1053592,1,837624,215968,0,0,,0,0,0,0,1053592
+kdocerjsapilite.dll,docer,1,1048056,1,1048056,0,3,0,,0,1,1048056,0,0
+data/person_emit.dat,editor resources,1,1032772,0,0,1032772,0,0,,0,0,0,0,1032772
+sqlite3.dll,editor and shared libraries,1,1016312,1,1016312,0,0,0,,0,0,0,0,1016312
+player.dll,editor and shared libraries,1,1007096,1,1007096,0,0,0,,0,0,0,0,1007096
+kaipredict.dll,other,1,986616,1,986616,0,0,0,,0,0,0,0,986616
+data/words_bin.dat,editor resources,1,986170,0,0,986170,0,0,,0,0,0,0,986170
+mui/en_US/resource/ksee,editor resources,3,983699,1,812080,171619,0,0,,0,0,0,0,983699
+addons/kappmgr,plugin or service,1,983544,1,983544,0,0,0,editors16|export16|first16|spell16,9,0,0,0,983544
+data/location_emit.dat,editor resources,1,981028,0,0,981028,0,0,,0,0,0,0,981028
+webextension.dll,other,1,980984,1,980984,0,0,0,,0,0,0,0,980984
+addons/kguidegopremium_xa,plugin or service,4,978274,1,930296,47978,0,0,,0,0,0,0,978274
+kbaseconfigcenter64.dll,other,1,947704,1,947704,0,0,0,,0,0,0,0,947704
+addons/kfeedback,plugin or service,3,934321,1,931832,2489,0,0,,1,0,0,0,934321
+kdesign.dll,other,1,929784,1,929784,0,12,0,editors16|export16|first16|spell16,15,0,0,0,929784
+cfgs,other,11,927349,0,0,927349,0,0,,103,0,0,0,927349
+wpp2doc.dll,editor and shared libraries,1,922616,1,922616,0,0,0,,0,0,0,0,922616
+addons/krecentfile,plugin or service,1,906744,1,906744,0,0,1,editors16|spell16,4,0,0,0,906744
+addons/kdocercorelite,docer,1,901624,1,901624,0,0,0,,0,1,901624,0,0
+addons/kdocerbase,docer,1,877048,1,877048,0,0,0,,0,1,877048,0,0
+document theme,editor resources,97,863943,0,0,863943,0,0,,0,0,0,0,863943
+ethtmrw.dll,editor and shared libraries,1,862712,1,862712,0,0,0,,0,0,0,0,862712
+data/Pinyin.dic,editor resources,1,857904,0,0,857904,0,0,,0,0,0,0,857904
+kbaseconfigcenter.dll,other,1,814072,1,814072,0,0,0,editors16|export16|first16|spell16,20,0,0,0,814072
+addons/kskincenter,plugin or service,10,778111,1,274424,503687,0,0,,0,0,0,0,778111
+wpphtmlrw.dll,editor and shared libraries,1,747000,1,747000,0,0,0,,0,0,0,0,747000
+addons/koptioncenter,plugin or service,7,743284,1,304632,438652,0,0,,0,0,0,0,743284
+mui/default/data/dgres.rpk,editor resources,1,729088,0,0,729088,0,0,,0,0,0,0,729088
+mui/default/resource/texture,editor resources,24,718866,0,0,718866,0,0,,0,0,0,0,718866
+addons/khelp,plugin or service,4,704913,1,378872,326041,0,0,,0,0,0,0,704913
+etxmlrw.dll,editor and shared libraries,1,695800,1,695800,0,0,0,,0,0,0,0,695800
+kwpsmenushellext64.dll,shell,1,692216,1,692216,0,0,0,,0,0,0,0,692216
+wpstablestyle.dll,editor and shared libraries,1,690680,1,690680,0,0,0,,0,0,0,0,690680
+WPS Office,shell,2,685435,1,685048,387,0,0,,0,0,0,0,685435
+ksolaunch.exe,shell,1,685048,1,685048,0,0,0,,0,0,0,0,685048
+ksojscore.dll,editor and shared libraries,1,682488,1,682488,0,1,0,,0,0,0,0,682488
+mui/en_US/kso.qm,editor resources,1,673052,0,0,673052,0,0,,0,0,0,0,673052
+mui/en_US/wps.qm,editor resources,1,664751,0,0,664751,0,0,,0,0,0,0,664751
+addons/knetwork,plugin or service,2,658140,1,657912,228,0,0,editors16|export16|first16|spell16,9,0,0,0,658140
+heif.dll,other,1,657912,1,657912,0,0,0,,0,0,0,0,657912
+addons/kwebmultformulamatch,plugin or service,5,654023,0,0,654023,0,0,,0,0,0,0,654023
+mui/default/resource/autoshape,editor resources,229,630297,0,0,630297,0,0,,0,0,0,0,630297
+excel2003htmlrw.dll,editor and shared libraries,1,620024,1,620024,0,0,0,,0,0,0,0,620024
+addons/kapplist,plugin or service,36,603574,0,0,603574,0,0,,0,0,0,0,603574
+addons/kappentryobject,plugin or service,3,602600,3,602600,0,0,0,,0,0,0,0,602600
+transerr.exe,maintenance,1,593400,1,593400,0,0,0,,0,0,0,0,593400
+rtfreader.dll,other,1,592376,1,592376,0,0,0,,0,0,0,0,592376
+kwpsmenushellext.dll,shell,1,591352,1,591352,0,0,0,,0,0,0,0,591352
+addons/kdocerresapply,docer,2,584195,1,583160,1035,0,0,,0,2,584195,0,0
+libssl-kso-1_1.dll,runtime,1,579576,1,579576,0,1,0,editors16|export16|first16|spell16,10,0,0,0,579576
+libcurl.dll,runtime,1,572408,1,572408,0,5,2,editors16|export16|first16|spell16,18,0,0,0,572408
+xml-security.dll,other,1,571384,1,571384,0,0,0,,0,0,0,0,571384
+kcrashdumper64.exe,maintenance,1,567288,1,567288,0,0,0,,0,0,0,0,567288
+mui/default/prometheus_shared_res.rcc,editor resources,1,558711,0,0,558711,0,0,,3,0,0,0,558711
+kcrashdumper.exe,maintenance,1,551416,1,551416,0,0,0,,0,0,0,0,551416
+pptwriter.dll,editor and shared libraries,1,532984,1,532984,0,0,0,,0,0,0,0,532984
+mui/en_US/templates/wps,editor resources,12,529942,0,0,529942,0,0,,0,0,0,0,529942
+kccservice.dll,other,1,524792,1,524792,0,0,0,editors16|export16|first16|spell16,15,0,0,0,524792
+data/verify_hash.dat,editor resources,1,521364,0,0,521364,0,0,,0,0,0,0,521364
+kdocerjsapi.dll,docer,1,520696,1,520696,0,1,0,,0,1,520696,0,0
+utility/crcmap.dat,maintenance,1,512266,0,0,512266,0,0,,0,0,0,0,512266
+mui/default/resource/layout,editor resources,36,503401,0,0,503401,0,0,,0,0,0,0,503401
+kccbasicservice.dll,other,1,498680,1,498680,0,0,0,,0,0,0,0,498680
+pptreader.dll,editor and shared libraries,1,496632,1,496632,0,0,0,,0,0,0,0,496632
+mui/default/prometheus_xa_res.rcc,editor resources,1,492852,0,0,492852,0,0,,0,0,0,0,492852
+libhunspell.dll,runtime,1,470520,1,470520,0,0,0,spell16,0,0,0,0,470520
+addons/kwpsmathor,plugin or service,5,469713,1,466424,3289,0,0,,0,0,0,0,469713
+mui/default/templates/printTemplate.pdf,editor resources,1,456682,0,0,456682,0,0,,0,0,0,0,456682
+kdownload.dll,other,1,443384,1,443384,0,14,2,editors16|export16|first16|spell16,16,0,0,0,443384
+msvcp140.dll,runtime,1,437680,1,437680,0,156,0,editors16|export16|first16|spell16,12,0,0,0,437680
+libde265.dll,runtime,1,437240,1,437240,0,1,0,,0,0,0,0,437240
+data/unigram.dat,editor resources,1,431028,0,0,431028,0,0,,0,0,0,0,431028
+w11mdp.dll,other,1,429560,1,429560,0,0,0,,0,0,0,0,429560
+kdynsdk.dll,other,1,409592,1,409592,0,0,0,,0,0,0,0,409592
+mui/default/resource/media,editor resources,19,407780,0,0,407780,0,0,,0,0,0,0,407780
+addons/kodfconverthelper_xa,plugin or service,3,407589,1,406008,1581,0,0,,0,0,0,0,407589
+Qt5SvgKso.dll,runtime,1,401912,1,401912,0,12,0,editors16|export16|first16|spell16,21,0,0,0,401912
+addons/konlinegradient,docer,6,399483,1,396792,2691,0,0,,2,6,399483,0,0
+addons/kspostpay,plugin or service,1,397816,1,397816,0,0,0,,0,0,0,0,397816
+addons/kconfigcentersdk,plugin or service,1,380920,1,380920,0,0,0,,0,0,0,0,380920
+mui/en_US/wpp.qm,editor resources,1,378261,0,0,378261,0,0,,0,0,0,0,378261
+mui/default/kliteui.rcc,editor resources,1,371345,0,0,371345,0,0,,3,0,0,0,371345
+wpsapiex.dll,editor and shared libraries,1,371192,1,371192,0,0,3,editors16|export16|first16|spell16,6,0,0,0,371192
+addons/kwpsinco_xa,plugin or service,1,366584,1,366584,0,0,0,,0,0,0,0,366584
+addons/kccsdk,plugin or service,1,365048,1,365048,0,0,0,editors16|export16|first16|spell16,15,0,0,0,365048
+mui/default/resource/cloudref,editor resources,3,359901,0,0,359901,0,0,,0,0,0,0,359901
+addons/kclouddocs,plugin or service,10,354994,1,213496,141498,0,0,,0,0,0,0,354994
+addons/kwpsincparser,plugin or service,1,348664,1,348664,0,0,0,,0,0,0,0,348664
+Microsoft.WindowsAppRuntime.Bootstrap.dll,other,1,343088,1,343088,0,1,0,,0,0,0,0,343088
+mui/default/resource/filedialog,editor resources,220,337794,0,0,337794,0,0,,2,0,0,0,337794
+Qt5PrintSupportKso.dll,runtime,1,333816,1,333816,0,2,1,,0,0,0,0,333816
+addons/wpppresentationtool,plugin or service,1,316408,1,316408,0,0,0,,0,0,0,0,316408
+kwpswnsserver.exe,other,1,314872,1,314872,0,0,0,,0,0,0,0,314872
+kde.dll,other,1,311800,1,311800,0,0,0,,0,0,0,0,311800
+addons/kfeedbackdlg,plugin or service,7,306282,1,275960,30322,0,0,,0,0,0,0,306282
+kprint.dll,other,1,303096,1,303096,0,0,0,,0,0,0,0,303096
+thirdpartylegalnotices.txt,other,1,300945,0,0,300945,0,0,,0,0,0,0,300945
+kbase.dll,other,1,297976,1,297976,0,69,0,editors16|export16|first16|spell16,18,0,0,0,297976
+werhandler.dll,maintenance,1,278520,1,278520,0,0,0,,0,0,0,0,278520
+mui/default/prometheus_common_res.rcc,editor resources,1,278244,0,0,278244,0,0,,0,0,0,0,278244
+addons/kpluginrunner,plugin or service,2,278203,1,278008,195,0,0,,0,0,0,0,278203
+addons/kothercloudservice,plugin or service,3,274261,1,272888,1373,0,0,,0,0,0,0,274261
+addons/kprocessservice,plugin or service,1,269304,1,269304,0,0,0,,0,0,0,0,269304
+vccorlib140.dll,other,1,268720,1,268720,0,0,0,,0,0,0,0,268720
+mui/default/resource/nse,editor resources,5,259175,0,0,259175,0,0,,0,0,0,0,259175
+KSOXEV64.dll,editor and shared libraries,1,254456,1,254456,0,0,0,,0,0,0,0,254456
+data/guess_language,editor resources,67,252001,0,0,252001,0,0,,0,0,0,0,252001
+addons/jsetapiex,editor-js,1,245240,1,245240,0,0,0,,0,1,245240,0,0
+concrt140.dll,runtime,1,244672,1,244672,0,0,0,,0,0,0,0,244672
+wpswordtool.dll,editor and shared libraries,1,238072,1,238072,0,0,0,,0,0,0,0,238072
+mui/en_US/resource/help,editor resources,1,229400,0,0,229400,0,0,,0,0,0,0,229400
+Qt5WinExtrasKso.dll,runtime,1,222712,1,222712,0,10,1,editors16|export16|first16|spell16,9,0,0,0,222712
+wpscompiler.dll,editor and shared libraries,1,222712,1,222712,0,0,0,,0,0,0,0,222712
+utility/installfilelist.dat,maintenance,1,222493,0,0,222493,0,0,,0,0,0,0,222493
+vbeapi.dll,other,1,208888,1,208888,0,0,3,,0,0,0,0,208888
+ksolog.dll,editor and shared libraries,1,205816,1,205816,0,0,0,editors16|export16|first16|spell16,30,0,0,0,205816
+mui/en_US/qing.qm,editor resources,1,204190,0,0,204190,0,0,,0,0,0,0,204190
+addons/jswppapiex,editor-js,1,196088,1,196088,0,0,0,,0,1,196088,0,0
+addons/jswpsapiex,editor-js,1,193016,1,193016,0,0,0,,0,1,193016,0,0
+kinfosdk.dll,other,1,186872,1,186872,0,0,0,editors16|first16|spell16,0,0,0,0,186872
+addons/kspellcheckset,plugin or service,4,179043,1,169464,9579,0,0,,0,0,0,0,179043
+addons/kwpscloudskin,plugin or service,8,176751,1,79864,96887,0,0,editors16|spell16,10,0,0,0,176751
+addons/kextensionmgr,plugin or service,1,175096,1,175096,0,0,0,,0,0,0,0,175096
+Qt5XmlKso.dll,runtime,1,175096,1,175096,0,21,1,editors16|export16|first16|spell16,15,0,0,0,175096
+mediaplayer.dll,other,1,174584,1,174584,0,0,0,,0,0,0,0,174584
+msvcp140_2.dll,runtime,1,167344,1,167344,0,0,0,,0,0,0,0,167344
+mui/en_US/templates/Wpp Default Object,editor resources,40,166673,0,0,166673,0,0,,0,0,0,0,166673
+addons/ksandbox,plugin or service,1,163832,1,163832,0,0,0,,0,0,0,0,163832
+mui/en_US/prometheus_kso_res.rcc,editor resources,1,163388,0,0,163388,0,0,,0,0,0,0,163388
+KSOXMLED.exe,editor and shared libraries,1,160760,1,160760,0,0,0,,0,0,0,0,160760
+refEdit.dll,other,1,158712,1,158712,0,0,0,,0,0,0,0,158712
+mui/default/ksomisc.rcc,editor resources,1,155918,0,0,155918,0,0,,0,0,0,0,155918
+addons/klearningtips,plugin or service,4,155403,1,154104,1299,0,0,spell16,0,0,0,0,155403
+addons/html2pdf,plugin or service,1,150520,1,150520,0,0,0,,0,0,0,0,150520
+mui/en_US/wpsoffice.qm,editor resources,1,147998,0,0,147998,0,0,,0,0,0,0,147998
+addons/kgdpragreement,plugin or service,13,144849,1,114680,30169,0,0,editors16|export16|first16|spell16,4,0,0,0,144849
+htmlpub.dll,other,1,141304,1,141304,0,2,0,,0,0,0,0,141304
+kstartscreenpinchecker64.exe,other,1,140792,1,140792,0,0,0,,0,0,0,0,140792
+mui/en_US/wpstips.qm,editor resources,1,137360,0,0,137360,0,0,,0,0,0,0,137360
+pintaskbar.exe,other,1,129016,1,129016,0,0,0,,0,0,0,0,129016
+StartScreenTile,shell,4,122005,0,0,122005,0,0,,0,0,0,0,122005
+kimalloc.dll,other,1,121336,1,121336,0,0,1,editors16|export16|first16|spell16,15,0,0,0,121336
+addons/kpluginwrapper,plugin or service,2,117787,1,117752,35,0,0,,0,0,0,0,117787
+mui/default/resource/splash,editor resources,3,115292,0,0,115292,0,0,,0,0,0,0,115292
+thirdpartylegalnoticesforpdf.rtf,other,1,114247,0,0,114247,0,0,,0,0,0,0,114247
+mui/en_US/ettips.qm,editor resources,1,113812,0,0,113812,0,0,,0,0,0,0,113812
+inkstrokemodeler.dll,other,1,112120,1,112120,0,0,0,,0,0,0,0,112120
+kstartscreenpinchecker.exe,other,1,112120,1,112120,0,0,0,,0,0,0,0,112120
+mui/default/resource/watermark,editor resources,15,111446,0,0,111446,0,0,,0,0,0,0,111446
+IRLAS.dll,other,1,102392,1,102392,0,0,0,,2,0,0,0,102392
+msaddndr.dll,other,1,99136,1,99136,0,0,0,,0,0,0,0,99136
+addons/kwhatsnew,plugin or service,2,95382,1,94712,670,0,0,,0,0,0,0,95382
+krpt.dll,other,1,94200,1,94200,0,16,0,editors16|export16|first16|spell16,15,0,0,0,94200
+mui/default/templates/builtin.wpt,editor resources,1,92160,0,0,92160,0,0,,11,0,0,0,92160
+mui/en_US/wpptips.qm,editor resources,1,89230,0,0,89230,0,0,,0,0,0,0,89230
+data/extend_dict.dat,editor resources,1,88026,0,0,88026,0,0,,0,0,0,0,88026
+addons/kvipupgradepage_xa,plugin or service,1,79352,1,79352,0,0,0,,0,0,0,0,79352
+addons/kdoc2ppt,plugin or service,1,78840,1,78840,0,0,0,,0,0,0,0,78840
+txtrw.dll,other,1,77304,1,77304,0,0,0,spell16,0,0,0,0,77304
+vcruntime140.dll,runtime,1,77240,1,77240,0,194,0,editors16|export16|first16|spell16,14,0,0,0,77240
+wppoutline.dll,editor and shared libraries,1,74744,1,74744,0,0,0,,0,0,0,0,74744
+wppirm.xml,editor and shared libraries,1,72220,0,0,72220,0,0,,0,0,0,0,72220
+wpsirm.xml,editor and shared libraries,1,72220,0,0,72220,0,0,,0,0,0,0,72220
+etirm.xml,editor and shared libraries,1,72212,0,0,72212,0,0,,0,0,0,0,72212
+addons/kjsapipage,web-api,1,70136,1,70136,0,0,0,,0,1,70136,0,0
+ksqlite3.dll,other,1,69112,1,69112,0,1,1,,0,0,0,0,69112
+mui/default/resource/hanzidict,editor resources,1,67742,0,0,67742,0,0,,0,0,0,0,67742
+ksaddndr.dll,other,1,66552,1,66552,0,0,0,,0,0,0,0,66552
+api-ms-win-crt-private-l1-1-0.dll,runtime,1,65992,1,65992,0,0,0,,0,0,0,0,65992
+mui/en_US/ksomisc.qm,editor resources,1,62232,0,0,62232,0,0,,0,0,0,0,62232
+mui/en_US/templates/et,editor resources,6,61735,0,0,61735,0,0,,0,0,0,0,61735
+PinyinTagger.dll,other,1,61432,1,61432,0,0,0,,0,0,0,0,61432
+qrencode.dll,other,1,59384,1,59384,0,0,1,,0,0,0,0,59384
+friso.dll,other,1,58872,1,58872,0,0,0,,0,0,0,0,58872
+mui/default/resource/xlsx,editor resources,10,58067,0,0,58067,0,0,,0,0,0,0,58067
+gesture.dll,other,1,56824,1,56824,0,0,0,,0,0,0,0,56824
+wordconvert.dll,editor and shared libraries,1,54264,1,54264,0,0,0,,0,0,0,0,54264
+kdeskapi.dll,other,1,53752,1,53752,0,0,0,,0,0,0,0,53752
+mui/default/templates/newfile.dps,editor resources,1,53248,0,0,53248,0,0,,0,0,0,0,53248
+griddrawer.dll,other,1,51704,1,51704,0,0,0,export16,3,0,0,0,51704
+mui/en_US/ksotips.qm,editor resources,1,50770,0,0,50770,0,0,,0,0,0,0,50770
+vbe6ext.olb,other,1,47704,1,47704,0,0,0,,0,0,0,0,47704
+mui/en_US/kaccountsdk.qm,editor resources,1,47652,0,0,47652,0,0,,0,0,0,0,47652
+addons/ktouchpad,plugin or service,1,47096,1,47096,0,0,0,editors16|export16|first16|spell16,8,0,0,0,47096
+mui/en_US/templates/secdoctemplate.ppt,editor resources,1,46592,0,0,46592,0,0,,0,0,0,0,46592
+Qt5ConcurrentKso.dll,runtime,1,45048,1,45048,0,1,0,,0,0,0,0,45048
+mui/default/resource/bullets,editor resources,60,44711,0,0,44711,0,0,,0,0,0,0,44711
+mui/default/resource/pdfwatermark,editor resources,2,42705,0,0,42705,0,0,,0,0,0,0,42705
+mui/default/templates/default.pptx,editor resources,1,40199,0,0,40199,0,0,,0,0,0,0,40199
+mui/en_US/kliteui.qm,editor resources,1,39822,0,0,39822,0,0,,12,0,0,0,39822
+mui/default/common_premiumguide_res.rcc,editor resources,1,38053,0,0,38053,0,0,,0,0,0,0,38053
+mui/en_US/templates/secdoctemplate.xls,editor resources,1,35840,0,0,35840,0,0,,0,0,0,0,35840
+addons/kpaintconfig,plugin or service,4,34509,0,0,34509,0,0,,0,0,0,0,34509
+mui/lang_list/lang_list.json,editor resources,1,33960,0,0,33960,0,0,,0,0,0,0,33960
+xlcall32.dll,other,1,31224,1,31224,0,0,0,,0,0,0,0,31224
+mui/default/templates/newchart.et,editor resources,1,30208,0,0,30208,0,0,,0,0,0,0,30208
+kwinappinstaller.exe,other,1,29176,1,29176,0,0,0,,0,0,0,0,29176
+mui/default/templates/newfile.pptx,editor resources,1,27932,0,0,27932,0,0,,0,0,0,0,27932
+mui/default/templates/Wpp Default Object,editor resources,1,27932,0,0,27932,0,0,,0,0,0,0,27932
+mui/default/resource/ksee,editor resources,1,27092,0,0,27092,0,0,,0,0,0,0,27092
+mui/default/kdesign.rcc,editor resources,1,22619,0,0,22619,0,0,,15,0,0,0,22619
+msvcp140_1.dll,runtime,1,22464,1,22464,0,0,0,,0,0,0,0,22464
+stdole.dll,other,1,22344,1,22344,0,0,0,,0,0,0,0,22344
+api-ms-win-crt-math-l1-1-0.dll,runtime,1,21960,1,21960,0,124,0,,0,0,0,0,21960
+mui/en_US/jside.qm,editor resources,1,20417,0,0,20417,0,0,,0,0,0,0,20417
+msvcp140_codecvt_ids.dll,runtime,1,20000,1,20000,0,1,0,editors16|export16|first16|spell16,10,0,0,0,20000
+api-ms-win-crt-multibyte-l1-1-0.dll,runtime,1,19400,1,19400,0,10,0,,0,0,0,0,19400
+api-ms-win-crt-string-l1-1-0.dll,runtime,1,17864,1,17864,0,122,0,,0,0,0,0,17864
+api-ms-win-crt-stdio-l1-1-0.dll,runtime,1,17352,1,17352,0,119,0,,0,0,0,0,17352
+mui/en/config/replace_as_you_type.cfg,editor resources,1,16621,0,0,16621,0,0,,0,0,0,0,16621
+api-ms-win-crt-runtime-l1-1-0.dll,runtime,1,15808,1,15808,0,196,0,,0,0,0,0,15808
+api-ms-win-crt-convert-l1-1-0.dll,runtime,1,15304,1,15304,0,73,0,,0,0,0,0,15304
+api-ms-win-core-file-l1-1-0.dll,runtime,1,14792,1,14792,0,2,0,,0,0,0,0,14792
+mui/default/config/wpslist.cfg,editor resources,1,14330,0,0,14330,0,0,,0,0,0,0,14330
+api-ms-win-core-localization-l1-2-0.dll,runtime,1,13768,1,13768,0,3,0,,0,0,0,0,13768
+api-ms-win-core-processthreads-l1-1-0.dll,runtime,1,13768,1,13768,0,3,0,,0,0,0,0,13768
+api-ms-win-crt-time-l1-1-0.dll,runtime,1,13760,1,13760,0,67,0,,0,0,0,0,13760
+data/combineformulafuntions.xml,editor resources,1,13278,0,0,13278,0,0,,0,0,0,0,13278
+api-ms-win-core-synch-l1-1-0.dll,runtime,1,13256,1,13256,0,3,0,,0,0,0,0,13256
+api-ms-win-crt-filesystem-l1-1-0.dll,runtime,1,13248,1,13248,0,60,0,,0,0,0,0,13248
+mui/en_US/templates/secdoctemplate.doc,editor resources,1,12800,0,0,12800,0,0,,0,0,0,0,12800
+api-ms-win-core-libraryloader-l1-1-0.dll,runtime,1,12232,1,12232,0,1,0,,0,0,0,0,12232
+api-ms-win-core-processenvironment-l1-1-0.dll,runtime,1,12232,1,12232,0,2,0,,0,0,0,0,12232
+api-ms-win-core-sysinfo-l1-1-0.dll,runtime,1,12232,1,12232,0,4,0,,0,0,0,0,12232
+api-ms-win-crt-conio-l1-1-0.dll,runtime,1,12232,1,12232,0,0,0,,0,0,0,0,12232
+api-ms-win-crt-heap-l1-1-0.dll,runtime,1,12232,1,12232,0,191,0,,0,0,0,0,12232
+api-ms-win-crt-process-l1-1-0.dll,runtime,1,12232,1,12232,0,0,0,,0,0,0,0,12232
+api-ms-win-core-console-l1-1-0.dll,runtime,1,11720,1,11720,0,1,0,,0,0,0,0,11720
+api-ms-win-core-heap-l1-1-0.dll,runtime,1,11720,1,11720,0,3,0,,0,0,0,0,11720
+api-ms-win-core-interlocked-l1-1-0.dll,runtime,1,11720,1,11720,0,2,0,,0,0,0,0,11720
+api-ms-win-core-memory-l1-1-0.dll,runtime,1,11720,1,11720,0,4,0,,0,0,0,0,11720
+api-ms-win-core-processthreads-l1-1-1.dll,runtime,1,11720,1,11720,0,3,0,,0,0,0,0,11720
+api-ms-win-core-timezone-l1-1-0.dll,runtime,1,11720,1,11720,0,1,0,,0,0,0,0,11720
+api-ms-win-crt-environment-l1-1-0.dll,runtime,1,11720,1,11720,0,24,0,,0,0,0,0,11720
+api-ms-win-crt-locale-l1-1-0.dll,runtime,1,11720,1,11720,0,29,0,,0,0,0,0,11720
+api-ms-win-crt-utility-l1-1-0.dll,runtime,1,11720,1,11720,0,44,0,,0,0,0,0,11720
+api-ms-win-core-console-l1-2-0.dll,runtime,1,11712,1,11712,0,0,0,,0,0,0,0,11712
+api-ms-win-core-synch-l1-2-0.dll,runtime,1,11712,1,11712,0,3,0,,0,0,0,0,11712
+api-ms-win-core-file-l1-2-0.dll,runtime,1,11416,1,11416,0,1,0,,0,0,0,0,11416
+api-ms-win-core-datetime-l1-1-0.dll,runtime,1,11208,1,11208,0,1,0,,0,0,0,0,11208
+api-ms-win-core-errorhandling-l1-1-0.dll,runtime,1,11208,1,11208,0,4,0,,0,0,0,0,11208
+api-ms-win-core-file-l2-1-0.dll,runtime,1,11208,1,11208,0,1,0,,0,0,0,0,11208
+api-ms-win-core-handle-l1-1-0.dll,runtime,1,11208,1,11208,0,3,0,,0,0,0,0,11208
+api-ms-win-core-rtlsupport-l1-1-0.dll,runtime,1,11208,1,11208,0,1,0,,0,0,0,0,11208
+api-ms-win-core-string-l1-1-0.dll,runtime,1,11208,1,11208,0,3,0,,0,0,0,0,11208
+api-ms-win-core-util-l1-1-0.dll,runtime,1,11208,1,11208,0,2,0,,0,0,0,0,11208
+API-MS-Win-core-xstate-l2-1-0.dll,runtime,1,11208,1,11208,0,0,0,,0,0,0,0,11208
+api-ms-win-core-debug-l1-1-0.dll,runtime,1,11200,1,11200,0,2,0,,0,0,0,0,11200
+api-ms-win-core-namedpipe-l1-1-0.dll,runtime,1,11200,1,11200,0,1,0,,0,0,0,0,11200
+mui/default/config/envelopesproperties.cfg,editor resources,1,10981,0,0,10981,0,0,,0,0,0,0,10981
+api-ms-win-core-profile-l1-1-0.dll,runtime,1,10696,1,10696,0,3,0,,0,0,0,0,10696
+extensibility.dll,other,1,10584,1,10584,0,0,0,,0,0,0,0,10584
+mui/default/resource/webdlg,editor resources,4,10442,0,0,10442,0,0,,0,0,0,0,10442
+mui/default/templates/Normal.dotm,editor resources,1,10125,0,0,10125,0,0,,0,0,0,0,10125
+addons/kblockhost,plugin or service,1,9285,0,0,9285,0,0,,0,0,0,0,9285
+mui/default/templates/newfile.wps,editor resources,1,9216,0,0,9216,0,0,,0,0,0,0,9216
+mui/default/config/idstr.cfg,editor resources,1,8621,0,0,8621,0,0,,0,0,0,0,8621
+mui/default/resource/print,editor resources,1,7886,0,0,7886,0,0,,0,0,0,0,7886
+mui/default/templates/default.dpt,editor resources,1,7168,0,0,7168,0,0,,0,0,0,0,7168
+mui/default/templates/newfile.et,editor resources,1,7168,0,0,7168,0,0,,0,0,0,0,7168
+data/secrule.dic,editor resources,1,7008,0,0,7008,0,0,,0,0,0,0,7008
+data/firrule.dic,editor resources,1,6698,0,0,6698,0,0,,0,0,0,0,6698
+mui/default/templates/newfile.xlsx,editor resources,1,4782,0,0,4782,0,0,,0,0,0,0,4782
+addons/kprivilegerespack,plugin or service,2,4081,0,0,4081,0,0,,0,0,0,0,4081
+setupplugincfg,other,1,3494,0,0,3494,0,0,,0,0,0,399,3095
+mui/en_US/resource/pdfwatermark,editor resources,1,3171,0,0,3171,0,0,,0,0,0,0,3171
+mui/default/templates/mergefield.csv,editor resources,1,2306,0,0,2306,0,0,,0,0,0,0,2306
+data/CharDic.dic,editor resources,1,2278,0,0,2278,0,0,,0,0,0,0,2278
+mui/default/config/wpplist.cfg,editor resources,1,2058,0,0,2058,0,0,,0,0,0,0,2058
+dicts/thesaurus,editor resources,2,1720,0,0,1720,0,0,,0,0,0,0,1720
+data/person_trans.dat,editor resources,1,1633,0,0,1633,0,0,,0,0,0,0,1633
+mui/en_US/en_US.png,editor resources,1,1529,0,0,1529,0,0,,0,0,0,0,1529
+mui/en_GB/flag.png,editor resources,1,1493,0,0,1493,0,0,,0,0,0,0,1493
+addons/kdns,plugin or service,1,1473,0,0,1473,0,0,,0,0,0,0,1473
+mui/default/config/datetimeformat.cfg,editor resources,1,1277,0,0,1277,0,0,,0,0,0,0,1277
+mui/en_US/config/numberformat.cfg,editor resources,1,1020,0,0,1020,0,0,,0,0,0,0,1020
+mui/default/resource/contentcontrol,editor resources,3,942,0,0,942,0,0,,0,0,0,0,942
+mui/default/config/numberformat.cfg,editor resources,1,819,0,0,819,0,0,,0,0,0,0,819
+utility/install.ini,maintenance,1,596,0,0,596,0,0,,24,0,0,0,596
+data/location_trans.dat,editor resources,1,583,0,0,583,0,0,,0,0,0,0,583
+mui/default/config/printpaper.cfg,editor resources,1,513,0,0,513,0,0,,0,0,0,0,513
+mui/en_US/templates/wpp,editor resources,1,489,0,0,489,0,0,,0,0,0,0,489
+mui/default/config/controldatetimeformat.cfg,editor resources,1,447,0,0,447,0,0,,0,0,0,0,447
+ksolaunch.VisualElementsManifest.xml,shell,1,387,0,0,387,0,0,,0,0,0,0,387
+ksomisc.VisualElementsManifest.xml,editor and shared libraries,1,341,0,0,341,0,0,,0,0,0,0,341
+mui/lang_list/community.png,editor resources,1,280,0,0,280,0,0,,0,0,0,0,280
+qt.conf,runtime,1,271,0,0,271,0,0,,15,0,0,0,271
+mui/lang_list/beta.png,editor resources,1,237,0,0,237,0,0,,0,0,0,0,237
+mui/en_US/config/wpsfieldnumber.cfg,editor resources,1,234,0,0,234,0,0,,0,0,0,0,234
+mui/default/config/downloadIrmUrl.cfg,editor resources,1,150,0,0,150,0,0,,0,0,0,0,150
+mui/en_GB/lang.conf,editor resources,1,126,0,0,126,0,0,,25,0,0,0,126
+mui/en_US/lang.conf,editor resources,1,122,0,0,122,0,0,,56,0,0,0,122
+data/person_roles.dat,editor resources,1,49,0,0,49,0,0,,0,0,0,0,49
+mui/en/lang.conf,editor resources,1,44,0,0,44,0,0,,56,0,0,0,44
+data/location_roles.dat,editor resources,1,28,0,0,28,0,0,,0,0,0,0,28
+mui/en_GB/config/replace_as_you_type.cfg,editor resources,1,22,0,0,22,0,0,,0,0,0,0,22
+mui/default/config/replace_as_you_type.cfg,editor resources,1,15,0,0,15,0,0,,0,0,0,0,15
+mui/en_US/config/replace_as_you_type.cfg,editor resources,1,15,0,0,15,0,0,,0,0,0,0,15

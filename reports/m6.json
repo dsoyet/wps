@@ -1,0 +1,205 @@
+{
+  "overlay": "m6probe",
+  "parent": "ready",
+  "outbound": false,
+  "groups": [
+    {
+      "group": "ai",
+      "isolated": 528,
+      "restored": 528,
+      "files": 264,
+      "bytes": 46496812
+    },
+    {
+      "group": "aiworker",
+      "isolated": 2,
+      "restored": 2,
+      "files": 2,
+      "bytes": 690672
+    },
+    {
+      "group": "cefgb",
+      "isolated": 1,
+      "restored": 1,
+      "files": 1,
+      "bytes": 330667
+    },
+    {
+      "group": "cefvk",
+      "isolated": 3,
+      "restored": 3,
+      "files": 3,
+      "bytes": 4970074
+    },
+    {
+      "group": "space",
+      "isolated": 14,
+      "restored": 14,
+      "files": 14,
+      "bytes": 13232422
+    },
+    {
+      "group": "start",
+      "isolated": 30,
+      "restored": 30,
+      "files": 30,
+      "bytes": 21461227
+    },
+    {
+      "group": "sync",
+      "isolated": 47,
+      "restored": 47,
+      "files": 47,
+      "bytes": 38540232
+    },
+    {
+      "group": "template",
+      "isolated": 26,
+      "restored": 26,
+      "files": 26,
+      "bytes": 594824
+    }
+  ],
+  "dllFilter": [
+    "kaccountsdk",
+    "kqingaccountsdk",
+    "kqingdlg",
+    "kstartpage",
+    "knewdocs",
+    "ktemplatepage",
+    "kdocerresnetwork",
+    "jscefservice",
+    "kcefwebview",
+    "libcef",
+    "jsapibrowser",
+    "vk_swiftshader",
+    "vulkan-1",
+    "kwpsaigc",
+    "kcopilotentry",
+    "kwpscopilot",
+    "kaichatclient",
+    "kcopilotserver",
+    "officespace",
+    "ksharedoc",
+    "qingbangong",
+    "wpscloudsvrimp",
+    "ktaskschdtool",
+    "kmessagepushcenter"
+  ],
+  "m6baseline": [
+    "jsapibrowser",
+    "jscefservice",
+    "kaccountsdk",
+    "kcopilotentry",
+    "kqingdlg",
+    "ksharedoc",
+    "kwpsaigc",
+    "libcef",
+    "officespace",
+    "vk_swiftshader",
+    "vulkan-1"
+  ],
+  "relativeToBaseline": {
+    "m6aisolo": {
+      "additional": [],
+      "absent": [
+        "kcopilotentry",
+        "kwpsaigc",
+        "vulkan-1"
+      ]
+    },
+    "m6aiworkersolo": {
+      "additional": [
+        "kwpscopilot"
+      ],
+      "absent": [
+        "vulkan-1"
+      ]
+    },
+    "m6cefgbsolo": {
+      "additional": [
+        "kqingaccountsdk",
+        "kstartpage"
+      ],
+      "absent": [
+        "vulkan-1"
+      ]
+    },
+    "m6cefvksolo": {
+      "additional": [
+        "kstartpage"
+      ],
+      "absent": [
+        "vk_swiftshader",
+        "vulkan-1"
+      ]
+    },
+    "m6new": {
+      "additional": [
+        "kcefwebview",
+        "knewdocs"
+      ],
+      "absent": []
+    },
+    "m6spacesolo": {
+      "additional": [],
+      "absent": [
+        "ksharedoc",
+        "officespace"
+      ]
+    },
+    "m6start": {
+      "additional": [
+        "kcefwebview",
+        "kstartpage"
+      ],
+      "absent": []
+    },
+    "m6startsolo": {
+      "additional": [],
+      "absent": []
+    },
+    "m6syncsolo": {
+      "additional": [
+        "kstartpage"
+      ],
+      "absent": []
+    },
+    "m6templatesolo": {
+      "additional": [
+        "kcefwebview",
+        "knewdocs"
+      ],
+      "absent": []
+    },
+    "m6vksign": {
+      "additional": [
+        "kcefwebview",
+        "kqingaccountsdk",
+        "kstartpage"
+      ],
+      "absent": [
+        "vk_swiftshader",
+        "vulkan-1"
+      ]
+    }
+  },
+  "screenshotSHA256": {
+    "m6start.png": "C5747ADE26CAA461B173199D756CD5DD5D9D5AF23E382DB67EF0B983C1009B7B",
+    "m6airesponse.png": "CFF74D2C98F76C26DB160FBE2195BF20F793863C637321D238EF011047EA8716",
+    "m6aiworkerresponse.png": "60EE7120ADBBBD8A08E5F486F25D069E1AE576BD3C72626C17DA80B5499A6E23",
+    "m6synchome.png": "7991410EA45349691730460298F9A29AFB5B65A817DBF64BBBF52AF5C3286DCA",
+    "m6spacesolo.png": "9412752B8EB15ECBFFBD5A44157B91A75A84D00B827DA0966482E9113DAB1775",
+    "m6spacemenu.png": "244EA358B2EE2F387BB9DB0F2DF223D3FC943D4C912FFACA725498B30E94DB5C",
+    "m6nohome2.png": "645E9B545F31F2AE2A7FD89402880532DC4012FA1F07D3A7FF0338B8B1428FB7",
+    "m6blank.png": "45E892416F58A4E663424998FF25D310BFCD43C929B9EFEE93B52E27AE5A1B65",
+    "m6vksign.png": "FD326A8C0DDDD3D59078AE3BE0EC0FADEE175A85C54BAF9BEFB23C0D99935942",
+    "m6gbsign.png": "B972A6F635E79610E6D09178A3CA887317A8A13F44B755CE445B27323505BF6C"
+  },
+  "finalVerify": {
+    "state": "trimmed",
+    "removed": 97,
+    "tasksDisabled": 4,
+    "changes": 0
+  }
+}

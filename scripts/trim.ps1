@@ -7,8 +7,16 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $version='12.2.0.23196'
 $baseline='B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A'
-if ((Get-FileHash -LiteralPath $Profile).Hash -ne '06B9C00EE4E67A8A2A1B67241D7DF7C58E1E71421447CB3AA5B35D31AC4D8AAF') {throw 'Unrecognized rules'}
-$rules=Get-Content -LiteralPath $Profile -Raw -Encoding UTF8 | ConvertFrom-Json
+$profileHash=(Get-FileHash -LiteralPath $Profile).Hash
+$extension=$null
+$baseFile=$Profile
+if ($profileHash -eq '10C15A82D6C555EFF79004B241330291CF334CFE3A64A78C681961BDAB7AB519') {
+    $extension=Get-Content -LiteralPath $Profile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $baseFile=Join-Path (Split-Path -Parent (Resolve-Path -LiteralPath $Profile)) $extension.extends
+}
+if ((Get-FileHash -LiteralPath $baseFile).Hash -ne '06B9C00EE4E67A8A2A1B67241D7DF7C58E1E71421447CB3AA5B35D31AC4D8AAF') {throw 'Unrecognized rules'}
+$rules=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($extension) {$rules.groups+=$extension.groups}
 if ($rules.baseline -ne $baseline -or $rules.version -ne $version -or (Get-FileHash -LiteralPath $Manifest).Hash -ne $baseline) {throw 'Unrecognized profile or manifest'}
 $root=Join-Path $env:LOCALAPPDATA Kingsoft
 $office=Join-Path $root 'WPS Office'
@@ -145,14 +153,14 @@ if (!$backed -and $Action -eq 'apply') {
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$f.FullName,$rel)
             [pscustomobject]@{path=$rel;attributes=[int]$f.Attributes;creation=$f.CreationTimeUtc.Ticks;modified=$f.LastWriteTimeUtc.Ticks}
         }
-        @{files=@($meta);tasks=@($tasks | Select-Object -ExpandProperty Name);profile=(Get-FileHash $Profile).Hash} | ConvertTo-Json -Depth 5 | Set-Content "$box\state.json" -Encoding UTF8
+        @{files=@($meta);tasks=@($tasks | Select-Object -ExpandProperty Name);profile=$profileHash} | ConvertTo-Json -Depth 5 | Set-Content "$box\state.json" -Encoding UTF8
     } finally {$zip.Dispose()}
     [IO.File]::Move("$vault.tmp",$vault)
     $backed=$true
 }
 if ($backed) {
     $state=Get-Content "$box\state.json" -Raw | ConvertFrom-Json
-    if ($state.profile -ne (Get-FileHash $Profile).Hash -or $state.files.Count -ne $selected.Count -or
+    if ($state.profile -ne $profileHash -or $state.files.Count -ne $selected.Count -or
         (Compare-Object @($selected.Keys) @($state.files.path))) {throw 'Wrong quarantine state'}
     $zip=[IO.Compression.ZipFile]::OpenRead($vault)
     try {

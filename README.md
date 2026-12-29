@@ -2,15 +2,18 @@
 
 范围限于 Windows Server 2025 桌面体验 x64 中文专用实验客体。固定版本也会冻结安全修复，请仅打开可信文档。宿主机不要运行安装和裁剪。详见[原版](reports/baseline.md)、[组件](research/components.md)、[实验](research/experiments.md)。
 
-优先离线使用。第三轮见 [M8 原生开关](research/oem.md)、[M9 组件拆分](research/m9.md)、[M10 部署验收](reports/m10.md)。deep 使用原厂插件管理器的宿主排除设置，本次联网编辑、重开和断网重启未出现插件或主目录漂移（O03 通过）。仍有联网请求，O02 未完全通过，不能保证长期固定。旧版 minimal 和 local 曾实测下载插件并替换 DLL，见 [M5](research/m5.md)、[M7](reports/m7.md)。
+第四轮入口为 [compact](profiles/compact.json)。详见 [M11 本地直启与 CEF](research/m11.md)、[M12 功能注册与外联](research/m12.md)、[M13 组件取舍](research/m13.md) 和 [合并验收](reports/m13.md)。只用于全新 en_US 安装、首次打开前、实验标准 VGA 和 96 DPI。本次联网编辑和离线重启未出现版本漂移（O03 通过）。仍有外联（O02 未完全通过），请优先离线使用。
+
+第三轮见 [M8 原生开关](research/oem.md)、[M9 组件拆分](research/m9.md)、[M10 部署验收](reports/m10.md)。deep 使用原厂插件管理器的宿主排除设置，本次联网编辑、重开和断网重启未出现插件或主目录漂移（O03 通过）。仍有联网请求，O02 未完全通过，不能保证长期固定。旧版 minimal 和 local 曾实测下载插件并替换 DLL，见 [M5](research/m5.md)、[M7](reports/m7.md)。
 
 | 规则 | 主安装目录 | 范围 |
 | --- | --- | --- |
+| compact.json | 2,638 文件，831,694,212 B，减少 21.80% | 继承 deep，追加 CEF 图形组件、未用语言资源和智能拼写插件隔离，Writer 保留原厂本地拼写。 |
 | deep.json | 3,419 文件，882,654,159 B，减少 17.00% | 在 local 上追加宿主排除、AI 插件及标签注销、运营、共享、模板和 Vulkan 组件隔离。只用于全新安装、首次打开前。 |
 | local.json | 3,833 文件，942,619,625 B，减少 11.37% | M7 离线回退，包含 minimal，追加隔离云同步宿主插件、办公空间、两个后台 AI 模块和 CEF 英国英语包。仅验证 en-US 浏览器界面。 |
 | minimal.json | 3,897 文件，995,413,618 B，减少 6.40% | [M4 回退配置](reports/acceptance.md)，不传 Profile 时沿用此配置。移除更新程序、两个云程序和非英语拼写及同义词数据。 |
 
-保留原厂首次使用、共享浏览器、首页及登录。deep 仍有云端和在线 AI 网页入口，断网可能显示加载中或网络错误。动态扩展功能可能不可用。只验证了 QEMU 标准 VGA、en-US 浏览器资源和规定本地工作流。不同配置使用独立干净快照。deep.json 需要同目录的 native.json、local.json、minimal.json。native.json 是中间数据，单独使用会留下空白标签，工具拒绝单独应用。
+保留原厂首次使用、共享浏览器、首页及登录。compact 和 deep 仍有云端和在线 AI 网页入口，断网可能显示加载中或网络错误。动态扩展功能可能不可用。只验证了 QEMU 标准 VGA、en-US 浏览器资源和规定本地工作流。不同配置使用独立干净快照。compact.json 需要同目录的 deep.json 及其全部依赖。deep.json 需要同目录的 native.json、local.json、minimal.json。native.json 是中间数据，单独使用会留下空白标签，工具拒绝单独应用。
 
 ## 准备
 
@@ -22,11 +25,13 @@
 $p = Start-Process -FilePath $Installer -ArgumentList '-S' -PassThru
 $p.WaitForExit()
 if ($p.ExitCode -ne 0) { throw "Installer exit $($p.ExitCode)" }
-$rules = './profiles/deep.json'
+$rules = './profiles/compact.json'
 ./scripts/trim.ps1 plan $rules
 ./scripts/trim.ps1 apply $rules
 ./scripts/trim.ps1 verify $rules
 ~~~
+
+compact 的 plan 应列出 1,356 个隔离文件、4 个任务、9 份界面配置和 1 项宿主配置。首次 apply 为 1,370 项，重复为 0。不支持切换界面语言。需要原先的 deep 时，在独立全新安装中选择 profiles/deep.json。
 
 deep 的 plan 应列出 575 个隔离文件、4 个任务、4 份界面配置和 1 项宿主配置。apply 首次 changes=584，重复为 0。必须保留全部规则及备份。只接受原本没有 HKCU\Software\Kingsoft\Office\6.0\plugins\kpluginmgr 子键的安装，已有本版本相关界面缓存时不要在原系统清理或覆盖。
 
@@ -43,17 +48,28 @@ $bin = Join-Path $env:LOCALAPPDATA 'Kingsoft\WPS Office\12.2.0.23196\office6'
 Start-Process "$bin\wps.exe" -ArgumentList ('"'+$Document+'"')
 ~~~
 
-## 恢复
-
-关闭所有编辑器。保留 %LOCALAPPDATA%\WPS-Lab-12.2.0.23196 中的 original.zip、state.json 和 operations.jsonl。中断时先检查日志、排除占用，再运行恢复。若内容、任务或隔离数据不匹配，请保留现场并使用独立快照或原版重装。恢复原文件和任务启用状态。deep 还恢复四份 XML，移除完整匹配的宿主配置，并将首次应用后生成的对应版本界面缓存改名保留为 .bak，位置见 operations.jsonl。不回滚文档或账户设置。
+已完成首次使用并正常退出 WPS 后，可用任务栏的原厂入口直达空白页。将 $app 设为 wps、et 或 wpp。M11 在 deep 叠加四项 CEF 隔离后验证了三种路径。主动点击首页或网页功能仍可启动浏览器。
 
 ~~~powershell
-$rules = './profiles/deep.json'  # Use the same profile as apply.
+$app = 'wps'
+Start-Process "$bin\wps.exe" -ArgumentList "/prometheus /nostartpage /newFromJumplist=$app /from=taskbar_new_$app"
+~~~
+
+## 恢复
+
+关闭所有编辑器。保留 %LOCALAPPDATA%\WPS-Lab-12.2.0.23196 中的 original.zip、state.json 和 operations.jsonl。中断时先检查日志、排除占用，再运行恢复。若内容、任务或隔离数据不匹配，请保留现场并使用独立快照或原版重装。恢复原文件和任务启用状态。compact 还恢复九份 XML（deep 为四份），移除完整匹配的宿主配置，并将首次应用后生成的对应版本界面缓存改名保留为 .bak，位置见 operations.jsonl。不回滚文档或账户设置。
+
+~~~powershell
+$rules = './profiles/compact.json'  # Use the same profile as apply.
 ./scripts/trim.ps1 restore $rules
 ./scripts/trim.ps1 verify $rules
 ~~~
 
 ## 实验复现
+
+### M13
+
+沿用 M10 流程，从 clean 新建独立差分盘，stage.ps1 和 state.ps1 的 -Deep 改为 -Compact，verify 指向 compact.json。使用与 dist/control 同批次的 dist/fixtures 输入，重新生成的 OOXML 可能因 ZIP 时间戳不同而无法逐字节匹配。按下文 GUI 和 COM 步骤执行，另验 Writer 本地拼写、首页、空白新建、账户、filter.ps1 和 layout.ps1。收集结果到 dist/run13，执行 task test -- dist/run13。离线正常关机后封存。单独派生恢复盘执行 ./state.ps1 recover -Compact，另从封存盘派生联网盘执行 ./desktop.ps1 cycle.ps1，完成后正常关机、同盘默认离线启动执行 ./desktop.ps1 offline.ps1。
 
 ### M10
 

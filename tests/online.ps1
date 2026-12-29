@@ -95,7 +95,7 @@ public class Foreground {
  [DllImport("user32.dll")] public static extern int GetWindowText(System.IntPtr hwnd,System.Text.StringBuilder text,int count);
 }
 "@
-        $profileFile=if (Test-Path deep.json) {'deep.json'} elseif (Test-Path local.json) {'local.json'} else {'minimal.json'}
+        $profileFile=if (Test-Path compact.json) {'compact.json'} elseif (Test-Path deep.json) {'deep.json'} elseif (Test-Path local.json) {'local.json'} else {'minimal.json'}
         $report=[ordered]@{phase=$phase;profile=$profileFile;complete=$false}
         $report.before=Get-State
         if ($Offline) {

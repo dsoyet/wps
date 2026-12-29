@@ -1,0 +1,190 @@
+{
+  "inventory": {
+    "mode": "verify",
+    "state": "trimmed",
+    "changes": 0,
+    "removed": 1356,
+    "tasksDisabled": 4,
+    "policyApplied": true,
+    "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+    "version": "12.2.0.23196",
+    "profile": "1AD2B3DCEF5E4F0A1513716E4E397D8B6BF25E45F16DE9D5398FBAF58BB6D978",
+    "fileCount": 2638,
+    "logicalBytes": 831694212,
+    "filesDigest": "62c0eeb067a7e3ca46b629ce6621e0904e47021e89b16c2f3bc0a76ca96194b6"
+  },
+  "fresh": [
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 1370,
+      "removed": 1356,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    },
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1356,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    }
+  ],
+  "settled": [
+    {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1356,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    }
+  ],
+  "moduleFilter": [
+    "libcef",
+    "jscefservice",
+    "jsapibrowser",
+    "kgdpragreement",
+    "kstartpage",
+    "ksmartspellcheck",
+    "wpscore",
+    "etcore",
+    "wppcore",
+    "kpluginrunner",
+    "kcefwebview",
+    "advancedexportpdf",
+    "pdfmain",
+    "pdfcore",
+    "qingipc"
+  ],
+  "snapshots": {
+    "editors13": {
+      "processes": [
+        "et",
+        "wpp",
+        "wps"
+      ],
+      "modules": [
+        "etcore",
+        "kgdpragreement",
+        "kstartpage",
+        "qingipc",
+        "wppcore",
+        "wpscore"
+      ]
+    },
+    "export13": {
+      "processes": [
+        "wps"
+      ],
+      "modules": [
+        "kgdpragreement",
+        "kstartpage",
+        "qingipc",
+        "wpscore"
+      ]
+    },
+    "first13": {
+      "processes": [
+        "wps"
+      ],
+      "modules": [
+        "kgdpragreement",
+        "qingipc",
+        "wpscore"
+      ]
+    },
+    "home13": {
+      "processes": [
+        "promecefpluginhost",
+        "wps"
+      ],
+      "modules": [
+        "jsapibrowser",
+        "jscefservice",
+        "kcefwebview",
+        "kgdpragreement",
+        "kstartpage",
+        "libcef",
+        "qingipc",
+        "wpscore"
+      ]
+    }
+  },
+  "recover": [
+    {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1356,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 1370,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    },
+    {
+      "mode": "verify",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    }
+  ],
+  "run10": {
+    "passed": [
+      "W02",
+      "E01",
+      "E02",
+      "P01-pptx",
+      "W01",
+      "W03",
+      "E03",
+      "P01",
+      "R01-writer",
+      "R01-sheet",
+      "R01-slides",
+      "R02"
+    ],
+    "sha256": "c4f0d03a58b30fdcbd4361cccffe6d7ce7d168df9621712177254b045eb86be2"
+  },
+  "run13": {
+    "passed": [
+      "W02",
+      "E01",
+      "E02",
+      "P01-pptx",
+      "W01",
+      "W03",
+      "E03",
+      "P01",
+      "R01-writer",
+      "R01-sheet",
+      "R01-slides",
+      "R02"
+    ],
+    "sha256": "c4f0d03a58b30fdcbd4361cccffe6d7ce7d168df9621712177254b045eb86be2"
+  }
+}

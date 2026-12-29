@@ -17,7 +17,21 @@ $localHash='10C15A82D6C555EFF79004B241330291CF334CFE3A64A78C681961BDAB7AB519'
 $nativeHash='10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9'
 $parentDir=Split-Path -Parent (Resolve-Path -LiteralPath $Profile)
 $deep=$null
-if ($profileHash -eq '61D247FEAD46CDB6369B76CB42F0E9FC1640D3221E01052DEE36CB2AB0B4DA34') {
+$deepHash='61D247FEAD46CDB6369B76CB42F0E9FC1640D3221E01052DEE36CB2AB0B4DA34'
+$compact=$null
+if ($profileHash -eq '1AD2B3DCEF5E4F0A1513716E4E397D8B6BF25E45F16DE9D5398FBAF58BB6D978') {
+    $compact=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $baseFile=Join-Path $parentDir $compact.extends
+    if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $deepHash) {throw 'Unexpected deep profile'}
+    if ($Action -ne 'restore') {
+        $officeKey='HKCU:\Software\Kingsoft\Office'
+        $common="$officeKey\6.0\Common"
+        if ((Get-ItemPropertyValue $officeKey languages) -cne 'en_US' -or
+            (Get-ItemPropertyValue $common DefaultLanguage) -ne 0x409 -or
+            (Get-ItemPropertyValue "$common\Local" UILanguage) -ne 0x409) {throw 'Expected en_US installation and UI'}
+    }
+}
+if ($compact -or $profileHash -eq $deepHash) {
     $deep=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
     $baseFile=Join-Path $parentDir $deep.extends
     if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $nativeHash) {throw 'Unexpected native profile'}
@@ -35,6 +49,12 @@ if ((Get-FileHash -LiteralPath $baseFile).Hash -ne '06B9C00EE4E67A8A2A1B67241D7D
 $rules=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($extension) {$rules.groups+=$extension.groups}
 if ($deep) {$rules.groups+=$deep.groups}
+if ($compact) {
+    foreach ($group in $rules.groups) {
+        if ($group.id -in 'cefgb','vulkan') {$group.dependencies='See cef-vga for the compact graphics requirements'}
+    }
+    $rules.groups+=$compact.groups
+}
 if ($rules.baseline -ne $baseline -or $rules.version -ne $version -or (Get-FileHash -LiteralPath $Manifest).Hash -ne $baseline) {throw 'Unrecognized profile or manifest'}
 $root=Join-Path $env:LOCALAPPDATA Kingsoft
 $office=Join-Path $root 'WPS Office'
@@ -131,7 +151,9 @@ foreach ($group in $rules.groups) {
 $sha=[Security.Cryptography.SHA256]::Create()
 $tabs=@{}
 $edited=@{}
+# Compact extends the Writer ribbon transformation on the same original.
 foreach ($tab in $deep.tabs) {$tabs[$tab.path]=$tab}
+foreach ($tab in $compact.tabs) {$tabs[$tab.path]=$tab}
 $backupPaths=@($selected.Keys)+@($tabs.Keys)
 $allPresent=@{}
 foreach ($p in Test-Tree $office) {
@@ -208,7 +230,7 @@ if ($write) {
     if ($running) {throw "Close WPS normally first: $($running.Name)"}
 }
 if ($Action -eq 'plan') {
-    [pscustomobject]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing;policy=$policy;tabs=$deep.tabs} | ConvertTo-Json -Depth 8
+    [pscustomobject]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing;policy=$policy;tabs=@($tabs.Values | Sort-Object path)} | ConvertTo-Json -Depth 8
     return
 }
 if (!$backed -and $Action -eq 'apply') {
@@ -260,10 +282,16 @@ if ($backed) {
                     $tmp="$target.$([guid]::NewGuid()).tmp"
                     [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry($rel),$tmp,$false)
                     if (!$restore) {
-                        # A single-byte mapping preserves every byte outside the two XML lines.
+                        # A single-byte mapping preserves all bytes outside the selected commands.
                         $pattern='(?m)^[ \t]*<(?:KAlwaysShowSeparatorCommand idKey="(?:PDFWpsCopilotEntry|WpsCopilotAI)"|KRbTabProxyCommand [^\r\n]+id="CT_Copilot"[^\r\n]+?)/>\r?\n'
                         $encoding=[Text.Encoding]::GetEncoding(28591)
-                        [IO.File]::WriteAllText($tmp,([IO.File]::ReadAllText($tmp,$encoding) -creplace $pattern,''),$encoding)
+                        $content=[IO.File]::ReadAllText($tmp,$encoding)
+                        if ($rel -in $deep.tabs.path) {$content=$content -creplace $pattern,''}
+                        foreach ($edit in $tabs[$rel].edits) {
+                            if (!$content.Contains($edit.before)) {throw "Missing command in $rel"}
+                            $content=$content.Replace($edit.before,[string]$edit.after)
+                        }
+                        [IO.File]::WriteAllText($tmp,$content,$encoding)
                         if ((Get-Digest ([IO.File]::OpenRead($tmp))) -ne $modified) {throw 'Ribbon transform mismatch'}
                     }
                     [IO.File]::Replace($tmp,$target,"$tmp.bak")

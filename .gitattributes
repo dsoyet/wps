@@ -3,3 +3,4 @@ profiles/minimal.json -text
 profiles/local.json -text
 profiles/native.json -text
 profiles/deep.json -text
+profiles/compact.json -text

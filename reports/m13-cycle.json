@@ -1,0 +1,102 @@
+{
+  "phase": "cycle",
+  "profile": "compact.json",
+  "complete": true,
+  "before": {
+    "background": [],
+    "index": false,
+    "hostPolicy": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+    "poolFiles": 0,
+    "poolBytes": 0,
+    "tasks": 4,
+    "disabled": 4,
+    "sha256": {
+      "kdcsdk.dll": "3037C4279DA94A1C03F172675A2F874DEF3C581A68DAE3AAA3C086A62503B1D2",
+      "setup.cfg": "7370CCF45E93EF3E9D59600E7E8786F351F75F546762C35CAFFA31D969C5E506",
+      "installfilelist.dat": "05FE4D30CF46FA1CD8090313E340BB229C9B2506307E49247FE93ED0B87CEB89"
+    },
+    "verify": {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1356,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    }
+  },
+  "outbound": true,
+  "edit": {
+    "loads": [
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kqingdlg\\kqingdlg.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\kaccountsdk.dll"
+    ],
+    "exit": {
+      "background": [],
+      "index": false,
+      "hostPolicy": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+      "poolFiles": 0,
+      "poolBytes": 0,
+      "tasks": 4,
+      "disabled": 4,
+      "sha256": {
+        "kdcsdk.dll": "3037C4279DA94A1C03F172675A2F874DEF3C581A68DAE3AAA3C086A62503B1D2",
+        "setup.cfg": "7370CCF45E93EF3E9D59600E7E8786F351F75F546762C35CAFFA31D969C5E506",
+        "installfilelist.dat": "05FE4D30CF46FA1CD8090313E340BB229C9B2506307E49247FE93ED0B87CEB89"
+      },
+      "verify": {
+        "mode": "verify",
+        "state": "trimmed",
+        "changes": 0,
+        "removed": 1356,
+        "tasksDisabled": 4,
+        "policyApplied": true,
+        "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+      }
+    }
+  },
+  "reopen": {
+    "loads": [
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kqingdlg\\kqingdlg.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\kaccountsdk.dll"
+    ],
+    "readBack": true,
+    "exit": {
+      "background": [],
+      "index": false,
+      "hostPolicy": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+      "poolFiles": 0,
+      "poolBytes": 0,
+      "tasks": 4,
+      "disabled": 4,
+      "sha256": {
+        "kdcsdk.dll": "3037C4279DA94A1C03F172675A2F874DEF3C581A68DAE3AAA3C086A62503B1D2",
+        "setup.cfg": "7370CCF45E93EF3E9D59600E7E8786F351F75F546762C35CAFFA31D969C5E506",
+        "installfilelist.dat": "05FE4D30CF46FA1CD8090313E340BB229C9B2506307E49247FE93ED0B87CEB89"
+      },
+      "verify": {
+        "mode": "verify",
+        "state": "trimmed",
+        "changes": 0,
+        "removed": 1356,
+        "tasksDisabled": 4,
+        "policyApplied": true,
+        "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+      }
+    }
+  },
+  "audit": [
+    {
+      "Name": "5156, wps.exe",
+      "Count": 10
+    },
+    {
+      "Name": "5156, powershell.exe",
+      "Count": 1
+    }
+  ]
+}

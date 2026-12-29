@@ -1,12 +1,12 @@
-﻿param([ValidateSet('fresh','settled','recover')][string]$Phase,[switch]$Local,[switch]$Deep)
+﻿param([ValidateSet('fresh','settled','recover')][string]$Phase,[switch]$Local,[switch]$Deep,[switch]$Compact)
 $ErrorActionPreference='Stop'
 if ($env:COMPUTERNAME -ne 'WPS-LAB' -or !(Test-Path "$PSScriptRoot\lab.pub")) {throw 'Wrong guest'}
 Set-Location $PSScriptRoot
-if ($Local -and $Deep) {throw 'Select one profile'}
-$profileFile=if ($Deep) {'deep.json'} elseif ($Local) {'local.json'} else {'minimal.json'}
-$count=if ($Deep) {575} elseif ($Local) {161} else {97}
-# Four tasks, plus four ribbon resources and one registry value for deep.
-$operations=$count+4+5*[int]$Deep.IsPresent
+if (([int]$Local.IsPresent + [int]$Deep.IsPresent + [int]$Compact.IsPresent) -gt 1) {throw 'Select one profile'}
+$profileFile=if ($Compact) {'compact.json'} elseif ($Deep) {'deep.json'} elseif ($Local) {'local.json'} else {'minimal.json'}
+$count=if ($Compact) {1356} elseif ($Deep) {575} elseif ($Local) {161} else {97}
+$ribbons=if ($Compact) {9} elseif ($Deep) {4} else {0}
+$operations=$count+4+$ribbons+[int]($Deep -or $Compact)
 function Assert-State($mode,$expected,$changes) {
     $row=./trim.ps1 $mode $profileFile files.csv | ConvertFrom-Json
     $row | ConvertTo-Json -Compress | Tee-Object -FilePath "$PSScriptRoot\$Phase.txt" -Append
@@ -16,7 +16,7 @@ switch ($Phase) {
     fresh {
         if (!(Select-String 'Installer exit 0' install.log)) {throw 'Installer did not complete'}
         $plan=./trim.ps1 plan $profileFile files.csv | ConvertFrom-Json
-        if ($plan.mode -ne 'dry-run' -or $plan.groups.files.Count -ne $count -or $plan.tasks.Count -ne 4 -or (Test-Path "$env:LOCALAPPDATA\WPS-Lab-12.2.0.23196")) {throw 'Unexpected plan or side effect'}
+        if ($plan.mode -ne 'dry-run' -or $plan.groups.files.Count -ne $count -or $plan.tasks.Count -ne 4 -or $plan.tabs.Count -ne $ribbons -or (Test-Path "$env:LOCALAPPDATA\WPS-Lab-12.2.0.23196")) {throw 'Unexpected plan or side effect'}
         "plan $count files 4 tasks" | Out-File fresh.txt
         Assert-State apply trimmed $operations
         Assert-State apply trimmed 0

@@ -1,0 +1,230 @@
+{
+  "parent": "m10clean",
+  "spell": {
+    "plugin": "office6/addons/ksmartspellcheck",
+    "files": 86,
+    "bytes": 5982102,
+    "resources": [
+      {
+        "path": "WPS Office\\12.2.0.23196\\office6\\res\\wpsongmani.kui",
+        "sha256": "BE755F79151AFB534F01EAF2DBE538E8F9310CBAB276991AE08192990AFD6886",
+        "bytes": 54007,
+        "original": "6258234C3595D5D56EC254F72689B5C53FF7D2B318BE6B6EF2D7A925A9771871",
+        "deep": "3834AFD462DB96F0A950EA48F8ED7119423DA406E789710FAFAE8FBD33608587",
+        "deepBytes": 54285
+      },
+      {
+        "path": "WPS Office\\12.2.0.23196\\office6\\res\\wpscommon.kuip",
+        "sha256": "7384A802E24736E73E4A68186127FEC5C22312548C4D611A51F50814678119C6",
+        "bytes": 165671,
+        "original": "CBD31C88239AA69A57324551CF5DD9425AB7139E26117D9322A2B82B84CD94BD",
+        "deep": "CBD31C88239AA69A57324551CF5DD9425AB7139E26117D9322A2B82B84CD94BD",
+        "deepBytes": 166301
+      },
+      {
+        "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\PopupMenu.kuip",
+        "sha256": "7226A80DD96214B2E858E83659F7DEC2F0837BA69BD9426C438EA86DB88CD226",
+        "bytes": 295808,
+        "original": "3F1045437ADAC0C25A6B9E243D707A69F989AD0B4E176B3FC13D140638F43BDD",
+        "deep": "3F1045437ADAC0C25A6B9E243D707A69F989AD0B4E176B3FC13D140638F43BDD",
+        "deepBytes": 295939
+      },
+      {
+        "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\ongmani\\ProxyCommands.kuip",
+        "sha256": "797897214E6915D3386FA1ED8102EAFFA49DB407113632CEA893E948A43F1204",
+        "bytes": 61931,
+        "original": "86380FD328778A47254EAD0A8FF64DEE136CA727EBE0EB34A736EC4CAC228B8B",
+        "deep": "86380FD328778A47254EAD0A8FF64DEE136CA727EBE0EB34A736EC4CAC228B8B",
+        "deepBytes": 62113
+      },
+      {
+        "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\ongmani\\CT_Review.kuip",
+        "sha256": "2A28FFC6F8993220F8491255AB4B371DF6AEA92B1332ED0C82F88F306E9B51E8",
+        "bytes": 26265,
+        "original": "29E17C29EE57A1CF82223A30BCB85D9214495A39A0B1C2A95AB516E2345AD08A",
+        "deep": "29E17C29EE57A1CF82223A30BCB85D9214495A39A0B1C2A95AB516E2345AD08A",
+        "deepBytes": 26975
+      },
+      {
+        "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\ongmani\\CT_Home.kuip",
+        "sha256": "3E5780F8BAB7EA9779B3DFF6CF32E12F714CC77F7BF37FBBFE7C818902877447",
+        "bytes": 66585,
+        "original": "2D18EA90170E69D4BCB9DC867371BA25A9EB536740DE96FD664CD7877CB59D64",
+        "deep": "2D18EA90170E69D4BCB9DC867371BA25A9EB536740DE96FD664CD7877CB59D64",
+        "deepBytes": 67308
+      }
+    ],
+    "screens": {
+      "review.png": "BEE161E39B750E44C6D6C125D424CE8C9AFB39507FECD3E37A1EB996D30D182A",
+      "f7full.png": "BEE161E39B750E44C6D6C125D424CE8C9AFB39507FECD3E37A1EB996D30D182A",
+      "et.png": "553B4C3F832570DAB88F4B3B98E93D0C21F8B3A295D1A239F0B3D4DBA754090B",
+      "wpp.png": "9CD3A725638EF5732D73D1AD1AA67B2C12F141D709A5C34A4D3CF36F05D99A28"
+    }
+  },
+  "m12online": {
+    "disableGlobalInfoCollect": "0",
+    "outboundProbe": true,
+    "readBack": true,
+    "verify": [
+      "trimmed",
+      "trimmed",
+      "trimmed"
+    ],
+    "kdcsdk": "3037C4279DA94A1C03F172675A2F874DEF3C581A68DAE3AAA3C086A62503B1D2",
+    "wpsPidWithKdcsdkAndKsolite": {
+      "edit": [
+        1832,
+        8600
+      ],
+      "reopen": [
+        5412,
+        5548
+      ]
+    },
+    "wpsTcp443ByLocalPort": {
+      "49972": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 0,
+        "guestTime": "2026/12/30 3:18:32"
+      },
+      "49971": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1,
+        "guestTime": "2026/12/30 3:18:15"
+      },
+      "49970": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1,
+        "guestTime": "2026/12/30 3:18:15"
+      },
+      "49966": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 0,
+        "inRecords": 0,
+        "guestTime": "2026/12/30 3:17:56"
+      },
+      "49955": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1,
+        "guestTime": "2026/12/30 3:17:38"
+      },
+      "49954": {
+        "ip": "44.232.50.231",
+        "sni": "api.wps.com",
+        "serverHello": true,
+        "outRecords": 2,
+        "inRecords": 4,
+        "guestTime": "2026/12/30 3:17:38"
+      },
+      "49953": {
+        "ip": "44.232.50.231",
+        "sni": "api.wps.com",
+        "serverHello": true,
+        "outRecords": 2,
+        "inRecords": 4,
+        "guestTime": "2026/12/30 3:17:38"
+      },
+      "49950": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1,
+        "guestTime": "2026/12/30 3:17:37"
+      },
+      "49949": {
+        "ip": "156.227.14.33",
+        "sni": "cloud.wpscdn.com",
+        "serverHello": true,
+        "outRecords": 3,
+        "inRecords": 5,
+        "guestTime": "2026/12/30 3:17:36"
+      },
+      "49948": {
+        "ip": "156.227.14.33",
+        "sni": "cloud.wpscdn.com",
+        "serverHello": true,
+        "outRecords": 3,
+        "inRecords": 5,
+        "guestTime": "2026/12/30 3:17:36"
+      }
+    }
+  },
+  "m12disable": {
+    "disableGlobalInfoCollect": "1",
+    "outboundProbe": true,
+    "readBack": true,
+    "verify": [
+      "trimmed",
+      "trimmed",
+      "trimmed"
+    ],
+    "kdcsdk": "3037C4279DA94A1C03F172675A2F874DEF3C581A68DAE3AAA3C086A62503B1D2",
+    "wpsPidWithKdcsdkAndKsolite": {
+      "edit": [
+        4372,
+        4932
+      ],
+      "reopen": [
+        1204,
+        2368
+      ]
+    },
+    "wpsTcp443ByLocalPort": {
+      "49959": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1,
+        "guestTime": "2026/12/30 3:24:44"
+      },
+      "49955": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1,
+        "guestTime": "2026/12/30 3:24:07"
+      },
+      "49954": {
+        "ip": "156.227.14.33",
+        "sni": "cloud.wpscdn.com",
+        "serverHello": true,
+        "outRecords": 3,
+        "inRecords": 5,
+        "guestTime": "2026/12/30 3:24:06"
+      },
+      "49953": {
+        "ip": "156.227.14.33",
+        "sni": "cloud.wpscdn.com",
+        "serverHello": true,
+        "outRecords": 3,
+        "inRecords": 5,
+        "guestTime": "2026/12/30 3:24:06"
+      }
+    },
+    "offlineReboot": {
+      "readBack": true,
+      "verify": [
+        "trimmed",
+        "trimmed"
+      ],
+      "disableGlobalInfoCollect": "1"
+    }
+  }
+}

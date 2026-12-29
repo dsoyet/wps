@@ -13,3 +13,9 @@
 T01 在多次切换实验及恢复更新程序后重新核对，WpsUpdateTask 已启用且参数由 -from=task 变为 -from=task -source=task。脚本按预期拒绝覆盖变化后的任务。废弃 probe 并从 original 另建 merge 进行组合实验。不将仅禁用计划任务视为更新已解决。
 
 原始失败截图 cef-error.png 的 SHA-256 为 C4962B74ACF7EC0B05B1C5EBB979D1FA215C19A2AF46DA3FF7B2C8240F320126。u-edit.png 为 E0C5548336D819311EC98DED9B8391C5FE9228C812627FBDE0D1F7C26B42E08B。截图及具体命令日志 gui.log 留在本地 dist。
+
+## 合并回归
+
+merge 独立派生于 original。首次 apply 返回 changes=101、removed=97、tasksDisabled=4。结果清单为 profiles/files.csv 扣除 profiles/minimal.json 的三个固定文件集合，路径和散列逐项定义。97 个文件移入本地 ZIP（17,586,835 B），备份不计入运行树。另有四个任务只禁用不删除。未修改 OS 更新或防火墙，未修改 WPS 二进制或授权。
+
+重放 Writer、表格、演示交互与 legacy.ps1。原版与组合版 tests/check.py 输出均为 12 项断言组通过，两个 checks.json SHA-256 同为 C4F0D03A58B30FDCBD4361CCCFFE6D7CE7D168DF9621712177254B045EB86BE2。页面渲染逐像素相同。正常关机，临时联网冷启动并打开原表单，审核 55 条 wps.exe 443 放行事件，无更新及云进程事件。关闭后 15 秒无安装树进程，verify 返回 trimmed、removed=97、tasksDisabled=4。未声称 wps.exe 的流量均有必要。已正常关机，后续使用 restrict=on。

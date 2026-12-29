@@ -1,0 +1,183 @@
+﻿param(
+ [Parameter(Mandatory)][ValidateSet('plan','apply','restore','verify')][string]$Action,
+ [string]$Profile="$PSScriptRoot\..\profiles\minimal.json",
+ [string]$Manifest="$PSScriptRoot\..\profiles\files.csv"
+)
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$version='12.2.0.23196'
+$baseline='B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A'
+if ((Get-FileHash -LiteralPath $Profile).Hash -ne '06B9C00EE4E67A8A2A1B67241D7DF7C58E1E71421447CB3AA5B35D31AC4D8AAF') {throw 'Unrecognized rules'}
+$rules=Get-Content -LiteralPath $Profile -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($rules.baseline -ne $baseline -or $rules.version -ne $version -or (Get-FileHash -LiteralPath $Manifest).Hash -ne $baseline) {throw 'Unrecognized profile or manifest'}
+$root=Join-Path $env:LOCALAPPDATA Kingsoft
+$office=Join-Path $root 'WPS Office'
+$key='HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Kingsoft Office'
+$id=Get-ItemProperty -LiteralPath $key
+if ($id.DisplayVersion -ne $version -or $id.LocationRoot -ne "$office\$version" -or $id.UninstallString -ne "$office\$version\utility\uninst.exe") {throw 'Unsupported installation'}
+$classes=@{doc='WPS';docx='WPS';xls='ET';xlsx='ET';ppt='WPP';pptx='WPP'}
+foreach ($ext in $classes.Keys) {
+    $editor=$classes[$ext]
+    $progId=(Get-Item -LiteralPath "Registry::HKEY_CLASSES_ROOT\.$ext").GetValue('')
+    if ($progId -ne "$editor.$ext.6") {throw "Unexpected association .$ext"}
+    $open=(Get-Item -LiteralPath "Registry::HKEY_CLASSES_ROOT\$progId\shell\open\command").GetValue('')
+    $expected='"{0}\{1}\office6\wps.exe" /prometheus /{2} "%1"' -f $office,$version,$editor
+    if ($open -ne $expected) {throw "Unexpected open command .$ext"}
+}
+$changes=0
+$write=$Action -in 'apply','restore'
+$box=Join-Path $env:LOCALAPPDATA "WPS-Lab-$version"
+$vault="$box\original.zip"
+$journal="$box\operations.jsonl"
+function Assert-Plain($path) {
+    if (([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::ReparsePoint)) {throw "Reparse point: $path"}
+}
+function Test-Tree($dir) {
+    Assert-Plain $dir
+    foreach ($p in [IO.Directory]::EnumerateFileSystemEntries($dir)) {
+        $attr=[IO.File]::GetAttributes($p)
+        if ($attr -band [IO.FileAttributes]::ReparsePoint) {throw "Link: $p"}
+        if ($attr -band [IO.FileAttributes]::Directory) {Test-Tree $p} else {$p}
+    }
+}
+function Get-Digest($stream) {
+    try {[BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-','')} finally {$stream.Dispose()}
+}
+function Record($object,$operation) {
+    $script:changes++
+    [pscustomobject]@{utc=[datetime]::UtcNow.ToString('o');object=$object;action=$operation} | ConvertTo-Json -Compress | Add-Content -LiteralPath $journal -Encoding UTF8
+}
+$dir=[IO.DirectoryInfo]$env:LOCALAPPDATA
+while ($dir) {Assert-Plain $dir.FullName; $dir=$dir.Parent}
+Assert-Plain $root
+if (Test-Path -LiteralPath $box) {
+    foreach ($entry in Test-Tree $box) {
+        if ($entry -notin $journal,$vault,"$box\state.json") {throw "Unexpected quarantine entry: $entry"}
+    }
+}
+$all=@{}
+foreach ($file in Import-Csv -LiteralPath $Manifest -Encoding UTF8) {$all[$file.path]=$file}
+$selected=@{}
+foreach ($group in $rules.groups) {
+    foreach ($file in $group.files) {
+        $path=$file.path
+        if (!$all.ContainsKey($path) -or $file.sha256 -ne $all[$path].sha256 -or $selected.ContainsKey($path)) {throw "Invalid rule $path"}
+        $selected[$path]=$file
+    }
+}
+$sha=[Security.Cryptography.SHA256]::Create()
+$allPresent=@{}
+foreach ($p in Test-Tree $office) {
+    $rel=$p.Substring($root.Length+1)
+    if (!$all.ContainsKey($rel)) {throw "Unknown file: $rel"}
+    if ((Get-Digest ([IO.File]::OpenRead($p))) -ne $all[$rel].sha256) {throw "Unexpected contents: $rel"}
+    $allPresent[$rel]=$true
+}
+foreach ($rel in $all.Keys) {
+    if (!$allPresent[$rel] -and !$selected[$rel]) {throw "Missing required file: $rel"}
+}
+$tasks=@()
+if ($rules.tasks.Count) {
+    $scheduler=New-Object -ComObject Schedule.Service
+    $scheduler.Connect()
+    $folder=$scheduler.GetFolder('\')
+    $u=[regex]::Escape($env:USERNAME)
+    $patterns=@("^WpsExternal_$($u)_\d{14}$","^WpsExternal_$($u)_startup$","^WpsUpdateTask_$u$","^WpsWakeWnsLogonTask$")
+    $found=@{}
+    foreach ($t in $folder.GetTasks(1)) {
+        $index=-1
+        for ($i=0;$i -lt $patterns.Count;$i++) {
+            if ($t.Name -match $patterns[$i]) {$index=$i}
+        }
+        if ($index -lt 0) {continue}
+        if ($found[$index]) {throw 'Ambiguous task set'}
+        $found[$index]=$true
+        $acts=$t.Definition.Actions
+        if ($acts.Count -ne 1 -or $acts.Item(1).Type -ne 0) {throw 'Unexpected task action'}
+        $a=$acts.Item(1)
+        $matchesRule=@($rules.tasks[$index] | Where-Object { "$root\$($_.exe)" -eq [IO.Path]::GetFullPath($a.Path.Trim('"')) -and $_.args -ceq $a.Arguments })
+        if ($matchesRule.Count -ne 1) {throw "Unexpected task: $($t.Name)"}
+        $tasks+=$t
+    }
+    if ($tasks.Count -ne $rules.tasks.Count) {throw 'Unexpected task set'}
+}
+$backed=Test-Path -LiteralPath $vault
+$missing=@($selected.Keys | Where-Object {!$allPresent[$_]})
+if (!$backed -and ($missing.Count -or @($tasks | Where-Object {!$_.Enabled}).Count)) {throw 'Original state or recovery archive required'}
+if ($write) {
+    $running=Get-Process | Where-Object {$_.Path -like "$office\*"}
+    if ($running) {throw "Close WPS normally first: $($running.Name)"}
+}
+if ($Action -eq 'plan') {
+    [pscustomobject]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing} | ConvertTo-Json -Depth 8
+    return
+}
+if (!$backed -and $Action -eq 'apply') {
+    if (Test-Path -LiteralPath $box) {throw 'Inspect incomplete backup before retry'}
+    [IO.Directory]::CreateDirectory($box) | Out-Null
+    $zip=[IO.Compression.ZipFile]::Open("$vault.tmp",'Create')
+    try {
+        $meta=foreach ($rel in $selected.Keys) {
+            $f=Get-Item -LiteralPath "$root\$rel" -Force
+            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$f.FullName,$rel)
+            [pscustomobject]@{path=$rel;attributes=[int]$f.Attributes;creation=$f.CreationTimeUtc.Ticks;modified=$f.LastWriteTimeUtc.Ticks}
+        }
+        @{files=@($meta);tasks=@($tasks | Select-Object -ExpandProperty Name);profile=(Get-FileHash $Profile).Hash} | ConvertTo-Json -Depth 5 | Set-Content "$box\state.json" -Encoding UTF8
+    } finally {$zip.Dispose()}
+    [IO.File]::Move("$vault.tmp",$vault)
+    $backed=$true
+}
+if ($backed) {
+    $state=Get-Content "$box\state.json" -Raw | ConvertFrom-Json
+    if ($state.profile -ne (Get-FileHash $Profile).Hash -or $state.files.Count -ne $selected.Count -or
+        (Compare-Object @($selected.Keys) @($state.files.path))) {throw 'Wrong quarantine state'}
+    $zip=[IO.Compression.ZipFile]::OpenRead($vault)
+    try {
+        foreach ($rel in $selected.Keys) {
+            if ((Get-Digest ($zip.GetEntry($rel).Open())) -ne $selected[$rel].sha256) {throw "Bad backup: $rel"}
+        }
+        foreach ($task in $tasks) {if ($task.Name -notin $state.tasks) {throw 'Task identity changed'}}
+        if ($write) {
+            $restore=$Action -eq 'restore'
+            foreach ($f in $state.files) {
+                $rel=$f.path
+                if (!$selected.ContainsKey($rel)) {throw 'Unexpected recovery entry'}
+                $target="$root\$rel"
+                $parent=[IO.DirectoryInfo][IO.Path]::GetDirectoryName($target)
+                while ($parent) {Assert-Plain $parent.FullName; $parent=$parent.Parent}
+                if ($restore -and !$allPresent[$rel]) {
+                    [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry($rel),$target,$false)
+                    [IO.File]::SetCreationTimeUtc($target,[datetime]::new([long]$f.creation,[DateTimeKind]::Utc))
+                    [IO.File]::SetLastWriteTimeUtc($target,[datetime]::new([long]$f.modified,[DateTimeKind]::Utc))
+                    [IO.File]::SetAttributes($target,[IO.FileAttributes]$f.attributes)
+                    Record $rel restore
+                } elseif (!$restore -and $allPresent[$rel]) {
+                    Assert-Plain $target
+                    if ((Get-Digest ([IO.File]::OpenRead($target))) -ne $selected[$rel].sha256) {throw "Changed before removal: $rel"}
+                    [IO.File]::Delete($target)
+                    Record $rel quarantine
+                }
+            }
+            foreach ($task in $tasks) {
+                if ($task.Enabled -ne $restore) {
+                    $task.Enabled=$restore
+                    Record $task.Name "Enabled=$restore"
+                }
+            }
+        }
+    } finally {$zip.Dispose()}
+}
+$count=0
+foreach ($rel in $selected.Keys) {
+    if ([IO.File]::Exists("$root\$rel")) {
+        if ((Get-Digest ([IO.File]::OpenRead("$root\$rel"))) -ne $selected[$rel].sha256) {throw 'Verification failed'}
+        $count++
+    }
+}
+$enabled=@($tasks | Where-Object {$folder.GetTask($_.Name).Enabled}).Count
+$status=if ($count -eq $selected.Count -and $enabled -eq $tasks.Count) {
+    if ($backed) {'restored'} else {'original'}
+} elseif (!$count -and !$enabled) {'trimmed'} else {'partial'}
+[pscustomobject]@{mode=$Action;state=$status;changes=$changes;removed=$selected.Count-$count;tasksDisabled=$tasks.Count-$enabled} | ConvertTo-Json -Compress
+if ($status -eq 'partial' -or ($Action -eq 'apply' -and $status -ne 'trimmed') -or ($Action -eq 'restore' -and $status -eq 'trimmed')) {throw 'Incomplete operation'}
+

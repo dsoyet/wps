@@ -1,0 +1,16 @@
+﻿param([Parameter(Mandatory)][string]$Installer)
+$ErrorActionPreference='Stop'
+& "$PSScriptRoot/check.ps1" $Installer
+if ((Get-Item -LiteralPath $Installer).Name -ne 'WPSOffice_23196.exe') {throw 'Use the official installer filename'}
+$lab="$PSScriptRoot/lab.ps1"
+$files=@($Installer,'profiles/installer.json','profiles/files.csv','profiles/minimal.json',
+'scripts/trim.ps1','scripts/gui.ps1','scripts/desktop.ps1','scripts/install.ps1','scripts/files.ps1',
+'scripts/modules.ps1','tests/legacy.ps1','tests/interrupted.ps1','tests/online.ps1','tests/bench.ps1','tests/replay.ps1',
+'tests/replay-rest.ps1','dist/fixtures/form.docx','dist/fixtures/mark.png','dist/fixtures/items.xlsx','dist/fixtures/review.pptx')
+foreach ($file in $files) {
+    if (!(Test-Path -LiteralPath $file -PathType Leaf)) {throw "Missing $file"}
+}
+& $lab run -Command 'if (Test-Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Kingsoft Office") {throw "Already installed"}'
+foreach ($file in $files) {& $lab put -File $file}
+& $lab run -Command './desktop.ps1 install.ps1'
+

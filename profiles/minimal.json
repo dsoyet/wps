@@ -1,0 +1,538 @@
+{
+  "version": "12.2.0.23196",
+  "baseline": "B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A",
+  "action": "zip-quarantine",
+  "restore": "verify hash, decompress and restore attributes and timestamps",
+  "evidence": "research/experiments.md",
+  "taskAction": "disable",
+  "taskRestore": "restore Enabled",
+  "tasks": [
+    {
+      "exe": "WPS Office\\12.2.0.23196\\office6\\wpscloudsvr.exe",
+      "args": "/wpscloudlaunch /run_plugin /plugin_name=ktaskschdtool /plugin_entry=ktaskschdtool.dll /task=wpsexternal /launchtask /ver=1.0 /start_from=task_external"
+    },
+    {
+      "exe": "WPS Office\\12.2.0.23196\\office6\\wpscloudsvr.exe",
+      "args": "/wpscloudlaunch /run_plugin /plugin_name=ktaskschdtool /plugin_entry=ktaskschdtool.dll /task=wpsexternal /launchtask /ver=1.0 /start_from=task_external_startup"
+    },
+    {
+      "exe": "WPS Office\\12.2.0.23196\\office6\\wpsupdate.exe",
+      "args": "-from=task"
+    },
+    {
+      "exe": "WPS Office\\ksolaunch.exe",
+      "args": "Run addons/kpluginwrapper/kpluginwrapper.dll run_plugin -plugin_name=kmessagepushcenter -dll_name=kmessagepushcenter wake_wns"
+    }
+  ],
+  "groups": [
+    {
+      "id": "update",
+      "reason": "Scheduled and observed update client",
+      "coverage": "O02 O03 S01",
+      "dependencies": "WpsUpdateTask",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\wpsupdate.exe",
+          "sha256": "F2695B5D317A445D704F608108AE54B74BA00902145878EB5201626962BA4F3B",
+          "bytes": 1741816
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "reason": "Cloud user processes and scheduled plugin launcher",
+      "coverage": "O01 O02 O03 W02 E01",
+      "dependencies": "WpsExternal",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\wpscloudlaunch.exe",
+          "sha256": "ADB06CA69A596644F685C5B205409B6971A484FCF6102FB37C6065FBB5D8FF3E",
+          "bytes": 279544
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\wpscloudsvr.exe",
+          "sha256": "8592DE1B80EFD075D731D526F8400CC779FB5A02F09DEBC72CF4F3B1B10028CE",
+          "bytes": 1085432
+        }
+      ]
+    },
+    {
+      "id": "dictionaries",
+      "reason": "Non-English spellcheck and thesaurus data",
+      "coverage": "W01 W02 W03 I02 R01",
+      "dependencies": "English resources retained",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\de_DE\\dict.conf",
+          "sha256": "CE9CD79628D5D34C87AC9448AC6B8FE1D2CCA4DB7849A271790CB28FBAD87DE8",
+          "bytes": 271
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\de_DE\\main.aff",
+          "sha256": "5538268372406A5BC3FC6E68A27FA81C3AFF40470641B33AE29F700C02C38A21",
+          "bytes": 19608
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\de_DE\\main.dic",
+          "sha256": "EB93E7F5555E063E5820981113E50A1C14D1AAF32F10E4735508544C38D45196",
+          "bytes": 3866632
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_CO\\CHANGELOG.txt",
+          "sha256": "13DDCE5B095D97F56BD38F72C78AAA434565780BBD1AD4006C05D22610094BE2",
+          "bytes": 1644
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_CO\\dict.conf",
+          "sha256": "D36D689376127F6FC9796A40037DC28C0B4C211DA57867071F323CBB3201D9AD",
+          "bytes": 107
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_CO\\GPLv3.txt",
+          "sha256": "0B383D5A63DA644F628D99C33976EA6487ED89AAA59F0B3257992DEAC1171E6B",
+          "bytes": 35821
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_CO\\LGPLv3.txt",
+          "sha256": "319917F5CCD09878DB6F67C9A77DEE846055644CA49EB535628B9E020A87261E",
+          "bytes": 7804
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_CO\\main.aff",
+          "sha256": "53DBE0FDD76F28AA5F58D35E39B7816226E194925EC23C43FE1402DFBED206A6",
+          "bytes": 162421
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_CO\\main.dic",
+          "sha256": "630686CE014847EECEB9AA24BABA35E7CA92473C813A2766CB91511BE3E27AF6",
+          "bytes": 723622
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_CO\\MPL-1.1.txt",
+          "sha256": "FA01277004AFF314888151EA523BDF390992892E13523984F221695D48C7455B",
+          "bytes": 26225
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_CO\\README.txt",
+          "sha256": "AF2ECD3864610CBFD28017167BF3EA09FCF8B1AD2FD351A6A2B02EAE550B516B",
+          "bytes": 2795
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_ES\\Changelog_es_ES.txt",
+          "sha256": "3982E9DCE6FAC934FAA5335B6190B520123EDD012FE2383835CD29D1F8069A06",
+          "bytes": 224
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_ES\\dict.conf",
+          "sha256": "81188A32B113A8D8B8C942F601A0AFFDF3D876F7774D9792738EC4394890B2E0",
+          "bytes": 312
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_ES\\main.aff",
+          "sha256": "0D3F487AAFE0E37BA5E13C6EAAB04E75712E0846C56908F9334EEF62BCFEDE3E",
+          "bytes": 173965
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_ES\\main.dic",
+          "sha256": "14B86C4F8A73E495EA86C1BAA5F4AFD8AB8D13D509870002AF36477323E5430F",
+          "bytes": 933103
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_ES\\README_es_ES.txt",
+          "sha256": "B15DA330D2F08975535484E42E95240D5426DFE2947BB86060E8B82779847598",
+          "bytes": 7940
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_MX\\CHANGELOG.txt",
+          "sha256": "13DDCE5B095D97F56BD38F72C78AAA434565780BBD1AD4006C05D22610094BE2",
+          "bytes": 1644
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_MX\\dict.conf",
+          "sha256": "C50E1C55BA31162DA73AB351DD9C864B63650AF2E00FD8F4494D04F484AFBBC9",
+          "bytes": 126
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_MX\\GPLv3.txt",
+          "sha256": "0B383D5A63DA644F628D99C33976EA6487ED89AAA59F0B3257992DEAC1171E6B",
+          "bytes": 35821
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_MX\\LGPLv3.txt",
+          "sha256": "319917F5CCD09878DB6F67C9A77DEE846055644CA49EB535628B9E020A87261E",
+          "bytes": 7804
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_MX\\main.aff",
+          "sha256": "53DBE0FDD76F28AA5F58D35E39B7816226E194925EC23C43FE1402DFBED206A6",
+          "bytes": 162421
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_MX\\main.dic",
+          "sha256": "B11C7233D512BFA91AE15A9E66C5C74F2D9FB227A384473A80480552681C0619",
+          "bytes": 717811
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_MX\\MPL-1.1.txt",
+          "sha256": "FA01277004AFF314888151EA523BDF390992892E13523984F221695D48C7455B",
+          "bytes": 26225
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\es_MX\\README.txt",
+          "sha256": "2D3B3FC05B155921A21B2F0BAEBF97DC0E36C73231C986C0AE88532F9C718E74",
+          "bytes": 2796
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\fr_FR\\dict.conf",
+          "sha256": "85F09DBB9908953DEA3E5B90FCE9B7C19572892B5544AAC6AE17E3018E7A0608",
+          "bytes": 269
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\fr_FR\\main.aff",
+          "sha256": "4793B1234B24059609278311F83E0E1C7666F69C1D00CC3CA7E28F8E087EA5A8",
+          "bytes": 340559
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\fr_FR\\main.dic",
+          "sha256": "3AED971ACFD4FED9C464EFF0ADED69B1F902EF5E0E722F8187B24F72C24AA1EC",
+          "bytes": 1162197
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\fr_FR\\README.txt",
+          "sha256": "46F25770F122CABA5B9AD1046FF24C4EF5B6B7633A41DA699422A7A120C3EBE2",
+          "bytes": 3472
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\id_ID\\dict.conf",
+          "sha256": "DD7D694887A0E1D49D362637306084D3D958170CCBC90487AE47D366D9B93933",
+          "bytes": 35
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\id_ID\\main.aff",
+          "sha256": "F663C7A104BCB1D8D9E89DD48DA09D6EF53057BDF6D12ADD2B566A9F97C4D010",
+          "bytes": 2641
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\id_ID\\main.dic",
+          "sha256": "4491AF23AFEE8ADD940BD78D3CA94D3C8D7250A485263C3212787210D6883ABA",
+          "bytes": 220694
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\nl_NL\\dict.conf",
+          "sha256": "4B75DE0B09E0EE9D4B700F77C337E52E3EDEA8C420C5BB206C1D1839ACCD44C7",
+          "bytes": 94
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\nl_NL\\LICENSE_en.txt",
+          "sha256": "AD9C051FF7C484FC0B85DDC3792A5CD325ED55283EFEF42FE855115EF8A5C65B",
+          "bytes": 2987
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\nl_NL\\LICENSE_nl.txt",
+          "sha256": "1AEDD6AAC9680A3E966DB8DB04F2E636A4256AB885314B2B4AC252B0468B99F8",
+          "bytes": 3076
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\nl_NL\\main.aff",
+          "sha256": "6410F28D0C2BEF378D742C6D14E47917B42269FE1FABB9DDA2D4A110E2CBB91B",
+          "bytes": 29256
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\nl_NL\\main.dic",
+          "sha256": "1E148CCD896D986D1DDAC2CBC7B79BE5806EAD3D1E7C89074C3C16C2331F46C2",
+          "bytes": 2023586
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\nl_NL\\README.txt",
+          "sha256": "78B4848461968670A5904821ACFD1F367D869839E687919536CDEDC18CED26E6",
+          "bytes": 6135
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pl_PL\\Changelog_en.txt",
+          "sha256": "88AA6B6AD3C325A7D098DC600DBF812E8FB3B62033C93421623789FD4A3C847B",
+          "bytes": 242
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pl_PL\\Changelog_pl.txt",
+          "sha256": "B4D7EB8447A4F5FC7DF4B45E11F4E29B0B41575FBF3F73DD7B66BBE3BA239A42",
+          "bytes": 253
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pl_PL\\COPYING.txt",
+          "sha256": "13E620645D460E67B81AF6E43C3B792177AB892D154CB8C2694AA216E9AE87E1",
+          "bytes": 138397
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pl_PL\\dict.conf",
+          "sha256": "94FAC63EC0FE2F1A38490C9674ECF5A3673D14B9931D9C2972DF5A424D68EA9E",
+          "bytes": 89
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pl_PL\\main.aff",
+          "sha256": "57C32B6963D7668F43FEE289BAE7D517F70B0344514001223116040FDDD9E520",
+          "bytes": 268752
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pl_PL\\main.dic",
+          "sha256": "4A31F54F3046E3D0C2E2D9CB92072199AF0AD00D0104912D1691946774DB3906",
+          "bytes": 4566181
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pl_PL\\README_en.txt",
+          "sha256": "89D7FA372B1C34F1CE17B4945B2E6495D3DF82395CC7655A900E193D7A6DAF20",
+          "bytes": 1115
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pl_PL\\README_pl.txt",
+          "sha256": "C9425BC4EAD22E148970A251D228FE5D79F6E31026C1FC6526819AD714D7DB12",
+          "bytes": 1120
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_BR\\COPYING",
+          "sha256": "58243FABE32163072287270F34D2D8B43614D5B46AFF2A819F2AEEB70C727ABC",
+          "bytes": 71572
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_BR\\dict.conf",
+          "sha256": "DE937AFCCAA7439DE68946BEB5F136F8F2330C4D98DB2562DD597796E7310CC5",
+          "bytes": 130
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_BR\\LICENSES.txt",
+          "sha256": "65B8FC3427DB7843A195570099B21787EFABA3CCB5AB166AB8B5C8360A8FA452",
+          "bytes": 384
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_BR\\main.aff",
+          "sha256": "5FCDA7A9EB421533ED8FCB31A7A59D80D5BAA32C8E75DA72B10812D55AE02424",
+          "bytes": 92809
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_BR\\main.dic",
+          "sha256": "4E1E31B9CAEECA3ECE6C85F0457F70314CC452A532571DF3C6B1266DB50FAC34",
+          "bytes": 1499472
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_BR\\README_en.TXT",
+          "sha256": "F1497F82E8C8DA084BB67EC6F4D9190701C1591C961E3442148146EF7AE7B13A",
+          "bytes": 1331
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_BR\\README_pt.TXT",
+          "sha256": "DABC4C066F46F6E5AFC4AF2C29C977A705A3E127535C743DECADE0FE867C4937",
+          "bytes": 5477
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_PT\\Changelog_pt_PT.txt",
+          "sha256": "1EDBE59C9071F9EF87E42F74FFD9603724281FE88164C209E51C7A9C1F81FF7D",
+          "bytes": 83
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_PT\\dict.conf",
+          "sha256": "89258DB00F3A114028A5E19B48B1F0C9A45532D9C1DEA560FA230995AD827FC6",
+          "bytes": 238
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_PT\\main.aff",
+          "sha256": "9B08E2F7B5D08CF5080FDB3938185B641BD588D84D7F19661DE0D177D73F5256",
+          "bytes": 96131
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_PT\\main.dic",
+          "sha256": "70252FE4E90B96508DF53CC51BED691C4C8E2429739744539CDAC897C265FAF3",
+          "bytes": 1509987
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\pt_PT\\README_pt_PT.txt",
+          "sha256": "0F91EA84D64E39CAB7C862AA7CD5E233DCDD05A0577D80ED9D0D6BBDF4C1D234",
+          "bytes": 1178
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\ru_RU\\copyright.txt",
+          "sha256": "CB3F9A4AC27DB5D136F9EAC918CC02BEF23EB2E0891CF21AEE33CF22001AB39C",
+          "bytes": 238
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\ru_RU\\dict.conf",
+          "sha256": "1334BCD1EAB4DE1863A3B2CD23F56244EBDD38EE1AB805B8D64A696CB6B14354",
+          "bytes": 300
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\ru_RU\\lgpl.txt",
+          "sha256": "885A03F54B157961236F46843E79972ABFCD6890B6CBB368BC7ECA328FF95A12",
+          "bytes": 26934
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\ru_RU\\main.aff",
+          "sha256": "4C232A7BDA5BDED2BD20611FC07429E708A4D152F77C6B286FD5F311F98D9CB4",
+          "bytes": 401960
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\ru_RU\\main.dic",
+          "sha256": "6FCC810C2E81E41919D3E584D01CF5C9315182B7197188E374E0E55AB49C764B",
+          "bytes": 8783763
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\th_TH\\dict.conf",
+          "sha256": "CB68E1B33AC43717773D43ABFF1E20B869EF3AFA7045693CFBB328407C1CDA8E",
+          "bytes": 102
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\th_TH\\main.aff",
+          "sha256": "A4081234266AC3B850CB80748C597445D5000797290F707AFE7953F3C86FE363",
+          "bytes": 71
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\th_TH\\main.dic",
+          "sha256": "E99AE34A607F7C65B94F360B092AAABA0838C28C285531E76BA96DC2A415D250",
+          "bytes": 2047887
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\th_TH\\README_th_TH.txt",
+          "sha256": "8E9169BDC79427DFB2C0E4C7DCA7FEE40DF81A446B13FCA7C1FADFE164C7905E",
+          "bytes": 465
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\vi_VN\\dict.conf",
+          "sha256": "CA469677A9D777F1CEA6DF2E1B7C54198A2E1AAAD6A536670F6EDE561AAFCD93",
+          "bytes": 135
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\vi_VN\\LICENSES-en.txt",
+          "sha256": "D32E4C8FAF974BDEB87DA10A5951556B33744CF9B50A7F06125074E11F30D7F6",
+          "bytes": 474
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\vi_VN\\LICENSES-vi.txt",
+          "sha256": "E300EEE4D3FD59E2886E785B63F6DED6BADC7B9C6883CF73E365B59635D6128D",
+          "bytes": 653
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\vi_VN\\main.aff",
+          "sha256": "B58B31BA3CFBF1C5A3730F2CCEB8652604180770020F291D2CF6C6FECC9721F4",
+          "bytes": 788
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\spellcheck\\vi_VN\\main.dic",
+          "sha256": "21D59C8385D2AC8D708BC5DFE83B62753D7769A8B2C9C38D319CE5C57BFBA0C7",
+          "bytes": 39852
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\de_DE\\COPYING_LGPL_v2.1.txt",
+          "sha256": "1E7E6BAE5A5BDE32F1AE5A7C37A082D1AB03CF89354F7F936AC40BE9E39A6531",
+          "bytes": 27032
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\de_DE\\README_thesaurus.txt",
+          "sha256": "7DA4D369421C5D1884D90A246876EAE877F8748246A33718F2EF5D75B0D72183",
+          "bytes": 27948
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\de_DE\\thesaurus.conf",
+          "sha256": "EE694B14B866971A3E11351E0F3AE2D47D9946168D42E008E8917F71A4FA8595",
+          "bytes": 160
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\de_DE\\thesaurus.dat",
+          "sha256": "A7F395E662FC38CA881E313E5870E41008974565267006AE63670C0A68ED6D1C",
+          "bytes": 18670807
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\de_DE\\thesaurus.idx",
+          "sha256": "446E02F24E62391B2713908CE8D6D4E8D490F5D3D79FEAD8632178FB5B27D5E6",
+          "bytes": 1941673
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\es\\package-description.txt",
+          "sha256": "E66F68F62FA0A42510C4FCB5B35F7210282B3A75D6F09ECC334F1DFBFD8412DF",
+          "bytes": 371
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\es\\README_th_es_ANY.txt",
+          "sha256": "647D8D1CC5F565CFD687011492C37BCB44729C02014A20253223178D9D034707",
+          "bytes": 27754
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\es\\thesaurus.conf",
+          "sha256": "A9A7C99959D93C4AEE5A6D85460C86A100B5FFD30F5A1B39CE19E0736BF6E777",
+          "bytes": 669
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\es\\thesaurus.dat",
+          "sha256": "35174251341C26479219A1B52C1CA76116F2C8DDE9D948C4590FC088110218E2",
+          "bytes": 2991644
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\es\\thesaurus.idx",
+          "sha256": "A8EC476F373ED8231A11048B0B2AE2BDD51B19565B40AE624D3A605DB5B1F61D",
+          "bytes": 374030
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\fr_FR\\README_thes_fr.txt",
+          "sha256": "818998A13153AB655D0ED1E4C30D3073862D81ACED1760A1B289A3448FDB7A76",
+          "bytes": 2085
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\fr_FR\\thesaurus.conf",
+          "sha256": "22047F684BA2DCC1A6DB2FB0B9E010036DE84CE89E0F9702615C3C4F1D3BCC67",
+          "bytes": 264
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\fr_FR\\thesaurus.dat",
+          "sha256": "A3430BB1313F0F04CF39B03BA2782F0F7DE2CCA3E9B8CE4EC05C04273AED6427",
+          "bytes": 4740000
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\fr_FR\\thesaurus.idx",
+          "sha256": "7197D67C60C408A861A00A03DF30E69573E15C6D62905785AC7546030E69CAF6",
+          "bytes": 646237
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\pl_PL\\README_th_en.txt",
+          "sha256": "89D7FA372B1C34F1CE17B4945B2E6495D3DF82395CC7655A900E193D7A6DAF20",
+          "bytes": 1115
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\pl_PL\\README_th_pl.txt",
+          "sha256": "C9425BC4EAD22E148970A251D228FE5D79F6E31026C1FC6526819AD714D7DB12",
+          "bytes": 1120
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\pl_PL\\thesaurus.conf",
+          "sha256": "61FA2F2D520B537EB00DD0225593D77FB4ACC2203E3070E4B179C705FF039AA9",
+          "bytes": 116
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\pl_PL\\thesaurus.dat",
+          "sha256": "F8A7A03D1C4B36A0EABB6EB1BAA5B784B23CADDDDEE1EE7D74C2651BE373181E",
+          "bytes": 2565496
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\pl_PL\\thesaurus.idx",
+          "sha256": "7E50B49CFFF9D451586A932FE133AEC380DB8C30627B499EE1AD4B70D09C05B6",
+          "bytes": 466991
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\ru_RU\\README_thes_ru_RU.txt",
+          "sha256": "907762AE5FC40913DD16BEC7CDD57B95AD04A64D80F5B2AB678AB7EAE9C7DAB3",
+          "bytes": 416
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\ru_RU\\thesaurus.conf",
+          "sha256": "0866FA2F11760B49D3C47B5CF8E1B98BA175B5A0FCCA1F777F68A15333BC549E",
+          "bytes": 140
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\ru_RU\\thesaurus.dat",
+          "sha256": "F7C7C66B2660E3EEA970E6DEC4ACFE56AA491C69477805B51A7AD8263A918F87",
+          "bytes": 2077032
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\ru_RU\\thesaurus.idx",
+          "sha256": "7D5A953E03B1713C30C1B75B4C3681C1D8F14553E6E5CE51278CA8B16FF96D27",
+          "bytes": 136589
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "source": "clean",
+  "overlay": "m7clean",
+  "version": "12.2.0.23196",
+  "installer": "12417429E8A02E43CB089AB4A2CB449A9F15AD428AF69F1F2F5277571046DDBD",
+  "profile": "10C15A82D6C555EFF79004B241330291CF334CFE3A64A78C681961BDAB7AB519",
+  "plan": "plan 161 files 4 tasks",
+  "apply": [
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 165,
+      "removed": 161,
+      "tasksDisabled": 4
+    },
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 161,
+      "tasksDisabled": 4
+    }
+  ],
+  "cold": {
+    "mode": "verify",
+    "state": "trimmed",
+    "changes": 0,
+    "removed": 161,
+    "tasksDisabled": 4
+  },
+  "retained": 3833,
+  "bytes": 942619625,
+  "pass": [
+    "W02",
+    "E01",
+    "E02",
+    "P01-pptx",
+    "W01",
+    "W03",
+    "E03",
+    "P01",
+    "R01-writer",
+    "R01-sheet",
+    "R01-slides",
+    "R02"
+  ],
+  "filter": [
+    "Filtered Blue",
+    "Validation recognized both bounds"
+  ],
+  "sha256": {
+    "checks.json": "C4F0D03A58B30FDCBD4361CCCFFE6D7CE7D168DF9621712177254B045EB86BE2",
+    "inventory7.json": "5B0B245925A02EA5CF06AF137AB052C9BF597AFCBE87E8FCB83B86FA7F631E54",
+    "dbl7.png": "06094D8E3FE4E0A18F4D1686B45C988A04C6E864B3A343DE262257CCC1620A0B",
+    "approved.png": "3C5E60BD294A5C0FF8D4238206971D049A4BC1443DD74DE3986465AA3973DA6C",
+    "w02-edit.png": "70CA3AD05C2515A4AF3CF46119693985AA4DB89B933507BEC9DF69A5DAFEE4DF",
+    "wpreview2.png": "6339FEE8BE7C77F8B059437F916F6BAF1A52F2F76420BCB995103C1F1AED4AF3",
+    "e01.png": "0BC6461FD2926C1885347287BE21BF2653FD0720B2DC41D1DD7DD151482CBD39",
+    "total.png": "18E241B2E0B153DFE569D59E9CF23D35243108659BD280EC17C49A18C8B71371",
+    "epreview.png": "4AA5531B1A84A728F6E89E30E49343D6A49DB299D2F7D4CECF677D16A8F0611F",
+    "p01.png": "A92A3A9FE387ABA79BD5D3BDD04B5A8B1163A8A232EB9A721C4C8D66C939D906",
+    "p02.png": "E53DE6AD6A4B74C6D1FF205AE68E6BDEB2D88F93296737BB01AFE90EA38CD440",
+    "ppreview.png": "CE9D9D4EEBD0B276234A68993EE882B215BE6730B1FFDB123A03B930879CE6DA",
+    "exported.png": "140891FA3BC9823740E57FE92069B56F5551116829A138E6FD177D2096322B9C",
+    "filter.log": "39AF880E4D7C5E2622E0C6D706D8091A0DEE53FF766480FB8D21D1082DBFE9A6",
+    "legacy.log": "AECB75D218EA4BFBE1147AF86718A738A0D93B110E31EA92FB6A95CC0F0697CD",
+    "gui.log": "D7F75D278E611527BB6B330F7979024F0B5E7F3E44F64EDC8CE9855857958BC5",
+    "three7.csv": "7215F9FA28BBA445D202CFEA7B3F9E8C110B457343C7265FA3EF0EC76F341A0F"
+  },
+  "m7restore": [
+    {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 161,
+      "tasksDisabled": 4
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 165,
+      "removed": 0,
+      "tasksDisabled": 0
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0
+    },
+    {
+      "mode": "verify",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0
+    }
+  ]
+}

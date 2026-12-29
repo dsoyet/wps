@@ -2,7 +2,14 @@
 
 范围限于 Windows Server 2025 桌面体验 x64 中文专用实验客体。固定版本也会冻结安全修复，请仅打开可信文档。宿主机不要运行安装和裁剪。详见[原版](reports/baseline.md)、[组件](research/components.md)、[实验](research/experiments.md)。
 
-**当前仅建议离线试用，[验收](reports/acceptance.md)中的 O02 未通过。** 联网打开本地文档会触发额外插件落盘，观察到与安装版本不同的程序。主安装目录减少 6.40%，代价包括移除非英语拼写和同义词数据。CEF、AI、云端与首页仍有共享组件或入口。
+**仅建议在未联网的实验客体使用。** [M5](research/m5.md) 确认联网后编辑器会安装插件并替换 DLL，O02 和曾联网的 O03 未通过。预检只能发现异常，不能阻止运行时下载。见[历史资料](research/references.md)、[组件试验](research/m6.md)和[部署验收](reports/m7.md)。
+
+| 规则 | 主安装目录 | 范围 |
+| --- | --- | --- |
+| local.json | 3,833 文件，942,619,625 B，减少 11.37% | 本轮离线配置，包含 minimal，追加隔离云同步宿主插件、办公空间、两个后台 AI 模块和 CEF 英国英语包。仅验证 en-US 浏览器界面。 |
+| minimal.json | 3,897 文件，995,413,618 B，减少 6.40% | [M4 回退配置](reports/acceptance.md)，不传 Profile 时沿用此配置。移除更新程序、两个云程序和非英语拼写及同义词数据。 |
+
+两者均保留原厂首次使用流程、共享浏览器、首页、部分 AI 和登录入口。使用独立干净快照选择配置，禁止在另一套隔离备份上切换规则。local.json 需要同目录的 minimal.json。
 
 ## 准备
 
@@ -14,14 +21,17 @@
 $p = Start-Process -FilePath $Installer -ArgumentList '-S' -PassThru
 $p.WaitForExit()
 if ($p.ExitCode -ne 0) { throw "Installer exit $($p.ExitCode)" }
-./scripts/trim.ps1 plan
-./scripts/trim.ps1 apply
-./scripts/trim.ps1 verify
+$rules = './profiles/local.json'
+./scripts/trim.ps1 plan $rules
+./scripts/trim.ps1 apply $rules
+./scripts/trim.ps1 verify $rules
 ~~~
 
 plan 和 verify 不写入应用或隔离区。verify 报告 original、trimmed 或 restored，部分状态报错。用独立 powershell.exe 运行时异常返回非零退出码。
 
-若 %APPDATA%\Kingsoft\wps\addons\pool 非空，plan、apply 和 verify 会拒绝未知插件状态。restore 不清理插件和运行数据，仍要求主目录与任务符合已知状态。**曾联网的盘发生过主目录 DLL 自动替换，此时 restore 也会拒绝操作。** 请先保存并另行备份自己的文档，保留异常盘，从未联网的父盘新建差分盘。需要原版时用 original，需要重新安装时用 clean。不要手动清空用户数据目录。
+需要已核验的实际文件清单时，执行 `./scripts/trim.ps1 verify $rules -Inventory`，JSON 中的 files 含相对路径和散列。
+
+若 %APPDATA%\Kingsoft\wps\addons 下 pool 或 list 非空，或存在 plgindex 注册表键，plan、apply 和 verify 会拒绝未知插件状态。restore 不清理插件和运行数据，仍要求主目录与任务符合已知状态。**曾联网的盘发生过主目录 DLL 自动替换，此时 restore 也会拒绝操作。** 请先保存并另行备份自己的文档，保留异常盘，从未联网的父盘新建差分盘。需要原版时用 original，需要重新安装时用 clean。不要手动清空用户数据目录。
 
 可直接通过文件关联打开，也可启动 wps.exe、et.exe、wpp.exe 并传入本地文档路径。首次使用需要本人决定是否接受隐私政策。未登录仍可能看到云端、AI、登录及订阅入口。
 
@@ -35,11 +45,16 @@ Start-Process "$bin\wps.exe" -ArgumentList ('"'+$Document+'"')
 关闭所有编辑器。保留 %LOCALAPPDATA%\WPS-Lab-12.2.0.23196 中的 original.zip、state.json 和 operations.jsonl。中断时先检查日志、排除占用，再运行恢复。若内容、任务或隔离数据不匹配，请保留现场并使用独立快照或原版重装。恢复限于规则所改的文件与任务启用状态，不回滚文档或运行数据。
 
 ~~~powershell
-./scripts/trim.ps1 restore
-./scripts/trim.ps1 verify
+$rules = './profiles/local.json'  # Use the same profile as apply.
+./scripts/trim.ps1 restore $rules
+./scripts/trim.ps1 verify $rules
 ~~~
 
 ## 实验复现
+
+本轮从 clean 引导后在仓库根目录运行 ./scripts/stage.ps1 $Installer -Local。此路径把文件平铺至客体 Lab，平铺后使用 ./trim.ps1 verify local.json files.csv。客体 install.log 显示退出 0 后执行 ./state.ps1 fresh -Local，正常关机再启动后执行 ./state.ps1 settled -Local。GUI 与 COM 步骤见下文。首次打开 items.xlsx 时也可能弹出默认应用提示。遇到提示时先关闭它，确保表格在前台且尚未输入，再执行 ./replay-rest.ps1 -FromSheet。演示文稿初次打开同理，可在 review.pptx 前台执行 ./replay-rest.ps1 -FromSlides。使用同版本的 gui.ps1，若日志出现 Expected foreground window，该组已停止，先核对客体对话框。打印保存对话框若尚未关闭，须确认输出路径和 PDF，再继续相应步骤。离线恢复使用 ./state.ps1 recover -Local。联网破坏性对照必须从已正常关机封存的离线状态另建差分盘，详见 [M7](reports/m7.md)。
+
+### M4 基线与共用步骤
 
 本机使用 Windows PowerShell 5.1 客体和 PowerShell 7 宿主机。task lab -- status 和 task lab -- capture 依赖本地 dist/settings.ps1 提供 Qemu、Port、Monitor、account 变量及匹配的 dist/lab 密钥和 SSH 主机记录。建盘复用了本地离线部署工具，仓库不含镜像。
 

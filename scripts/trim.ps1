@@ -1,9 +1,11 @@
 ﻿param(
  [Parameter(Mandatory)][ValidateSet('plan','apply','restore','verify')][string]$Action,
  [string]$Profile="$PSScriptRoot\..\profiles\minimal.json",
- [string]$Manifest="$PSScriptRoot\..\profiles\files.csv"
+ [string]$Manifest="$PSScriptRoot\..\profiles\files.csv",
+ [switch]$Inventory
 )
 $ErrorActionPreference='Stop'
+if ($Inventory -and $Action -ne 'verify') {throw 'Use -Inventory with verify'}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $version='12.2.0.23196'
 $baseline='B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A'
@@ -31,6 +33,20 @@ foreach ($ext in $classes.Keys) {
     $open=(Get-Item -LiteralPath "Registry::HKEY_CLASSES_ROOT\$progId\shell\open\command").GetValue('')
     $expected='"{0}\{1}\office6\wps.exe" /prometheus /{2} "%1"' -f $office,$version,$editor
     if ($open -ne $expected) {throw "Unexpected open command .$ext"}
+}
+if ($extension) {
+    # The official installer registers the x86 automation servers in this view.
+    $com=@{wps='{000209FF-0000-4B30-A977-D214852036FF}';et='{45540001-5750-5300-4B49-4E47534F4655}';wpp='{44720441-94BF-4940-926D-4F38FECF2A48}'}
+    $reg=[Microsoft.Win32.RegistryKey]::OpenBaseKey('ClassesRoot','Registry32')
+    try {
+        foreach ($editor in $com.Keys) {
+            $clsid=$reg.OpenSubKey("K$editor.Application\CLSID").GetValue('')
+            if ($clsid -ne $com[$editor]) {throw "Unexpected COM class for $editor"}
+            $server=$reg.OpenSubKey("CLSID\$clsid\LocalServer32").GetValue('')
+            $expected='"{0}\{1}\office6\wps.exe" /prometheus /{2} /Automation' -f $office,$version,$editor
+            if ($server -ne $expected) {throw "Unexpected COM server for $editor"}
+        }
+    } finally {$reg.Dispose()}
 }
 $changes=0
 $write=$Action -in 'apply','restore'
@@ -209,6 +225,12 @@ $enabled=@($tasks | Where-Object {$folder.GetTask($_.Name).Enabled}).Count
 $status=if ($count -eq $selected.Count -and $enabled -eq $tasks.Count) {
     if ($backed) {'restored'} else {'original'}
 } elseif (!$count -and !$enabled) {'trimmed'} else {'partial'}
-[pscustomobject]@{mode=$Action;state=$status;changes=$changes;removed=$selected.Count-$count;tasksDisabled=$tasks.Count-$enabled} | ConvertTo-Json -Compress
+$result=[ordered]@{mode=$Action;state=$status;changes=$changes;removed=$selected.Count-$count;tasksDisabled=$tasks.Count-$enabled}
+if ($Inventory -and $status -ne 'partial') {
+    $result.version=$version
+    $result.profile=$profileHash
+    $result.files=@($allPresent.Keys | Sort-Object | ForEach-Object {$all[$_]})
+}
+$result | ConvertTo-Json -Depth 4 -Compress
 if ($status -eq 'partial' -or ($Action -eq 'apply' -and $status -ne 'trimmed') -or ($Action -eq 'restore' -and $status -eq 'trimmed')) {throw 'Incomplete operation'}
 

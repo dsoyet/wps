@@ -25,6 +25,9 @@ while ((Get-Date) -lt $until) {
             "$(Get-Date -Format o) $($request.id) $i $title $step" | Add-Content gui.log -Encoding UTF8
             $op,$value=$step -split ' ',2
             switch ($op) {
+                expect {
+                    if (!$title.ToString().Contains($value)) {throw "Expected foreground window: $value"}
+                }
                 wait {Start-Sleep -Milliseconds ([int]$value)}
                 key {[Windows.Forms.SendKeys]::SendWait($value)}
                 paste {[Windows.Forms.Clipboard]::SetText($value); [Windows.Forms.SendKeys]::SendWait('^v')}

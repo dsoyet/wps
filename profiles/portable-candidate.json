@@ -1,0 +1,12 @@
+{
+  "name": "portable-candidate",
+  "version": "12.2.0.23196",
+  "source": "minimal-local-v2",
+  "manifest": "reports/m19/files.csv",
+  "manifestSha256Lf": "605050208DCE1A19746A18A66666E18DF1B51306C49A8F3FA26700BDE7C1E256",
+  "platform": "Win11",
+  "prefix": "WPS Office\\12.2.0.23196\\",
+  "include": ["office6\\", "utility\\diffbase\\office6\\"],
+  "files": 2120,
+  "bytes": 488187717
+}

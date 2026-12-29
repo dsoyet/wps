@@ -1,4 +1,4 @@
-﻿version: '3'
+version: '3'
 tasks:
   lab:
     desc: Manage the dedicated local QEMU guest
@@ -15,3 +15,7 @@ tasks:
     desc: Check collected office documents and rendered PDF pages against dist/control
     cmds:
       - uv run tests/check.py {{.CLI_ARGS}}
+  portable:
+    desc: Build or verify a local portable candidate from a verified M19 tree
+    cmds:
+      - pwsh -NoProfile -File scripts/portable.ps1 {{.CLI_ARGS}}

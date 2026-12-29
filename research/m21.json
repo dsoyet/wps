@@ -1,0 +1,44 @@
+{
+  "guest": "Win11 Enterprise 26300.9457, QEMU WHPX, clean -> move21",
+  "window": ["2026-12-29T21:06:35-08:00", "2026-12-29T21:12:40-08:00"],
+  "candidate": "portable-candidate",
+  "archiveSha256": "2F3C024B2A11982F5613B0E6395D6C066E513A52743C721331589E48CACE2493",
+  "localSettings": false,
+  "user": {"integrity": "S-1-16-8192", "administrator": false, "priorHkcuKingsoft": false},
+  "root": "%USERPROFILE%\\Portable Experiment",
+  "files": 2121,
+  "bytes": 488189428,
+  "processes": [
+    {"image":"wps.exe","pid":7924,"parent":1828},
+    {"image":"wps.exe","pid":5652,"parent":7924},
+    {"image":"et.exe","pid":9708,"parent":7924},
+    {"image":"wpp.exe","pid":5084,"parent":7924},
+    {"image":"wpscenter.exe","pid":520,"parent":5652,"plugin":"kdocreminder_1.1.2025.36/kdocreminder.dll"}
+  ],
+  "uac": {"command":"ksomisc.exe -sendDc [omitted] 0 0","declined":3},
+  "ui": {"new":["Document1","Book1","Presentation1"],"reopened":["form.docx","items.xlsx","review.pptx"]},
+  "marker": "M21test",
+  "outputs": [
+    {"name":"form.docx","part":"word/document.xml","sha256":"D5506405FA6E5CB4DC5E740F4F17F6B6CAC3BAC6B0A193A1FE4904C7A56129D6"},
+    {"name":"items.xlsx","part":"xl/sharedStrings.xml","sha256":"34AD35D998D32521052532AC7FFDCE652EB376188D69637F98FDD80FDBE0C401"},
+    {"name":"review.pptx","part":"ppt/slides/slide1.xml","sha256":"78C60C35044D1EB1990C2A1E932356E19FB9C6D332B1C1B212EF074F3DEB07FD"},
+    {"name":"print21.pdf","pages":2,"sha256":"44432350E3E926E1FEB6015561BA3637927386C4003B4130FBF14D96145E8406"},
+    {"name":"form.pdf","pages":2,"sha256":"B14458EC3069F45DF1B2C52B313E757CF1C6326B29B31510C1B42C4D1EA9CE47"}
+  ],
+  "snapshots": [
+    {"exit":"21:09:40","checked":"21:10:21","resident":[520],"roamingKingsoft":{"files":577,"bytes":277408146},"pool":{"dirsWinI386":25,"files":521,"bytes":155628955},"hkcuKingsoftDescendants":143},
+    {"exit":"21:11:57","checked":"21:12:40","resident":[520],"roamingKingsoft":{"files":602,"bytes":306377693},"hkcuKingsoftDescendants":151}
+  ],
+  "matchedAtSnapshots":{"services":0,"tasks":0,"run":0,"startup":0},
+  "dataPathProbe": {
+    "overlay": "move21 -> data21",
+    "newStandardUser": true,
+    "localSettings": true,
+    "setting": "HKCU\\Software\\Kingsoft\\Office\\6.0\\Common\\SpecifyAppDataPath",
+    "absolutePathRedacted": "%USERPROFILE%\\Research\\Data",
+    "retainedEntriesUnderData": 0,
+    "roamingKingsoftBeforeConfirmation": {"files":15,"bytes":4336064},
+    "roamingKingsoftAfterExit": {"files":18,"bytes":32315053}
+  },
+  "unknown":["network counts","transient registration","failed registrations","all writes","unattributed processes"]
+}

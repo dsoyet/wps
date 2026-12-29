@@ -11,3 +11,6 @@ profiles/m17.json -text whitespace=cr-at-eol
 profiles/m18.json -text
 profiles/minimal-local-v2.json -text
 scripts/start-editor.ps1 -text whitespace=cr-at-eol
+scripts/pinned-state.ps1 text eol=lf
+scripts/verify-portable.ps1 text eol=lf
+scripts/start-pinned.ps1 text eol=lf

@@ -30,3 +30,14 @@ tasks:
       - uv run --no-project python scripts/evidence.py "{{.DIRNAME}}" {{.CLI_ARGS}}
     requires:
       vars: [DIRNAME]
+  portable-pinned:
+    desc: Build or verify the pinned archive and prepare the separate trusted guard
+    cmds:
+      - pwsh -NoProfile -File scripts/portable.ps1 -Pinned {{.CLI_ARGS}}
+  verify-portable:
+    desc: Verify the pinned tree and settings, optionally start an editor
+    preconditions:
+      - sh: pwsh -NoProfile -Command "if ((Get-FileHash -LiteralPath dist/guard/start-pinned.ps1 -ErrorAction Stop).Hash -ne (Get-FileHash -LiteralPath scripts/start-pinned.ps1 -ErrorAction Stop).Hash) {exit 1}"
+        msg: Trusted guard entry missing or changed
+    cmds:
+      - powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File dist/guard/start-pinned.ps1 {{.CLI_ARGS}}

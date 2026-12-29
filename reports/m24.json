@@ -1,0 +1,127 @@
+{
+  "guest": "guard24",
+  "limitedUser": true,
+  "startUtc": "2026-12-30T05:49:13.537269Z",
+  "endUtc": "2026-12-30T05:50:27.1204375Z",
+  "hashes": {
+    "23196.tsv": "4DA0A29A597192E44DF917B0B313BD7EB7CC5328202B57FCF783A9840BB20B0D",
+    "pinned-state.ps1": "C6F779C30EB85DE79512DEB04BA0C9EF1FB2112C7662811F659EB129178E44CD",
+    "start-pinned.ps1": "968B2E748A20043896E7DDA1BD70C79EABCC18743F98880706AB85A1A3FD0EAA",
+    "verify-portable.ps1": "F8159ED2B6E1E4464283E887B25D3245B1C72D611927DCD05D01F3748DE7AFCD"
+  },
+  "etlSha256": "1193FDF487F46A2E56B2A8B33DC26D9C0362403E19C92FD3608794C4B5DFFBD3",
+  "kernelProcessStarts": 67,
+  "powershellStarts": 22,
+  "matchingStarts": 0,
+  "checks": [
+    {
+      "case": "initial",
+      "expected": "",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "case": "launcher",
+      "expected": "expected SHA256",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "startup",
+      "expected": "Unexpected file",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "requested",
+      "expected": "",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "case": "registered",
+      "expected": "wpsupdate.exe",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "force",
+      "expected": "ForceUpdateOnStart",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "reparse",
+      "expected": "Reparse point",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "sdk",
+      "expected": "kdcsdk.dll",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "traversal",
+      "expected": "absolute local path",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "missing",
+      "expected": "Missing:",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "sameSize",
+      "expected": "SHA256",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "extra",
+      "expected": "Unexpected file",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "pool",
+      "expected": "plugin directory",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "index",
+      "expected": "plgindex",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "hosts",
+      "expected": "forBiddenHost",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "type",
+      "expected": "DWord",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "deleted",
+      "expected": "missing",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "case": "preference",
+      "expected": "",
+      "exitCode": 0,
+      "passed": true
+    }
+  ],
+  "buffersLostBeforeStop": 0
+}

@@ -32,6 +32,8 @@ function Get-State {
     }
     [ordered]@{
         background=$background
+        index=(Test-Path 'HKCU:\Software\Kingsoft\Office\6.0\plugins\plgindex')
+        hostPolicy=(Get-ItemPropertyValue 'HKCU:\Software\Kingsoft\Office\6.0\plugins\kpluginmgr' forBiddenHost -ErrorAction SilentlyContinue)
         poolFiles=$files.Count
         poolBytes=[long]($files | Measure-Object Length -Sum).Sum
         tasks=$tasks.Count
@@ -56,7 +58,7 @@ function Invoke-Writer($step) {
     $modules=Import-Csv "$step.csv" -Encoding UTF8
     if (!($modules | Where-Object name -eq wps)) {throw 'Missing Writer snapshot'}
     $loads=foreach ($m in $modules) {
-        if ($m.path -match '\\addons\\pool\\' -or $m.module -match '^(kdcsdk|kpluginconfigcenter|kaccountsdk|kqingdlg|ksmartspellcheck|officespace|kdocreminder)\.dll$') {
+        if ($m.path -match '\\addons\\pool\\' -or $m.module -match '^(kdcsdk|kpluginconfigcenter|kaccountsdk|kqingdlg|ksmartspellcheck|officespace|kdocreminder|kpluginrunner|libcef|jscefservice|koperationstrategy|ksharedoc|kcopilotentry)\.dll$') {
             "$($m.name) $($m.path -replace '^.*?\\Kingsoft\\','')"
         }
     }
@@ -93,7 +95,7 @@ public class Foreground {
  [DllImport("user32.dll")] public static extern int GetWindowText(System.IntPtr hwnd,System.Text.StringBuilder text,int count);
 }
 "@
-        $profileFile=if (Test-Path local.json) {'local.json'} else {'minimal.json'}
+        $profileFile=if (Test-Path deep.json) {'deep.json'} elseif (Test-Path local.json) {'local.json'} else {'minimal.json'}
         $report=[ordered]@{phase=$phase;profile=$profileFile;complete=$false}
         $report.before=Get-State
         if ($Offline) {

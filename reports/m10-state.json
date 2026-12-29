@@ -1,0 +1,192 @@
+{
+  "inventory": {
+    "mode": "verify",
+    "state": "trimmed",
+    "changes": 0,
+    "removed": 575,
+    "tasksDisabled": 4,
+    "policyApplied": true,
+    "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+    "version": "12.2.0.23196",
+    "profile": "61D247FEAD46CDB6369B76CB42F0E9FC1640D3221E01052DEE36CB2AB0B4DA34",
+    "fileCount": 3419,
+    "logicalBytes": 882654159,
+    "filesDigest": "1d7915b4caff6d9772459a0df2a2b1900fd0e138941b9eb3982529bbb639c542"
+  },
+  "fresh": [
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 584,
+      "removed": 575,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    },
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 575,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    }
+  ],
+  "settled": [
+    {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 575,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    }
+  ],
+  "moduleFilter": [
+    "etcore",
+    "jsapibrowser",
+    "jscefservice",
+    "kaccountsdk",
+    "kcefwebview",
+    "kcopilotentry",
+    "kgdpragreement",
+    "koperationdocstrategy",
+    "koperationstrategy",
+    "kpluginconfigcenter",
+    "kpluginrunner",
+    "kqingdlg",
+    "ksharedoc",
+    "ksmartspellcheck",
+    "kstartpage",
+    "kwpsaigc",
+    "libcef",
+    "wppcore",
+    "wpscore"
+  ],
+  "snapshots": {
+    "first10.csv": {
+      "processes": [
+        "wps"
+      ],
+      "modules": [
+        "kaccountsdk",
+        "kgdpragreement",
+        "kpluginconfigcenter",
+        "kqingdlg",
+        "ksmartspellcheck",
+        "wpscore"
+      ]
+    },
+    "three10.csv": {
+      "processes": [
+        "et",
+        "wpp",
+        "wps"
+      ],
+      "modules": [
+        "etcore",
+        "kaccountsdk",
+        "kgdpragreement",
+        "kpluginconfigcenter",
+        "kqingdlg",
+        "ksmartspellcheck",
+        "kstartpage",
+        "wppcore",
+        "wpscore"
+      ]
+    },
+    "aihome10.csv": {
+      "processes": [
+        "promecefpluginhost",
+        "wps"
+      ],
+      "modules": [
+        "jsapibrowser",
+        "jscefservice",
+        "kaccountsdk",
+        "kcefwebview",
+        "kgdpragreement",
+        "kpluginconfigcenter",
+        "kqingdlg",
+        "ksmartspellcheck",
+        "kstartpage",
+        "libcef",
+        "wpscore"
+      ]
+    }
+  },
+  "run9": {
+    "passed": [
+      "W02",
+      "E01",
+      "E02",
+      "P01-pptx",
+      "W01",
+      "W03",
+      "E03",
+      "P01",
+      "R01-writer",
+      "R01-sheet",
+      "R01-slides",
+      "R02"
+    ],
+    "sha256": "c4f0d03a58b30fdcbd4361cccffe6d7ce7d168df9621712177254b045eb86be2"
+  },
+  "run10": {
+    "passed": [
+      "W02",
+      "E01",
+      "E02",
+      "P01-pptx",
+      "W01",
+      "W03",
+      "E03",
+      "P01",
+      "R01-writer",
+      "R01-sheet",
+      "R01-slides",
+      "R02"
+    ],
+    "sha256": "c4f0d03a58b30fdcbd4361cccffe6d7ce7d168df9621712177254b045eb86be2"
+  },
+  "recover": [
+    {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 575,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 584,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    },
+    {
+      "mode": "verify",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9"
+    }
+  ]
+}

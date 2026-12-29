@@ -40,3 +40,7 @@ m8read ETW 中 PID 1444 打开 6.0\plugins\kpluginmgr 返回 C0000034。安装�
 - m8dist 的 distributerEnableV3=false。19D980 默认字符串 true，19DA6F 区分大小写比较，1A0A4E 缓存，1A073D 控制 doLoadDistributer。未直接采到该函数执行，不能断言分发器已关闭。wps 79 条放行，池 389 → 532，plgindex 出现，DLL 变 BA28E2…，officespace 回来。拒绝部署。
 - m8host 的 [forBiddenHost](../profiles/native.json)。19D510 读取该值，默认 ksomisc，按分号拆分并区分大小写查找 QCoreApplication::applicationName。1A568B 缓存结果，1A553C 控制初始化。使用配置中完整列表，保留默认宿主。wps 14 条放行，池与索引未发现，三份文件散列不变，未见驻留。与原版及 M7 不同，edit.csv、reboot.csv 未见 runner、Copilot 入口及 libcef。正常关机断网重启后读回且全树 verify 通过。只确认此窗口，不代表没有网络请求。
 - 再点 Home 可显示，hostai.csv 此时已有 kstartpage、kcefwebview 和浏览器宿主。点击 Writer 的 WPS AI 出现空白功能区。原生开关确实有作用，但单用会破坏界面。native.json 仅为研究中间层，不单独部署。配置要求全新子键，绑定规则 SHA-256、原始状态和隔离备份，拒绝未知值，恢复只移除本规则创建的完整匹配键。最终结论以合并验收为准。
+
+### 原版复核
+
+从 original 独立派生断网 m8control，传入 [oem.ps1](../tests/oem.ps1)，在 Lab 下用 SysWOW64\WindowsPowerShell\v1.0\powershell.exe -NoProfile -File oem.ps1 读取。krt 散列锁定，13 个返回值与 m8read 全部一致，kpluginmgr 子键不存在，oem.ini 的 SHA-256 为 7F5E1F832ECBBAAFDAAB3025F67D4B631713304C3DA0BCE1AAC748E35F3BC766。未测试向 OEM 追加任何明文配置。原版复核盘正常关机。最终 trim.ps1 只允许通过 deep.json 引用 native.json。

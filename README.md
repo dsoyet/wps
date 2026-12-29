@@ -2,14 +2,15 @@
 
 范围限于 Windows Server 2025 桌面体验 x64 中文专用实验客体。固定版本也会冻结安全修复，请仅打开可信文档。宿主机不要运行安装和裁剪。详见[原版](reports/baseline.md)、[组件](research/components.md)、[实验](research/experiments.md)。
 
-**仅建议在未联网的实验客体使用。** [M5](research/m5.md) 确认联网后编辑器会安装插件并替换 DLL，O02 和曾联网的 O03 未通过。预检只能发现异常，不能阻止运行时下载。见[历史资料](research/references.md)、[组件试验](research/m6.md)和[部署验收](reports/m7.md)。
+优先离线使用。第三轮见 [M8 原生开关](research/oem.md)、[M9 组件拆分](research/m9.md)、[M10 部署验收](reports/m10.md)。deep 使用原厂插件管理器的宿主排除设置，本次联网编辑、重开和断网重启未出现插件或主目录漂移（O03 通过）。仍有联网请求，O02 未完全通过，不能保证长期固定。旧版 minimal 和 local 曾实测下载插件并替换 DLL，见 [M5](research/m5.md)、[M7](reports/m7.md)。
 
 | 规则 | 主安装目录 | 范围 |
 | --- | --- | --- |
-| local.json | 3,833 文件，942,619,625 B，减少 11.37% | 本轮离线配置，包含 minimal，追加隔离云同步宿主插件、办公空间、两个后台 AI 模块和 CEF 英国英语包。仅验证 en-US 浏览器界面。 |
+| deep.json | 3,419 文件，882,654,159 B，减少 17.00% | 在 local 上追加宿主排除、AI 插件及标签注销、运营、共享、模板和 Vulkan 组件隔离。只用于全新安装、首次打开前。 |
+| local.json | 3,833 文件，942,619,625 B，减少 11.37% | M7 离线回退，包含 minimal，追加隔离云同步宿主插件、办公空间、两个后台 AI 模块和 CEF 英国英语包。仅验证 en-US 浏览器界面。 |
 | minimal.json | 3,897 文件，995,413,618 B，减少 6.40% | [M4 回退配置](reports/acceptance.md)，不传 Profile 时沿用此配置。移除更新程序、两个云程序和非英语拼写及同义词数据。 |
 
-两者均保留原厂首次使用流程、共享浏览器、首页、部分 AI 和登录入口。使用独立干净快照选择配置，禁止在另一套隔离备份上切换规则。local.json 需要同目录的 minimal.json。
+保留原厂首次使用、共享浏览器、首页及登录。deep 仍有云端和在线 AI 网页入口，断网可能显示加载中或网络错误。动态扩展功能可能不可用。只验证了 QEMU 标准 VGA、en-US 浏览器资源和规定本地工作流。不同配置使用独立干净快照。deep.json 需要同目录的 native.json、local.json、minimal.json。native.json 是中间数据，单独使用会留下空白标签，工具拒绝单独应用。
 
 ## 准备
 
@@ -21,11 +22,13 @@
 $p = Start-Process -FilePath $Installer -ArgumentList '-S' -PassThru
 $p.WaitForExit()
 if ($p.ExitCode -ne 0) { throw "Installer exit $($p.ExitCode)" }
-$rules = './profiles/local.json'
+$rules = './profiles/deep.json'
 ./scripts/trim.ps1 plan $rules
 ./scripts/trim.ps1 apply $rules
 ./scripts/trim.ps1 verify $rules
 ~~~
+
+deep 的 plan 应列出 575 个隔离文件、4 个任务、4 份界面配置和 1 项宿主配置。apply 首次 changes=584，重复为 0。必须保留全部规则及备份。只接受原本没有 HKCU\Software\Kingsoft\Office\6.0\plugins\kpluginmgr 子键的安装，已有本版本相关界面缓存时不要在原系统清理或覆盖。
 
 plan 和 verify 不写入应用或隔离区。verify 报告 original、trimmed 或 restored，部分状态报错。用独立 powershell.exe 运行时异常返回非零退出码。
 
@@ -42,17 +45,23 @@ Start-Process "$bin\wps.exe" -ArgumentList ('"'+$Document+'"')
 
 ## 恢复
 
-关闭所有编辑器。保留 %LOCALAPPDATA%\WPS-Lab-12.2.0.23196 中的 original.zip、state.json 和 operations.jsonl。中断时先检查日志、排除占用，再运行恢复。若内容、任务或隔离数据不匹配，请保留现场并使用独立快照或原版重装。恢复限于规则所改的文件与任务启用状态，不回滚文档或运行数据。
+关闭所有编辑器。保留 %LOCALAPPDATA%\WPS-Lab-12.2.0.23196 中的 original.zip、state.json 和 operations.jsonl。中断时先检查日志、排除占用，再运行恢复。若内容、任务或隔离数据不匹配，请保留现场并使用独立快照或原版重装。恢复原文件和任务启用状态。deep 还恢复四份 XML，移除完整匹配的宿主配置，并将首次应用后生成的对应版本界面缓存改名保留为 .bak，位置见 operations.jsonl。不回滚文档或账户设置。
 
 ~~~powershell
-$rules = './profiles/local.json'  # Use the same profile as apply.
+$rules = './profiles/deep.json'  # Use the same profile as apply.
 ./scripts/trim.ps1 restore $rules
 ./scripts/trim.ps1 verify $rules
 ~~~
 
 ## 实验复现
 
-本轮从 clean 引导后在仓库根目录运行 ./scripts/stage.ps1 $Installer -Local。此路径把文件平铺至客体 Lab，平铺后使用 ./trim.ps1 verify local.json files.csv。客体 install.log 显示退出 0 后执行 ./state.ps1 fresh -Local，正常关机再启动后执行 ./state.ps1 settled -Local。GUI 与 COM 步骤见下文。首次打开 items.xlsx 时也可能弹出默认应用提示。遇到提示时先关闭它，确保表格在前台且尚未输入，再执行 ./replay-rest.ps1 -FromSheet。演示文稿初次打开同理，可在 review.pptx 前台执行 ./replay-rest.ps1 -FromSlides。使用同版本的 gui.ps1，若日志出现 Expected foreground window，该组已停止，先核对客体对话框。打印保存对话框若尚未关闭，须确认输出路径和 PDF，再继续相应步骤。离线恢复使用 ./state.ps1 recover -Local。联网破坏性对照必须从已正常关机封存的离线状态另建差分盘，详见 [M7](reports/m7.md)。
+### M10
+
+从 clean 新建差分盘，运行 task fixtures、`./scripts/stage.ps1 dist/WPSOffice_23196.exe -Deep`。确认客体 install.log 退出 0 后，在客体 Lab 依次执行 `./state.ps1 fresh -Deep`、正常关机离线重启、`./state.ps1 settled -Deep`。按下文共用步骤执行 GUI 及 COM。确认隐私政策界面并正常操作后，先将编辑器最大化，关闭默认应用提示时可勾选不再提醒。deep 导出窗口完成后点 Close，再正常退出。校验清单用 `./trim.ps1 verify deep.json files.csv -Inventory`。额外的排版和图表检查可单独用 desktop.ps1 layout.ps1 运行。恢复与联网分别派生，详见 [M10](reports/m10.md)。
+
+### M7
+
+从 clean 引导后在仓库根目录运行 ./scripts/stage.ps1 $Installer -Local。此路径把文件平铺至客体 Lab，平铺后使用 ./trim.ps1 verify local.json files.csv。客体 install.log 显示退出 0 后执行 ./state.ps1 fresh -Local，正常关机再启动后执行 ./state.ps1 settled -Local。GUI 与 COM 步骤见下文。首次打开 items.xlsx 时也可能弹出默认应用提示。遇到提示时先关闭它，确保表格在前台且尚未输入，再执行 ./replay-rest.ps1 -FromSheet。演示文稿初次打开同理，可在 review.pptx 前台执行 ./replay-rest.ps1 -FromSlides。使用同版本的 gui.ps1，若日志出现 Expected foreground window，该组已停止，先核对客体对话框。打印保存对话框若尚未关闭，须确认输出路径和 PDF，再继续相应步骤。离线恢复使用 ./state.ps1 recover -Local。联网破坏性对照必须从已正常关机封存的离线状态另建差分盘，详见 [M7](reports/m7.md)。
 
 ### M4 基线与共用步骤
 

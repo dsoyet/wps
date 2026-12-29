@@ -79,3 +79,7 @@
 - Writer PID 9760 从 55354、et PID 1576 从 50312 分别到 110.238.109.205:443，SNI api-academy.wps.com。前者在打印界面附近加载 klearningtips.dll 后约 22 ms 查 DNS，后写 wpslearning\wps_learningtips.dat 44,462 B。后者在编辑表格时写 autoinputtips\help.dat 56,964 B。未解密，不推断实际载荷。
 - 补测在同台重启盘的另一新普通用户 Tips，C:\Short 从未用归档排除 office6\addons\klearningtips 下 4 项，余下 2,117 项散列吻合。重走首次确认、修改并保存三种现代格式，独立读回标记及 B3=5，Writer 打开打印对话框后取消。未再观察 Writer 学习提示请求及文件，仍有两个域请求和一个表格帮助请求，另 3 条无地址 AFD 1020 未定性。etmain.dll 有 autoinputtips 和函数帮助引用，没有证实可单独移除的表格模块。仅将 -WithoutLearningTips 作为独立可选构建实验，不纳入默认，未复跑旧格式及完整打印。
 - [M21](../research/m21.md) 说明移植边界及用户状态。可移动的是尚未运行的程序文件，未验证已有设置、恢复文档或许可随路径迁移。没有清理、携带域缓存、外部阻断或修改授权与隐私流程。
+
+## M25 追加观测 · portable-pinned
+
+[固定版本报告](version-lock.md) 和 [检查点及模块](version-lock.json) 单列 V01–V07。M22 及 P01–P08 原判不变。新候选允许普通用户设置和缓存，九次有文件的清单比对无差异，首窗两次域配置相关连接、一次表格帮助相关连接。P01、P06 仍失败。未见外部 WPS 插件加载或 WPS 自有常驻。Services 根拒绝后有网络参数键访问，应用有 SCMR 调用，未确认注册服务、任务或自启。失败和代办路径仍不完整。首次退出和重启后退出都生成下一次更新检查请求。程序清单、外部路径和开关的启动前校验不提供运行期拦截。

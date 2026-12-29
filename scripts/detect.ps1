@@ -35,11 +35,12 @@ if ($Phase -eq 'begin' -and $Attach) {
     @(
         'Microsoft-Windows-Kernel-Process 0x50'
         'Microsoft-Windows-Kernel-File 0x1e90'
-        'Microsoft-Windows-Kernel-Registry 0x5300'
+        'Microsoft-Windows-Kernel-Registry 0x7300'
         'Microsoft-Windows-Kernel-Network'
         'Microsoft-Windows-Winsock-AFD'
         'Microsoft-Windows-DNS-Client'
         'Microsoft-Windows-Services'
+        'Microsoft-Windows-RPC 0x0 4'
         'Microsoft-Windows-TaskScheduler'
     ) | Set-Content "$dir\providers.txt" -Encoding ASCII
     Invoke-Trace create trace PortableAudit -ets -o "$dir\events.etl" -bs 128 -nb 64 256 -max 1536 -f bin -pf "$dir\providers.txt"
@@ -97,7 +98,7 @@ foreach ($path in $paths) {
     if (!(Test-Path -LiteralPath $path)) {continue}
     Get-ChildItem -LiteralPath $path -File -Force -Recurse -ErrorAction Continue | ForEach-Object {
         $hash=if ($path -eq $Candidate) {(Get-FileHash -LiteralPath $_.FullName).Hash}
-        [pscustomobject]@{Path=$_.FullName; Bytes=$_.Length; SHA256=$hash; Modified=$_.LastWriteTimeUtc.Ticks}
+        [pscustomobject]@{Path=$_.FullName; Bytes=$_.Length; SHA256=$hash; Version=if ($hash -and $_.Extension -in '.exe','.dll') {$_.VersionInfo.FileVersion}; Modified=$_.LastWriteTimeUtc.Ticks}
     } | Export-Csv "$prefix-files.csv" -Append -NoTypeInformation -Encoding UTF8
 }
 if ($Phase -eq 'end') {

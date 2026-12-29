@@ -1,5 +1,30 @@
 # WPS International 12.2.0.23196 离线实验
 
+## 第八轮　portable-pinned 固定版本候选
+
+**仅供独立干净的 Win11 x64 环境。仍有外联和更新检查。** [固定版本专项报告](reports/version-lock.md) · [更新和修复入口](research/m23.md) · [预检覆盖范围](research/m24.md)
+
+复用 M22 的原生三项设置，排除独立更新器及 Writer 学习提示。WPS 仍会自行写入下次更新检查请求，未证实能完全禁止运行中的更新、修复或插件分发。首次运行须照常完成原厂隐私和授权流程。允许普通 HKCU、AppData 设置、备份和缓存。历史严格 Portable 判定不变。
+
+1. 在专用构建环境使用自己持有的固定原包与 M19 Win11 已验证版本目录。以下任务按独立 profile 生成或复验 ZIP，并从仓库生成外置守卫和固定清单。已有 ZIP 仅复验。不要从待检目录重建信任，也不要分发原厂文件。
+
+```powershell
+$src = Join-Path $env:LOCALAPPDATA 'Kingsoft\WPS Office\12.2.0.23196'
+task portable-pinned -- -Installer C:\Lab\WPSOffice_23196.exe -Source "$src"
+```
+
+2. 在无 WPS 安装、无旧用户状态的目标上，把 `dist/portable-pinned.zip` 解压至普通用户可写的空目录，例如 `C:\Suite`。将可信 `dist/guard` 四个文件独立保管，例如 `C:\Guard`，用可信仓库 [记录的 SHA-256](reports/m24.json) 核对入口。以下均用普通用户的 64 位 PowerShell，首次显式初始化，随后每次都通过同一入口启动。
+
+```powershell
+& C:\Guard\start-pinned.ps1 -Candidate C:\Suite -Editor wps -LocalSettings
+& C:\Guard\start-pinned.ps1 -Candidate C:\Suite -Editor et -Document C:\Run\items.xlsx
+& C:\Guard\start-pinned.ps1 -Candidate C:\Suite -Editor wpp
+# After closing all editors
+& C:\Guard\start-pinned.ps1 -Candidate C:\Suite
+```
+
+有可信仓库、PowerShell 7 和本地构建产物时也可用 `task verify-portable -- -Candidate C:\Suite`，同样接受上述可选参数。命令行自动化用 `powershell.exe -NoProfile -File` 以获取非零失败码。看到 `forceUpdateOnStart=requested` 表示 WPS 要求检查更新。只有既定更新程序缺失、未发现已知外置入口并且其余检查均通过时才放行。预检发现异常会报错并拒绝本次启动。关闭正在运行的编辑器，保留异常路径、原因和指纹，备份个人文档，在独立干净环境用可信原包与工具重建复验。不要删除整个用户目录、覆盖冲突键、手工接受新摘要或直接打开 EXE 绕过守卫。预检不常驻，无法约束已运行的编辑器或通过关联、快捷方式发起的其它启动。
+
 ## 第七轮　普通用户免安装候选（仅 Win11 实验）
 
 **严格 Portable 未通过。** [专项检测 P01–P08](reports/portable-detection.md) · [网络归因](research/m20.md) · [构建清单与路径](research/m21.md) · [复验与盲区](reports/m22.md)

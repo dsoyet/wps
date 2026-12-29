@@ -12,6 +12,7 @@ import sys
 from collections import Counter
 from pathlib import Path, PureWindowsPath
 from socket import AF_INET, AF_INET6, inet_ntop
+from uuid import UUID
 
 import win32more.Windows.Win32.System.Diagnostics.Etw as etw
 
@@ -29,9 +30,20 @@ proc, network, dns, afd, files, registry, scm, tasks = (
     0xDE7B24EA,
 )
 tracked = {}
-objects = {}
+file_names = {}
 counts = Counter()
 errors = Counter()
+rpc = 0x6AD52B32
+interfaces = {
+    "367abb81-9844-35f1-ad32-98f038001003": "SCMR",
+    "86d35949-83c9-4044-b424-db363231fd0c": "TSCH",
+    "1ff70682-0a51-30e8-076d-740be8cee98b": "ATSvc",
+}
+vendor = re.compile(
+    re.escape(fragment)
+    + r"|\\kingsoft\\|\\(wpsupdate|wpscenter|wpscloudsvr|ksomisc|kversionswitchdaemon|ksolaunch)\.exe$",
+    re.IGNORECASE,
+)
 pattern = re.compile(
     r"kingsoft|wpscloud|wpsexternal|wpswake|wpsupdate|\\services\\|\\run(once)?$|\\taskcache\\", re.IGNORECASE
 )
@@ -46,7 +58,9 @@ def decode(r):
     k, i, v = h.ProviderId.Data1, h.EventDescriptor.Id, h.EventDescriptor.Version
     counts[f"{k:x}/{i}/{v}"] += 1
     pid = h.ProcessId
-    if k == files and pid not in tracked:
+    if k == files and pid not in tracked and i not in (10, 11, 16, 26, 27, 28, 30):
+        return
+    if k == registry and i == 2 and pid not in tracked:
         return
     if k == afd and i not in (4, 5, 6, 1017, 1018, 1020, 1021):
         return
@@ -55,9 +69,19 @@ def decode(r):
     def number(offset=0):
         return struct.unpack_from("<I", d, offset)[0]
 
-    def emit(kind, detail="", status=""):
+    def emit(kind, detail="", status="", flags=""):
         writer.writerow(
-            (round(h.TimeStamp / 1e7 - 11644473600, 6), pid, tracked.get(pid, ""), kind, i, detail, status)
+            (
+                round(h.TimeStamp / 1e7 - 11644473600, 6),
+                pid,
+                tracked.get(pid, ""),
+                kind,
+                i,
+                detail,
+                status,
+                h.ThreadId,
+                flags,
+            )
         )
 
     if k == proc:
@@ -65,16 +89,18 @@ def decode(r):
             pid, parent = number(), number(20)
             image = wide(d, 56 + d[49] * 4)
             tracked.pop(pid, None)
-            if fragment in image.lower() or "\\kingsoft\\" in image.lower() or parent in tracked:
+            if vendor.search(image) or parent in tracked:
                 tracked[pid] = PureWindowsPath(image).name
             emit("start", image, parent)
         elif i == 2:
             pid = number()
             emit("stop")
             tracked.pop(pid, None)
-        elif i == 5 and number(16) in tracked:
+        elif i == 5:
             pid = number(16)
-            emit("module", wide(d, 36))
+            image = wide(d, 36)
+            if pid in tracked or vendor.search(image):
+                emit("module", image)
         elif i == 1:
             raise ValueError("Unsupported process event")
     elif k == network:
@@ -94,25 +120,53 @@ def decode(r):
     elif k == afd and pid in tracked:
         emit("afd", d[16:].hex() if i <= 6 else d[44:].hex(), hex(number(36)) if i in (1018, 1021) else "")
     elif k == files:
-        if i in (12, 30) and v == 1:
+        if i == 10 and v == 0:
+            file_names[d[:8]] = wide(d, 8)
+        elif i == 11 and v == 0:
+            file_names.pop(d[:8], None)
+        elif i in (12, 30) and v == 1:
             name = wide(d, 32)
-            objects[pid, d[8:16]] = name
+            if pid not in tracked and not vendor.search(name):
+                return
             if i == 30:
                 emit("create", name)
-        elif i == 16:
-            emit("write", objects.get((pid, d[16:24]), "?"), number(36))
-    elif k == registry and i in (1, 3, 5, 6):
-        offset = {1: 24, 3: 12, 5: 20, 6: 12}[i]
+            else:
+                emit("lookup", name)  # No completion status in this trace.
+        elif i in (26, 27, 28) and v == 1:
+            name = wide(d, 40)
+            if pid in tracked or vendor.search(name):
+                emit({26: "delete", 27: "rename", 28: "setlink"}[i], name)
+        elif i == 16 and v == 1:
+            # The FileObject from an earlier open may already have been reused.
+            name = file_names.get(d[24:32], "?")
+            if pid in tracked or vendor.search(name):
+                emit("write", name, number(36), hex(number(40)))
+    elif k == registry and i in (1, 2, 3, 5, 6):
+        offset = {1: 24, 2: 24, 3: 12, 5: 20, 6: 12}[i]
         name = wide(d, offset)
-        if i == 1:
+        if i in (1, 2):
             name += "\\" + wide(d, offset + len(name.encode("utf-16le")) + 2)
         if pid in tracked or pattern.search(name):
             if i in (5, 6):
                 name += "\\" + wide(d, offset + len(name.encode("utf-16le")) + 2)
-            status = hex(number(16 if i == 1 else 8))
+            status = hex(number(16 if i in (1, 2) else 8))
             if i == 1:
                 status += "/" + str(number(20))  # disposition, only meaningful on success
             emit("registry", name, status)
+    elif k == rpc and i == 5 and v == 1:
+        uuid = str(UUID(bytes_le=d[:16]))
+        if pid in tracked or uuid in interfaces:
+            emit("rpc", interfaces.get(uuid, uuid), number(16))
+    elif k == rpc and i == 7 and v == 1 and pid in tracked:
+        emit("rpcEnd", "", hex(number()))  # Transport status only.
+    elif k == scm and v == 0 and 200 <= i <= 205:
+        # The last two DWORDs are ClientProcessId, ParentProcessId.
+        name = wide(d, 0)
+        if i in (200, 202, 203, 204):
+            name += " " + wide(d, 2 + len(name.encode("utf-16le")))
+        emit("service", name, number(len(d) - 8))
+    elif k == tasks and i in (106, 113, 116, 140, 141, 714) and v == 0:
+        emit("task", wide(d, 0), number(len(d) - 4) if i in (113, 116, 714) else "")
     elif k in (scm, tasks):
         emit(
             "service" if k == scm else "task",
@@ -137,7 +191,7 @@ api.OpenTraceW.restype = c.c_ulonglong
 handle = c.c_ulonglong(api.OpenTraceW(c.byref(trace)))
 with (root / "events.csv").open("w", newline="", encoding="utf-8") as stream:
     writer = csv.writer(stream)
-    writer.writerow(("utcSeconds", "pid", "subject", "kind", "id", "detail", "status"))
+    writer.writerow(("utcSeconds", "pid", "subject", "kind", "id", "detail", "status", "tid", "ioFlags"))
     rc = api.ProcessTrace(c.byref(handle), 1, None, None)
 api.CloseTrace(handle)
 summary = {

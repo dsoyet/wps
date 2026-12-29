@@ -1,6 +1,7 @@
-﻿param([string]$Candidate)
+﻿param([string]$Candidate,[string]$Guard)
 $ErrorActionPreference='Stop'
 if ($env:COMPUTERNAME -ne 'WPS-LAB' -or !(Get-Process -Id $PID).SessionId -or !(Test-Path "$PSScriptRoot\lab.pub")) {throw 'Wrong session'}
+if ($Guard -and !$Candidate) {throw 'Guard requires a candidate directory'}
 Set-Location $PSScriptRoot
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type @"
@@ -74,7 +75,10 @@ while ((Get-Date) -lt $until) {
                     else {
                         if ($value -notmatch '^[a-z0-9-]+\.(docx?|xlsx?|pptx?)$') {throw 'Unexpected document'}
                         $app=switch -Regex ($value) { '\.docx?$' {'wps'} '\.xlsx?$' {'et'} '\.pptx?$' {'wpp'} }
-                        & "$Candidate\start-editor.ps1" $app "$PSScriptRoot\$value" -LocalSettings
+                        if ($Guard) {
+                            & $Guard -Candidate $Candidate -Editor $app -Document "$PSScriptRoot\$value" -LocalSettings |
+                                ForEach-Object {$log.WriteLine($_)}
+                        } else {& "$Candidate\start-editor.ps1" $app "$PSScriptRoot\$value" -LocalSettings}
                     }
                 }
                 shot {

@@ -40,4 +40,4 @@ tasks:
       - sh: pwsh -NoProfile -Command "if ((Get-FileHash -LiteralPath dist/guard/start-pinned.ps1 -ErrorAction Stop).Hash -ne (Get-FileHash -LiteralPath scripts/start-pinned.ps1 -ErrorAction Stop).Hash) {exit 1}"
         msg: Trusted guard entry missing or changed
     cmds:
-      - powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File dist/guard/start-pinned.ps1 {{.CLI_ARGS}}
+      - pwsh -NoProfile -File dist/guard/start-pinned.ps1 {{.CLI_ARGS}}

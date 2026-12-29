@@ -1,15 +1,21 @@
 """Summarize private guest evidence. Non-observation never earns a pass."""
 
+import argparse
 import csv
+import hashlib
 import ipaddress
 import json
 import re
 import struct
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-root, capture = map(Path, sys.argv[1:3])
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("root", type=Path)
+parser.add_argument("capture", type=Path)
+parser.add_argument("--pinned", type=Path, help="Trusted 23196.tsv from the build")
+args = parser.parse_args()
+root, capture = args.root, args.capture
 
 
 def read(path):
@@ -66,6 +72,23 @@ writes = Counter()
 flows = defaultdict(Counter)
 other = set()
 probes = {}
+service_keys = Counter()
+service_events = []
+task_events = []
+rpc_calls = Counter()
+rpc_subjects = Counter()
+root_denials = []
+pending = defaultdict(list)
+mutations = []
+first_start = None
+lookups = Counter()
+watch = re.compile(
+    r"wpsupdate|forceupdateonstart|updatemode|versionswitch|ksolaunch|wpscenter|repair|plgindex|"
+    r"\\pool(\\|$)|\\update|\\diffbase|klearningtips",
+    re.IGNORECASE,
+)
+code = re.compile(r"\.(exe|dll|sys|ocx|com|cab|zip|msi|vbs|js|ps1|cmd|bat)$", re.IGNORECASE)
+service = re.compile(r"\\services(\\|$)", re.IGNORECASE)
 for row in rows("events.csv"):
     kind, target = row["kind"], row["detail"]
     when = float(row["utcSeconds"])
@@ -83,9 +106,41 @@ for row in rows("events.csv"):
         if vendor.search(target):
             events.append(row)
             background[kind + "Matches"] += 1
+    if kind == "service" and 200 <= int(row["id"]) <= 205:
+        service_events.append(row)
+    if kind == "task" and row["id"] in ("106", "113", "116", "140", "141", "714"):
+        task_events.append(row)
+    if kind == "rpc" and target in ("SCMR", "TSCH", "ATSvc"):
+        rpc_calls[target + "/" + row["status"]] += 1
+        if row["subject"]:
+            rpc_subjects[row["subject"] + "/" + target + "/" + row["status"]] += 1
+    if kind == "start" and row["subject"] and first_start is None:
+        first_start = when
+    if kind == "module" and not row["subject"]:
+        modules["other PID " + row["pid"]].add(target)
+    if (
+        kind in ("create", "delete", "rename", "setlink", "write")
+        and (row["subject"] or first_start or candidate[2:].lower() not in target.lower())
+        and (candidate[2:].lower() in target.lower() or code.search(target) or watch.search(target))
+    ):
+        mutations.append(row)
     if not row["subject"]:
         continue
     actions[kind] += 1
+    if kind == "registry" and service.search(target):
+        service_keys[" ".join((row["id"], row["status"], target))] += 1
+        thread = row["pid"], row.get("tid")
+        if target.lower().endswith("\\services"):
+            if row["id"] == "1" and row["status"].startswith("0xc0000022"):
+                root_denials.append(row)
+                if row.get("tid"):
+                    pending[thread].append(row)
+        else:
+            for denied in pending.pop(thread, []):
+                denied["nextServiceKey"] = target
+                denied["delayMs"] = round(1000 * (when - float(denied["utcSeconds"])), 3)
+    if kind in ("lookup", "registry") and watch.search(target):
+        lookups[" ".join((kind, row["id"], row["status"], target))] += 1
     if kind == "module":
         modules[row["subject"]].add(target)
     if kind == "write":
@@ -131,6 +186,18 @@ for ts, key, out, seg in packets():
 
 
 phases = {}
+manifest = {}
+digest = None
+if args.pinned:
+    data = args.pinned.read_bytes()
+    digest = hashlib.sha256(data).hexdigest().upper()
+    guard = Path(__file__).with_name("verify-portable.ps1").read_text()
+    if not re.search(rf"^\s*manifest='{digest}'$", guard, re.MULTILINE):
+        raise ValueError("Expected the manifest pinned by verify-portable.ps1")
+    for name, size, sha in csv.reader(data.decode().splitlines(), delimiter="\t"):
+        manifest[candidate + name] = size, sha
+snapshots = {}
+differences = {}
 baseline = None
 external = False
 for path in sorted(root.glob("*.json")):
@@ -140,6 +207,13 @@ for path in sorted(root.glob("*.json")):
     phase = path.stem
     files = list(rows(phase + "-files.csv"))
     installed = {r["Path"]: r["SHA256"] for r in files if r["Path"].lower().startswith(candidate.lower())}
+    if installed or not phase.endswith("-begin"):
+        snapshots[phase] = {r["Path"].lower(): r for r in files if r["Path"] in installed}
+        if manifest:
+            observed = {r["Path"]: (r["Bytes"], r["SHA256"]) for r in files if r["Path"] in installed}
+            differences[phase] = sorted(
+                p for p in manifest.keys() | observed.keys() if manifest.get(p) != observed.get(p)
+            )
     data = [r for r in files if "\\kingsoft\\" in r["Path"].lower() and r["Path"] not in installed]
     settings = list(rows(phase + "-reg.csv"))
     external |= bool(data or any("\\kingsoft" in r["Path"].lower() for r in settings))
@@ -241,3 +315,83 @@ with (root / "summary.md").open("w", encoding="utf-8") as out:
     for key, value in verdict.items():
         print(f"- {key} {value}", file=out)
 print(verdict)
+
+# Single-system-volume WPS-LAB. Reject ambiguous NT prefixes for path matching.
+volumes = {
+    m[0].lower()
+    for e in events
+    if e["kind"] == "start"
+    if (m := re.match(r"\\Device\\HarddiskVolume\d+(?=\\)", e["detail"], re.IGNORECASE))
+    and e["detail"][m.end() :].lower().startswith(candidate[2:].lower())
+}
+volume = next(iter(volumes)) if len(volumes) == 1 else None
+printing = re.compile(r"\\(spool\\|[^\\]*(print|spool|mxdwdrv|splwow64)[^\\]*$)", re.IGNORECASE)
+images = {}
+categories = Counter()
+for host, paths in modules.items():
+    for raw in sorted(paths):
+        path = raw.lower()
+        if volume and path.startswith(volume + "\\"):
+            path = candidate[:2].lower() + path[len(volume) :]
+        if path not in images:
+            image = {"path": raw, "hosts": [], "class": "external"}
+            if path.startswith(candidate.lower()):
+                image["class"] = "candidate"
+                image["snapshots"] = {
+                    phase: [files[path]["SHA256"], files[path].get("Version")] if path in files else None
+                    for phase, files in snapshots.items()
+                }
+            elif (
+                path.startswith(
+                    (
+                        "c:\\windows\\system32\\",
+                        "c:\\windows\\syswow64\\",
+                        "c:\\windows\\winsxs\\",
+                        "c:\\windows\\fonts\\",
+                    )
+                )
+                or path == r"c:\windows\splwow64.exe"
+            ):
+                image["class"] = "printPath" if printing.search(path) else "windowsPath"
+            categories[image["class"]] += 1
+            images[path] = image
+        images[path]["hosts"].append(host)
+
+audit = {
+    "manifest": digest,
+    "differences": differences,
+    "volume": volume,
+    "categories": categories,
+    "images": images,
+    "lookups": lookups,
+    "mutationCandidates": mutations,
+    "serviceKeys": service_keys,
+    "rootDenials": root_denials,
+    "services": service_events,
+    "tasks": task_events,
+    "rpcCalls": rpc_calls,
+    "subjectCalls": rpc_subjects,
+}
+(root / "audit.json").write_text(json.dumps(audit, indent=2))
+with (root / "audit.md").open("w", encoding="utf-8") as out:
+    print("# Version and background observations\n", file=out)
+    print(
+        f"Manifest SHA256 = {digest or 'not supplied'}. Distinct module paths = {dict(categories)}.\n",
+        file=out,
+    )
+    for label, diff in differences.items():
+        print(f"- {label} has {len(diff)} differences.", file=out)
+    for path, image in images.items():
+        if image["class"] == "external":
+            print(f"- Review external image {path}", file=out)
+    print(
+        f"\nServices root CreateKey denials = {len(root_denials)}. "
+        f"SCM events 200–205 = {len(service_events)}. Task changes and warnings = {len(task_events)}. "
+        f"RPC client start events (all interfaces) = {trace['counts'].get('6ad52b32/5/1', 'unknown')}. "
+        f"Tracked SCMR, TSCH and ATSvc calls = {dict(rpc_subjects)}.\n\n"
+        "See audit.json and events.csv for names, caller PIDs, opnums and thread sequences. "
+        "Path categories do not establish publishers. Hashes and versions come from disk snapshots, "
+        "not memory. Lookups and write candidates require review. RPC transport status cannot establish "
+        "application results. Check trace.json for coverage and losses before drawing conclusions.",
+        file=out,
+    )

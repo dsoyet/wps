@@ -1,0 +1,133 @@
+{
+  "default16": {
+    "disableGlobalInfoCollect": "0",
+    "readBack": true,
+    "probe": true,
+    "verify": [
+      "rejected",
+      "rejected",
+      "rejected"
+    ],
+    "connections": {
+      "dyn.kingsoftstore.com": 6,
+      "api.wps.com": 2,
+      "cloud.wpscdn.com": 2
+    },
+    "byLocalPort": {
+      "49851": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 0,
+        "inRecords": 0
+      },
+      "49850": {
+        "ip": "52.10.233.177",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1
+      },
+      "49849": {
+        "ip": "52.10.233.177",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1
+      },
+      "49848": {
+        "ip": "52.10.233.177",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 0
+      },
+      "49841": {
+        "ip": "44.232.50.231",
+        "sni": "api.wps.com",
+        "serverHello": true,
+        "outRecords": 2,
+        "inRecords": 4
+      },
+      "49842": {
+        "ip": "44.232.50.231",
+        "sni": "api.wps.com",
+        "serverHello": true,
+        "outRecords": 2,
+        "inRecords": 4
+      },
+      "49840": {
+        "ip": "52.10.233.177",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1
+      },
+      "49839": {
+        "ip": "52.10.233.177",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1
+      },
+      "49838": {
+        "ip": "156.227.14.33",
+        "sni": "cloud.wpscdn.com",
+        "serverHello": true,
+        "outRecords": 3,
+        "inRecords": 5
+      },
+      "49837": {
+        "ip": "156.227.14.33",
+        "sni": "cloud.wpscdn.com",
+        "serverHello": true,
+        "outRecords": 3,
+        "inRecords": 5
+      }
+    }
+  },
+  "online16": {
+    "disableGlobalInfoCollect": "1",
+    "readBack": true,
+    "probe": true,
+    "verify": [
+      "trimmed",
+      "trimmed",
+      "trimmed"
+    ],
+    "connections": {
+      "dyn.kingsoftstore.com": 2,
+      "cloud.wpscdn.com": 2
+    },
+    "byLocalPort": {
+      "49849": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1
+      },
+      "49830": {
+        "ip": "35.160.185.180",
+        "sni": "dyn.kingsoftstore.com",
+        "serverHello": true,
+        "outRecords": 1,
+        "inRecords": 1
+      },
+      "49828": {
+        "ip": "101.47.83.86",
+        "sni": "cloud.wpscdn.com",
+        "serverHello": true,
+        "outRecords": 3,
+        "inRecords": 5
+      },
+      "49826": {
+        "ip": "101.47.83.86",
+        "sni": "cloud.wpscdn.com",
+        "serverHello": true,
+        "outRecords": 3,
+        "inRecords": 5
+      }
+    }
+  }
+}

@@ -19,13 +19,28 @@ $parentDir=Split-Path -Parent (Resolve-Path -LiteralPath $Profile)
 $deep=$null
 $deepHash='61D247FEAD46CDB6369B76CB42F0E9FC1640D3221E01052DEE36CB2AB0B4DA34'
 $compact=$null
-if ($profileHash -eq '1AD2B3DCEF5E4F0A1513716E4E397D8B6BF25E45F16DE9D5398FBAF58BB6D978') {
+$compactHash='1AD2B3DCEF5E4F0A1513716E4E397D8B6BF25E45F16DE9D5398FBAF58BB6D978'
+$minimalLocal=$null
+if ($profileHash -eq '93A6B1E0594E5EF1020F6AC775AED041AF8D67B842F235132C51E7D6B061B994') {
+    $minimalLocal=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $baseFile=Join-Path $parentDir $minimalLocal.extends
+    if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $compactHash) {throw 'Unexpected compact profile'}
+    foreach ($name in 'home','apps') {
+        $file=Join-Path $parentDir "$name.json"
+        if ((Get-FileHash -LiteralPath $file).Hash -ne $minimalLocal.components.$name) {throw "Unexpected $name rules"}
+    }
+    $homeRules=Get-Content -LiteralPath "$parentDir\home.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    $appRules=Get-Content -LiteralPath "$parentDir\apps.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    . "$PSScriptRoot\home.ps1"
+    . "$PSScriptRoot\apps.ps1"
+}
+if ($minimalLocal -or $profileHash -eq $compactHash) {
     $compact=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
     $baseFile=Join-Path $parentDir $compact.extends
     if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $deepHash) {throw 'Unexpected deep profile'}
+    $officeKey='HKCU:\Software\Kingsoft\Office'
+    $common="$officeKey\6.0\Common"
     if ($Action -ne 'restore') {
-        $officeKey='HKCU:\Software\Kingsoft\Office'
-        $common="$officeKey\6.0\Common"
         if ((Get-ItemPropertyValue $officeKey languages) -cne 'en_US' -or
             (Get-ItemPropertyValue $common DefaultLanguage) -ne 0x409 -or
             (Get-ItemPropertyValue "$common\Local" UILanguage) -ne 0x409) {throw 'Expected en_US installation and UI'}
@@ -54,6 +69,13 @@ if ($compact) {
         if ($group.id -in 'cefgb','vulkan') {$group.dependencies='See cef-vga for the compact graphics requirements'}
     }
     $rules.groups+=$compact.groups
+}
+if ($minimalLocal) {
+    foreach ($group in $rules.groups) {
+        if ($group.id -in 'cefgb','vulkan','cef-vga') {$group.dependencies='Superseded by full browser removal'}
+        if ($group.id -eq 'dictionaries') {$group.dependencies='English spelling retained'}
+    }
+    $rules.groups+=$homeRules.groups+$appRules.groups+$minimalLocal.groups
 }
 if ($rules.baseline -ne $baseline -or $rules.version -ne $version -or (Get-FileHash -LiteralPath $Manifest).Hash -ne $baseline) {throw 'Unrecognized profile or manifest'}
 $root=Join-Path $env:LOCALAPPDATA Kingsoft
@@ -133,9 +155,11 @@ if ($Action -ne 'restore') {
         throw 'Unverified external WPS plugins. Online index present. Use a clean offline snapshot.'
     }
 }
+$allowed=@($journal,$vault,"$box\state.json")
+if ($minimalLocal) {$allowed+=@("$box\home.zip","$box\apps.zip")}
 if (Test-Path -LiteralPath $box) {
     foreach ($entry in Test-Tree $box) {
-        if ($entry -notin $journal,$vault,"$box\state.json") {throw "Unexpected quarantine entry: $entry"}
+        if ($entry -notin $allowed) {throw "Unexpected quarantine entry: $entry"}
     }
 }
 $all=@{}
@@ -154,6 +178,16 @@ $edited=@{}
 # Compact extends the Writer ribbon transformation on the same original.
 foreach ($tab in $deep.tabs) {$tabs[$tab.path]=$tab}
 foreach ($tab in $compact.tabs) {$tabs[$tab.path]=$tab}
+if ($minimalLocal) {
+    foreach ($tab in $homeRules.tabs) {$tabs[$tab.path]=$tab}
+    foreach ($tab in $appRules.tabs) {$tabs[$tab.path]=$tab}
+    foreach ($tab in $minimalLocal.tabs) {
+        # Apply the local edits after any inherited edits, validating one final digest.
+        if ($tabs[$tab.path]) {$tab.edits=@($tabs[$tab.path].edits)+$tab.edits}
+        $tabs[$tab.path]=$tab
+    }
+    foreach ($rel in $selected.Keys) {$tabs.Remove($rel)}
+}
 $backupPaths=@($selected.Keys)+@($tabs.Keys)
 $allPresent=@{}
 foreach ($p in Test-Tree $office) {
@@ -229,8 +263,37 @@ if ($write) {
     $running=Get-Process | Where-Object {$_.Path -like "$office\*"}
     if ($running) {throw "Close WPS normally first: $($running.Name)"}
 }
+function Get-CollectionValue {
+    $key=Get-Item -LiteralPath $common
+    $name=$minimalLocal.collection.name
+    $value=$key.GetValue($name)
+    if ($value -notin '0','1' -or $key.GetValueKind($name) -ne 'String') {throw 'Unexpected data collection setting'}
+    return $value
+}
+function Set-CollectionValue([string]$value) {
+    if ((Get-CollectionValue) -ne $value) {
+        $name=$minimalLocal.collection.name
+        Set-ItemProperty -LiteralPath $common -Name $name -Value $value
+        Record "$common\$name" "REG_SZ=$value"
+    }
+}
+if ($minimalLocal) {
+    $appState=Invoke-AppRules inspect
+    $homeState=Invoke-HomeRules inspect
+    $collection=Get-CollectionValue
+    if (!$backed -and ($appState -ne 'original' -or $homeState -ne 'original' -or $collection -ne $minimalLocal.collection.before)) {
+        throw 'Expected original local entry points and settings'
+    }
+}
 if ($Action -eq 'plan') {
-    [pscustomobject]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing;policy=$policy;tabs=@($tabs.Values | Sort-Object path)} | ConvertTo-Json -Depth 8
+    $plan=[ordered]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing;policy=$policy;tabs=@($tabs.Values | Sort-Object path)}
+    if ($minimalLocal) {
+        $plan.collection=$minimalLocal.collection
+        $plan.components=$minimalLocal.components
+        $plan.home=$homeState
+        $plan.apps=$appState
+    }
+    $plan | ConvertTo-Json -Depth 8
     return
 }
 if (!$backed -and $Action -eq 'apply') {
@@ -243,8 +306,16 @@ if (!$backed -and $Action -eq 'apply') {
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$f.FullName,$rel)
             [pscustomobject]@{path=$rel;attributes=[int]$f.Attributes;creation=$f.CreationTimeUtc.Ticks;modified=$f.LastWriteTimeUtc.Ticks}
         }
-        @{files=@($meta);tasks=@($tasks | Select-Object -ExpandProperty Name);profile=$profileHash} | ConvertTo-Json -Depth 5 | Set-Content "$box\state.json" -Encoding UTF8
+        $savedState=@{files=@($meta);tasks=@($tasks | Select-Object -ExpandProperty Name);profile=$profileHash}
     } finally {$zip.Dispose()}
+    if ($minimalLocal) {
+        Invoke-HomeRules backup
+        Invoke-AppRules backup
+        $savedState.home=(Get-FileHash -LiteralPath "$box\home.zip").Hash
+        $savedState.apps=(Get-FileHash -LiteralPath "$box\apps.zip").Hash
+        $savedState.collection=$collection
+    }
+    $savedState | ConvertTo-Json -Depth 5 | Set-Content "$box\state.json" -Encoding UTF8
     [IO.File]::Move("$vault.tmp",$vault)
     $backed=$true
 }
@@ -252,6 +323,9 @@ if ($backed) {
     $state=Get-Content "$box\state.json" -Raw | ConvertFrom-Json
     if ($state.profile -ne $profileHash -or $state.files.Count -ne $backupPaths.Count -or
         (Compare-Object $backupPaths @($state.files.path))) {throw 'Wrong quarantine state'}
+    if ($minimalLocal -and ($state.collection -cne $minimalLocal.collection.before -or
+        $state.home -ne (Get-FileHash -LiteralPath "$box\home.zip").Hash -or
+        $state.apps -ne (Get-FileHash -LiteralPath "$box\apps.zip").Hash)) {throw 'Unexpected local settings backup'}
     $zip=[IO.Compression.ZipFile]::OpenRead($vault)
     try {
         foreach ($rel in $backupPaths) {
@@ -260,6 +334,11 @@ if ($backed) {
         foreach ($task in $tasks) {if ($task.Name -notin $state.tasks) {throw 'Task identity changed'}}
         if ($write) {
             $restore=$Action -eq 'restore'
+            if ($minimalLocal -and !$restore) {
+                Invoke-HomeRules apply
+                Invoke-AppRules apply
+                Set-CollectionValue $minimalLocal.collection.after
+            }
             if ($restore -and $edited.Count) {
                 foreach ($path in $caches) {
                     $saved="$path.$([guid]::NewGuid()).bak"
@@ -285,7 +364,7 @@ if ($backed) {
                         # A single-byte mapping preserves all bytes outside the selected commands.
                         $pattern='(?m)^[ \t]*<(?:KAlwaysShowSeparatorCommand idKey="(?:PDFWpsCopilotEntry|WpsCopilotAI)"|KRbTabProxyCommand [^\r\n]+id="CT_Copilot"[^\r\n]+?)/>\r?\n'
                         $encoding=[Text.Encoding]::GetEncoding(28591)
-                        $content=[IO.File]::ReadAllText($tmp,$encoding)
+                        $content=$encoding.GetString([IO.File]::ReadAllBytes($tmp))
                         if ($rel -in $deep.tabs.path) {$content=$content -creplace $pattern,''}
                         foreach ($edit in $tabs[$rel].edits) {
                             if (!$content.Contains($edit.before)) {throw "Missing command in $rel"}
@@ -330,6 +409,11 @@ if ($backed) {
                     Record $policy.key configure
                 }
             }
+            if ($minimalLocal -and $restore) {
+                Invoke-AppRules restore
+                Invoke-HomeRules restore
+                Set-CollectionValue $minimalLocal.collection.before
+            }
         }
     } finally {$zip.Dispose()}
 }
@@ -358,6 +442,16 @@ if ($policy) {
     $result.policyApplied=Test-PluginPolicy
     $result.policyHash=$nativeHash
     if ($result.policyApplied -ne ($status -eq 'trimmed')) {$status=$result.state='partial'}
+}
+if ($minimalLocal) {
+    $result.home=Invoke-HomeRules inspect
+    $result.apps=Invoke-AppRules inspect
+    $result.disableGlobalInfoCollect=Get-CollectionValue
+    $expected=if ($status -eq 'trimmed') {'trimmed'} else {'original'}
+    $setting=if ($status -eq 'trimmed') {$minimalLocal.collection.after} else {$minimalLocal.collection.before}
+    if ($result.home -ne $expected -or $result.apps -ne $expected -or $result.disableGlobalInfoCollect -ne $setting) {
+        $status=$result.state='partial'
+    }
 }
 if ($Inventory -and $status -ne 'partial') {
     $result.version=$version

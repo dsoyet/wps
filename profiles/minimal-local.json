@@ -1,0 +1,657 @@
+{
+  "version": "12.2.0.23196",
+  "baseline": "B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A",
+  "extends": "compact.json",
+  "evidence": "research/m16.md",
+  "groups": [
+    {
+      "id": "home-search",
+      "reason": "Integrated Home search panel and web assets",
+      "dependencies": "Keep local file picker, Everything provider and in-document search",
+      "coverage": "W01 W02 E01 P01 F7 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\ksearchpanel.dll",
+          "bytes": 701432,
+          "sha256": "9CF7EB4A49A4893EC464688B98865C424C79D0300879423FB317C1431B01FE3E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\css\\14.chunk.css",
+          "bytes": 112751,
+          "sha256": "CDF35C09D5F06146F2F496FF8E18340DA04C2DB90946327F2CA7C01DB03F4940"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\css\\15.chunk.css",
+          "bytes": 83626,
+          "sha256": "A1C08D2A4139746C98B3593D24863EBB311EEDEF8570993B91885CF0ABA8611D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\index.html",
+          "bytes": 4779,
+          "sha256": "861D34801C958BE0CF14F62C30039A205273D507799457A87580EDEE05C3251B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\main.js",
+          "bytes": 208374,
+          "sha256": "B37B28B7C4E5FC59AD8B16A3116D404318C24B0D9BCE2017534701EDEEDF54B8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps_perf_client_1.0.4.min.js",
+          "bytes": 25086,
+          "sha256": "47A2F3FB74EBA77CCC6909E6EE0699BB7DA79468C5CB3C04A19A84D87B68E44A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\14.js",
+          "bytes": 657805,
+          "sha256": "1784DCF5312433EEB0B976A55D9E3046C868C744F8B9726F136C692C0A667C05"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\15.js",
+          "bytes": 616798,
+          "sha256": "6C911AC839E57C93B9C012671C21278907475F4D0987C1A20729424C465FF860"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\de-de\\index.js",
+          "bytes": 10752,
+          "sha256": "D8C3012EC897F847259D31AEFC7284C0EAF3972709A801048874CCD2A01ED54D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\en-us\\index.js",
+          "bytes": 11144,
+          "sha256": "B0D16AE50C19035CF97B17D31EB4317706DD0744A1657596BDBD7B73FC89C8C9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\es-es\\index.js",
+          "bytes": 10866,
+          "sha256": "6AC2C7A7B6DF3476253F184254CF485264B0848BF4BBB0FCBC62D9153DC47700"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\fr-fr\\index.js",
+          "bytes": 10967,
+          "sha256": "AE5A8A83B86B10C2B811CFCC235372C96B9B8EBDE9EF46D17628CD01CEF7C694"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\id-id\\index.js",
+          "bytes": 9839,
+          "sha256": "A6FD478B15BE02E9E0DF91A24A99CD01499863E049C3BADEAD5F62ED9B8A88E2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\ja-jp\\index.js",
+          "bytes": 13153,
+          "sha256": "C74D787BFA19438FFE89F0587DCC975E9200F3CD4A97E9D4799EFE1EDA4A8678"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\pl-pl\\index.js",
+          "bytes": 10695,
+          "sha256": "54AAF6D055F1FB1985BD6B4DFCAC3DAA73318179F78912CB3608BAC2D8FB60D0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\pt-pt\\index.js",
+          "bytes": 10640,
+          "sha256": "45933CF8D0E0065ADA3A2095682997100E88614AFAAE73C146744F7B849DE454"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\ru-ru\\index.js",
+          "bytes": 14623,
+          "sha256": "2A2AFD13226218D615FE0BCE0FE37227A270BADE4A0A2FBEF1E7300E12BF4391"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\th-th\\index.js",
+          "bytes": 17903,
+          "sha256": "F4FCB76828F19564545AA70CA7B700DC023E225365FFA4F50DDF421BAFE1D9D0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\tr-tr\\index.js",
+          "bytes": 11298,
+          "sha256": "FF45057B91C951F37873BD49E090D31DAAB1DD086A837CE9FE25AC5340333022"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\zh-cn\\index.js",
+          "bytes": 13043,
+          "sha256": "2377542727DF8FEE64A70B530C5D2EB1757E1E4137A8B1AC811A3A972AA30710"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html\\wps-i18n\\zh-hk\\index.js",
+          "bytes": 10348,
+          "sha256": "268133936E99693C02AB0EAC9D8CFEC2C7E82D8262C76571B50906D80203724A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\assets\\index.css",
+          "bytes": 357363,
+          "sha256": "1DC961214EB31595F7D9DD1DB8C70A34C0838C1EA680BCA4EC67D8E9D2E12997"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\dw-min-3.0.28.js",
+          "bytes": 92143,
+          "sha256": "6CD512BC599EB42608BCDD365F7FD79FEC7DE78C27ADB296AEC64E3D18B30A00"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\dw-min-3.0.28-DDEpQNkF.js",
+          "bytes": 92244,
+          "sha256": "27B051992CA8FDE3F34E99F337A967A6C2D9C2500DF6F4677500AFE560AA71CB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index.html",
+          "bytes": 5154,
+          "sha256": "9F5B9EB277EB3C7938D899B7F7FA1157259D3CC16448E2062BEF41D39ABA8995"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index.js",
+          "bytes": 1665408,
+          "sha256": "04F5814E937017FDE57052A1BE6A294D34BE8F3CC3CE9E61F8D35B76F7BE1D2E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-4kmDq4G0.js",
+          "bytes": 10539,
+          "sha256": "C82EC4DCCB18E2D408A9BD737A48200D0683EBEFD8305ACAAA009C2825B9A2E5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-B1K1zyEo.js",
+          "bytes": 16744,
+          "sha256": "2D5FAF358491467B044A8A6E7C36FAA4A3478CF12485CAF153E370C17F13D3ED"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-BpSDTm7x.js",
+          "bytes": 10113,
+          "sha256": "F73CA5DB67C57B497A506EB8EBF73DF57F6CFEED218E11F9EA889BD16ACEBFF9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-BqcLg9kD.js",
+          "bytes": 20449,
+          "sha256": "A2C24D28349B1E62485076820AB67EF6A26D3CA609E0AC98C75AC64DCB7063AB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-CeiVqLLP.js",
+          "bytes": 12140,
+          "sha256": "0E7AA8A7A2C8ECCE6656340AC86FC752905217BDC187369352A24A04A6B6D5A3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-Cgdg6BRi.js",
+          "bytes": 12498,
+          "sha256": "C050C5B84CD25A0CAEAE68876E5A32A05436375FF47EE00BD89660F4A22A0E74"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-Cm5qzhQK.js",
+          "bytes": 12296,
+          "sha256": "F20291D38FC72501CE6E35F1325902522C60F13514500671FC12653639D15D7A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-CN2tih8I.js",
+          "bytes": 12147,
+          "sha256": "E98949E4B29A67EF7F374CB04EAE837A110A2D24F0A03BF57A2493A7AFA39A69"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-CSdq0rVY.js",
+          "bytes": 13213,
+          "sha256": "72879D6B9766744319F34EF7375BC17734B6A51CE6D689346A9D6CB1A95F09A5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-Dv96qChY.js",
+          "bytes": 11315,
+          "sha256": "EDF7B8AB0D6381E9B07F7DBAA6FB2A1323F89473E19824FAEA1A775A9B950BE1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-Dw1MOZ8h.js",
+          "bytes": 12182,
+          "sha256": "D0B4B6EC7B36636DC8C2D2279F63E8333755896A6D2A48C8E658970A948F6FE6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-M2fG59da.js",
+          "bytes": 11032,
+          "sha256": "EB053FE851C9C54475CDB28EE2DA480E529EFC10AFC78775702617B676CBFC42"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\index-WDY8PwN6.js",
+          "bytes": 11452,
+          "sha256": "D2B498EE6C5AFD5932A88419536BE0B61B839FA45359CA2DF2101762C875FC4B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\kso-acct-sdk.esm.js",
+          "bytes": 25626,
+          "sha256": "1704D3DBEB805A896D4BA046BED1DCF3E3248F5E8B8394075111118E06BEFC98"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\kso-acct-sdk.esm-C1I8VFk_.js",
+          "bytes": 25626,
+          "sha256": "24767505A5483BF0206A334766111BFBF17CEBC4026CE6507725F93FFBD90182"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\kso-acct-sdk.esm-pkBHJ7Jv.js",
+          "bytes": 25626,
+          "sha256": "1704D3DBEB805A896D4BA046BED1DCF3E3248F5E8B8394075111118E06BEFC98"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\default\\html2\\run.ini",
+          "bytes": 171,
+          "sha256": "3AB7BB6175885FC6ACBF5EED0062B0D00C059CB4C68BD2EF90149B2C8763E658"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\en_US\\ksearchpanel.qm",
+          "bytes": 804,
+          "sha256": "6A8E5DB20474E9D4DAB5F16040C00B99BA185E2F722FEEC3AC10CA223D5E0C39"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksearchpanel\\mui\\zh_HK\\ksearchpanel.qm",
+          "bytes": 869,
+          "sha256": "57A2F06611646E7A4CBDA2819AE1EF070E308B53679B29CF611E67073E4B3674"
+        }
+      ]
+    },
+    {
+      "id": "web-guide",
+      "reason": "Embedded web tour of skins, cloud and workspace",
+      "dependencies": "Keep first-run privacy dialog and native editors",
+      "coverage": "W01 W02 E01 P01 F7 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\index.html",
+          "bytes": 433,
+          "sha256": "CCF82F1DE4978562548259C4B67C2A48AA3060D300376BDF1C6962FBC1631EAE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\css\\app.css",
+          "bytes": 27399,
+          "sha256": "2AB30676BF3D2AC3B14BC3DCF8183D3D2EAA38039B4A7AC87D3F4E1E8D6B1EBC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\img\\drive.gif",
+          "bytes": 351443,
+          "sha256": "2A9D227FB09D4557352DE2AA8839EFCDBDD18469557750804E2E8727010CA95F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\img\\merge.gif",
+          "bytes": 327521,
+          "sha256": "15664431E3C0CED34E4E62A19FB7E2650F12AE556A2218096303D4700705A9DA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\img\\merge-1st.png",
+          "bytes": 15071,
+          "sha256": "F59450791AFF345AEB91A784A7AC6965C750DB82AFF77BBE9B5CD9B8C6ACFBD0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\img\\multi.gif",
+          "bytes": 273729,
+          "sha256": "D13A5B8FB1DF186A0B1C6D4D437EA10029F304B9168A579673EDED5DA783E3B0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\img\\pdf.gif",
+          "bytes": 278450,
+          "sha256": "1841A94D6EEAE45C3D320B0789C0D2002CA1E41AEC554D380D74A027F5021880"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\img\\skin.gif",
+          "bytes": 661395,
+          "sha256": "263FCEDDB1DFDFD2961C6F26B430108B2A504F195DC39C446FBB6D4EDD242018"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\img\\welcome.gif",
+          "bytes": 180495,
+          "sha256": "9BACF73B9D848A14792DED4D429248A13AD0C7D3F67FDF80C3A25C98C05FFE03"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\js\\app.js",
+          "bytes": 30761,
+          "sha256": "498D6EDDC8C59C9BFF6C61DDC47135210906E2A6DCBC3D6FBAFA4A8AFF02BBB8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\js\\manifest.js",
+          "bytes": 800,
+          "sha256": "77B87F2E8468B07DF6DCB7C12FE7CEDC619153BB8489B20E12FB5092136CC948"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\resource\\dialog\\newuserguide\\static\\js\\vendor.js",
+          "bytes": 710088,
+          "sha256": "C2A9D0EAF143F258E5EBDBAB654BC639D5C6F86478299D3FBA7797E95DA42612"
+        }
+      ]
+    },
+    {
+      "id": "samples",
+      "reason": "Optional business, education and presentation design examples",
+      "dependencies": "Keep blank documents, defaults, themes, cover pages and printing templates",
+      "coverage": "W01 W02 E01 P01 F7 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\presentationdesigns\\Art_mountaineering.dpt",
+          "bytes": 155136,
+          "sha256": "44A73B75A510A9563E15FF5FB7880CD3747394A9EF200BA6AAA051EFA51E1D3E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\presentationdesigns\\Blue Waves.dpt",
+          "bytes": 349696,
+          "sha256": "649E8D29670CD3FF6C7C912AEB35E132E10C4787FAE396A177FDDA14B20E2B34"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\presentationdesigns\\Business Cooperate.dpt",
+          "bytes": 188416,
+          "sha256": "E799A779C47DAB3BB0F827FEEC6CD33548D3E9B2804C8F6D93785CB5243CB0E3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\presentationdesigns\\Communications and Dialogues.dpt",
+          "bytes": 224768,
+          "sha256": "7A5903B33AD9641E5CBF97264D5FD9158C52C37DE01020FE5E3C5518EB20DDA6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\presentationdesigns\\Data Pie Charts.dpt",
+          "bytes": 295424,
+          "sha256": "02EBFAE1D84F616CC18D1534FCE502B113D114538C26D04084D628F843B666A3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\presentationdesigns\\Gear Drives.dpt",
+          "bytes": 303104,
+          "sha256": "5F16B2F5A53ABC52F6348A4AC0F8272DB44049A86EC53D1ECC99E683B6530AEF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\presentationdesigns\\Green Color.dpt",
+          "bytes": 356864,
+          "sha256": "221B8AFAA317C722074C5223389882174AB7E60C6A93AC27D90F6AB9DC4553F2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\default\\templates\\presentationdesigns\\Orange Waves.dpt",
+          "bytes": 283136,
+          "sha256": "60BBE1108B68263A2EBE60E1DC2537D088D7982881D6FAAB2CD2B6A7C5BE4EAE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\et\\Business\\Amortization.xltm",
+          "bytes": 8142,
+          "sha256": "5F51B4ACD734B38BFAE344621CF205A247A4E878354EFCCD0796CC49034341C1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\et\\Business\\Balance_Sheet.xltm",
+          "bytes": 8702,
+          "sha256": "E864ABD25E580082FED5BC4CB44F9A4D62547B458FA241A9BB8EDAD40097374A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\et\\Business\\Expense_Statement.xltm",
+          "bytes": 7843,
+          "sha256": "60293CD61FC5B151A60CDB55F198A7D741731DB65BB5A3027E43636DF673D19B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\et\\Business\\Invoice.xltm",
+          "bytes": 60883,
+          "sha256": "16150A44DF6CA0EFFF4DAD339F42AB15D519A16A5454ED022BE613DDBD572088"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\et\\Business\\Sales_Analysis.xltm",
+          "bytes": 12410,
+          "sha256": "4F87629E7CEADFA0770A1250DB5597375DF18BD20675226EE8FB7C771ECB1DB9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\et\\Business\\Start-up_Expenses.xltm",
+          "bytes": 11941,
+          "sha256": "E952C57635DDBA4530C8E373D460EF93D9B001B99BDFF7CA8461076661855242"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\et\\Education\\Grading_Sheet.xltm",
+          "bytes": 8261,
+          "sha256": "F3ED1BD989B79AF9682DDD18A860D848C4F83D4426698AB44AECAFF458B9C307"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wpp\\Business\\Business_business Affair.dpt",
+          "bytes": 430592,
+          "sha256": "C8EF577C3C2186A4529192EE70176BD3B6F45B9D207270FB49A326F1BB2481B4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wpp\\Business\\Communications and Dialogues.dpt",
+          "bytes": 285184,
+          "sha256": "516005FFDFA80B0029318BEE367C2B762258BA7680716C00A478D1FD5478F0B5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wpp\\Business\\Data Pie Charts.dpt",
+          "bytes": 361984,
+          "sha256": "D5798B92612698B1D5F116860B2D4B053A3F693E33968BE6BEB6DE34D01DC469"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wpp\\Business\\Global Plan.dpt",
+          "bytes": 385024,
+          "sha256": "D7E0C7DC4E32A61D6FDBC832EF915234BE21AD8B5AD4FA30EF645B08BA43118B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wpp\\Education\\Books.dpt",
+          "bytes": 718848,
+          "sha256": "9375E32AFA2657FB2AD2E8EDDACFAF46899F641FB8BA8D90980A267359380EDF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wpp\\Education\\Daily_loose-leaf Binder.dpt",
+          "bytes": 236544,
+          "sha256": "216DC99EAE3C5CD9FDB426982B3947104BF1DFD51C072D6BDEE769B4B9E00F85"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wpp\\Education\\Small Blackbord.dpt",
+          "bytes": 886272,
+          "sha256": "F818722D064C336F7AF2B4AB6D12E9A2C1CB63B4B8E82A0DAF30EBE0B5C27B52"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wpp\\Education\\Stationery.dpt",
+          "bytes": 823296,
+          "sha256": "AEDF5B2DE3F0EAC89FDF296F67A2D14285FBEA1DA37F724A701CFFFE53EE7029"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wps\\Business\\Connference Announcment.wpt",
+          "bytes": 63488,
+          "sha256": "C79D7D96AE65BB1E50A57FF3B56ADE86123B177EA07A87BC0C97590B634CEF35"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wps\\Business\\Memo.wpt",
+          "bytes": 34816,
+          "sha256": "8C1E5A7891AAFBA1432D01D1E2FC5E4C9FD51751C876EBC437CA204ABF40248D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wps\\Business\\Memorandum Confidential.wpt",
+          "bytes": 59392,
+          "sha256": "13B8578D03FCF8C648A4339C22D059B6553F0BF04A196C159B75359676A2AB2A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wps\\Business\\Patent License Agreement.wpt",
+          "bytes": 62464,
+          "sha256": "3D1B1D4D774C743B0897523806BAACDC46B8125F7CD13440918AE58DD0D540F7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wps\\Education\\Bachelor Thesis.wpt",
+          "bytes": 41984,
+          "sha256": "54B7C601DCD45157419134C985BBF7693386182FF9E85A496F55E6AA922C1185"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mui\\en_US\\templates\\wps\\Education\\Seminar Report.wpt",
+          "bytes": 39424,
+          "sha256": "7A00C6BE1F359DFA21288A49EBFE13C3F303F63867825F129BA72F5F5C0AE8AD"
+        }
+      ]
+    },
+    {
+      "id": "synonyms",
+      "reason": "Optional offline English thesaurus and dedicated engine after removing its UI commands",
+      "dependencies": "Keep English spelling dictionaries, Hunspell, F7 and native Review spelling",
+      "coverage": "W01 W02 E01 P01 F7 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\en_GB\\thesaurus.conf",
+          "bytes": 537,
+          "sha256": "743FE5B080FD7EEC55744D57FCB8597C08F0BDCE3F2F7A04BEC2CC3073A584DB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\en_GB\\thesaurus.dat",
+          "bytes": 18948443,
+          "sha256": "42C50F41B0F12E20CF0759C7D6F01F31917310460F81F00172C32E2136A40C94"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\dicts\\thesaurus\\en_GB\\thesaurus.idx",
+          "bytes": 3046420,
+          "sha256": "5827FCA24059F222AB96C46AB5A94D389615C5A0CA9FFE32DEC81C8FBB32A983"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\mythes.dll",
+          "bytes": 36344,
+          "sha256": "6197007C1B9273BC0919B5FC70A47FBE7C29358641E59CE3A85CA75F8BF03F2C"
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\et\\ongmani\\CT_Review.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<command idQ=\"OpenThesaurus\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "5AC84F84735EEAF7CB863EC36729D4326664296E0205BC328BC174023E792798",
+      "bytes": 10541
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\et\\PopupMenu.kuip",
+      "edits": [
+        {
+          "before": "\t\t<KxEtSynonymsSuggestionCommand id=\"SynonymsSuggestions\" idKey=\"SynonymAndThesaurus\" ksoCmd=\"SynonymsSuggestions\" text=\"@Synonyms\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idQ=\"OpenThesaurus\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idQ=\"SynonymsSuggestions\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "5B67488A867814234FE67E0233056DCBE4551A725A12DF95083214EB06E9298D",
+      "bytes": 278336
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\ongmani\\CT_Review.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<command idQ=\"OpenThesaurus\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "4261F545BC49C388946D8DD724E32161FDB1C23E5FBB71A317E30C5DBDBB0B35",
+      "bytes": 9491
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\PopupMenu.kuip",
+      "edits": [
+        {
+          "before": "\t\t<KxWppSynonymsSuggestionCommand id=\"SynonymsSuggestions\" idKey=\"SynonymAndThesaurus\" ksoCmd=\"SynonymsSuggestions\" text=\"@Synonyms\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idQ=\"OpenThesaurus\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idQ=\"SynonymsSuggestions\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "B32D2FE0B5B370F88604659AA159EB193038ACF35A71030CFAC6966946918520",
+      "bytes": 269629
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\ongmani\\CT_Review.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<command idQ=\"OpenThesaurus\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<KxLegacyTriggerCommand aid=\"2000061\" controlType=\"0\" customTip=\"Thesaurus\" dialogHint=\"1\" dynamicSpaceHint=\"loose;autocompact\" hotKey=\"h\" icon=\"Thesaurus\" id=\"OpenThesaurus_xa\" idKey=\"CommonWpsRibbonStyle\" idMso=\"OpenThesaurus\" ksoCmd=\"OpenThesaurus\" rbHotKey=\"h\" shortcutHint=\"Shift+F7\" text=\"@Thesaurus\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idQ=\"OpenThesaurus_xa\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "6D0CC96957F1F32D8621E995187E1E0ADA0FE3917F013EDDE35DBF2EA2B489BB",
+      "bytes": 25883
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\ongmani\\CT_StudentTools.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<command idQ=\"OpenThesaurus\"/>\r\n",
+          "after": ""
+        }
+      ],
+      "sha256": "A548CFEA3CB4FD0142A828F029E8D3AD0F92ABADB964B6375D0B7B2827D959BF",
+      "bytes": 9830
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\PopupMenu.kuip",
+      "edits": [
+        {
+          "before": "\t\t<KxWpsSynonymsSuggestionCommand id=\"SynonymsSuggestions\" idKey=\"SynonymAndThesaurus\" ksoCmd=\"SynonymsSuggestions\" text=\"@Synonyms\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idQ=\"OpenThesaurus\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idQ=\"SynonymsSuggestions\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "7B773E16C0BBED12B3828F2FDAC5B575A649BAB38A35F11DF81DF9F6C458A5BB",
+      "bytes": 295047
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\etcommon.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<KxLegacyTriggerCommand aid=\"2000062\" controlType=\"0\" customTip=\"Thesaurus\" dialogHint=\"1\" hotKey=\"h\" icon=\"Thesaurus\" id=\"OpenThesaurus\" idKey=\"SynonymAndThesaurus\" ksoCmd=\"OpenThesaurus\" rbHotKey=\"h\" shortcutHint=\"Shift+F7\" text=\"@Thesaurus\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<shortcut cmd=\"OpenThesaurus\" key=\"Shift+F7\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "D89104953958956A69D9E0CBB63E3F97E25DD4E22C5AEA9E91B6BAF233C49C9A",
+      "bytes": 155185
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wppcommon.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<KxLegacyTriggerCommand aid=\"92106\" controlType=\"0\" customTip=\"Thesaurus\" dialogHint=\"1\" hotKey=\"h\" icon=\"Thesaurus\" id=\"OpenThesaurus\" idKey=\"SynonymAndThesaurus\" ksoCmd=\"OpenThesaurus\" rbHotKey=\"h\" shortcutHint=\"Shift+F7\" text=\"@Thesaurus\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<shortcut cmd=\"OpenThesaurus\" key=\"Shift+F7\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "FDB2BEF70ADA346E2D8DF6CDFB3DE4053D154E00F3669F6A3E6CA3FD5532CAF4",
+      "bytes": 158606
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wpscommon.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t<KxLegacyTriggerCommand aid=\"2000061\" controlType=\"0\" customTip=\"Thesaurus\" dialogHint=\"1\" hotKey=\"h\" icon=\"Thesaurus\" id=\"OpenThesaurus\" idKey=\"SynonymAndThesaurus\" idMso=\"OpenThesaurus\" ksoCmd=\"OpenThesaurus\" rbHotKey=\"h\" shortcutHint=\"Shift+F7\" text=\"@Thesaurus\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<shortcut cmd=\"OpenThesaurus\" key=\"Shift+F7\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "0EAC755D5E8890A3B69489FECE4ACBD850B22C87C53B2E31E1D4939FD0CBA242",
+      "bytes": 165350
+    }
+  ],
+  "components": {
+    "home": "9E14C9C1533B90E132C57E7B2FE83CECF4C1507B045BEB2A141BF180D9C83B30",
+    "apps": "6588173602C723C0A04010F368FEA2DC80A481F373E261AF1BEC646FD5B89341"
+  },
+  "collection": {
+    "key": "HKCU:\\Software\\Kingsoft\\Office\\6.0\\Common",
+    "name": "disableGlobalInfoCollect",
+    "type": "REG_SZ",
+    "before": "0",
+    "after": "1"
+  }
+}

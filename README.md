@@ -2,18 +2,28 @@
 
 范围限于 Windows Server 2025 桌面体验 x64 中文专用实验客体。固定版本也会冻结安全修复，请仅打开可信文档。宿主机不要运行安装和裁剪。详见[原版](reports/baseline.md)、[组件](research/components.md)、[实验](research/experiments.md)。
 
+第五轮 [minimal-local](profiles/minimal-local.json) 面向本地文档。见 [M14 启动与浏览器](research/m14.md)、[M15 独立应用和注册](research/m15.md)、[M16 共享组件和数据事件](research/m16.md) 与[验收](reports/m16.md)。仅用于同版全新安装、en_US、标准 VGA 96 DPI、专用单用户实验机。请先看下方入口限制。保留综合首页与原版浏览器时选 compact。
+
 第四轮入口为 [compact](profiles/compact.json)。详见 [M11 本地直启与 CEF](research/m11.md)、[M12 功能注册与外联](research/m12.md)、[M13 组件取舍](research/m13.md) 和 [合并验收](reports/m13.md)。只用于全新 en_US 安装、首次打开前、实验标准 VGA 和 96 DPI。本次联网编辑和离线重启未出现版本漂移（O03 通过）。仍有外联（O02 未完全通过），请优先离线使用。
 
 第三轮见 [M8 原生开关](research/oem.md)、[M9 组件拆分](research/m9.md)、[M10 部署验收](reports/m10.md)。deep 使用原厂插件管理器的宿主排除设置，本次联网编辑、重开和断网重启未出现插件或主目录漂移（O03 通过）。仍有联网请求，O02 未完全通过，不能保证长期固定。旧版 minimal 和 local 曾实测下载插件并替换 DLL，见 [M5](research/m5.md)、[M7](reports/m7.md)。
 
 | 规则 | 主安装目录 | 范围 |
 | --- | --- | --- |
+| minimal-local.json | 2,176 文件，530,210,109 B，减少 50.14% | 继承 compact，移走 CEF、综合首页、独立 PDF、Photos、可选样本及同义词库。保留三编辑器、英文拼写和本地 PDF 输出。 |
 | compact.json | 2,638 文件，831,694,212 B，减少 21.80% | 继承 deep，追加 CEF 图形组件、未用语言资源和智能拼写插件隔离，Writer 保留原厂本地拼写。 |
 | deep.json | 3,419 文件，882,654,159 B，减少 17.00% | 在 local 上追加宿主排除、AI 插件及标签注销、运营、共享、模板和 Vulkan 组件隔离。只用于全新安装、首次打开前。 |
 | local.json | 3,833 文件，942,619,625 B，减少 11.37% | M7 离线回退，包含 minimal，追加隔离云同步宿主插件、办公空间、两个后台 AI 模块和 CEF 英国英语包。仅验证 en-US 浏览器界面。 |
 | minimal.json | 3,897 文件，995,413,618 B，减少 6.40% | [M4 回退配置](reports/acceptance.md)，不传 Profile 时沿用此配置。移除更新程序、两个云程序和非英语拼写及同义词数据。 |
 
-保留原厂首次使用、共享浏览器、首页及登录。compact 和 deep 仍有云端和在线 AI 网页入口，断网可能显示加载中或网络错误。动态扩展功能可能不可用。只验证了 QEMU 标准 VGA、en-US 浏览器资源和规定本地工作流。不同配置使用独立干净快照。compact.json 需要同目录的 deep.json 及其全部依赖。deep.json 需要同目录的 native.json、local.json、minimal.json。native.json 是中间数据，单独使用会留下空白标签，工具拒绝单独应用。
+所有配置保留原厂首次确认。四个旧配置还保留共享浏览器、首页和登录界面。compact 和 deep 仍有云端和在线 AI 网页入口，断网可能显示加载中或网络错误。动态扩展功能可能不可用。只验证了 QEMU 标准 VGA、en-US 浏览器资源和规定本地工作流。不同配置使用独立干净快照。compact.json 需要同目录的 deep.json 及其全部依赖。deep.json 需要同目录的 native.json、local.json、minimal.json。native.json 是中间数据，单独使用会留下空白标签，工具拒绝单独应用。
+
+## minimal-local 本地入口与限制
+
+- 在桌面或开始菜单选择 **WPS Writer**、**WPS Spreadsheet**、**WPS Presentation**。它们调用下文原版 /nostartpage 命令。首次打开须自行确认厂商隐私政策。双击已有六类 Office 文档沿用原厂关联。编辑中用 Ctrl+N 新建同类空白文档，用 Ctrl+O 选择本地文件，F12 另存，Ctrl+Tab 切换。
+- **不要用标题栏的 + New 新建**。本版该按钮由外层程序实现，仍可能显示加载框，点叉关闭后可回到原文档。左上首页图标仍在，无法打开综合首页。关闭最后一个文档后可能停在空工作区，可用 Ctrl+O 打开文件或 Alt+F4 退出。需要这些入口时使用 compact。
+- 本配置放弃综合首页、最近列表、在线创建与推荐、应用中心、网页 AI / 云盘 / 帮助、独立 PDF 阅读编辑与输入转换、EPUB / MOBI、WPS Photos、部分模板示例和英文同义词建议。部分在线或增值按钮可能仍可见，登录和在线业务不在本地工作流内。用系统已有的其他应用查看 PDF 和独立图片，导出 PDF 完成后选择 Close。文档内插图和 Microsoft Print to PDF 仍保留。
+- 原厂 disableGlobalInfoCollect 设为字符串 1。短时联网对照从 10 条连接降至 4 条，O02 仍未完全通过。联网编辑和离线重启未发现版本漂移，O03 在本次窗口通过。原厂在线参数可回写。未使用外部网络封锁。官方安装和运行数据、恢复备份另占空间。
 
 ## 准备
 
@@ -25,11 +35,15 @@
 $p = Start-Process -FilePath $Installer -ArgumentList '-S' -PassThru
 $p.WaitForExit()
 if ($p.ExitCode -ne 0) { throw "Installer exit $($p.ExitCode)" }
-$rules = './profiles/compact.json'
+$rules = './profiles/minimal-local.json'
 ./scripts/trim.ps1 plan $rules
 ./scripts/trim.ps1 apply $rules
 ./scripts/trim.ps1 verify $rules
 ~~~
+
+minimal-local 需保留 profiles、scripts 同版全部文件。仅在专用客体使用具有本机 WPS Capabilities 写权限的安装账户。安装完成到 apply 之间不要重启，否则原厂任务可能先启动。若 Windows 已选择 WPS 打开 PDF、图片或电子书，先用系统默认应用设置选择自己的其他程序。工具拒绝冲突的 UserChoice 和未识别的外部插件注册。不要在已应用 compact 的同一安装上叠加。
+
+minimal-local 的 plan 应列出 1,818 个隔离文件、4 个任务、16 份界面资源、宿主策略及原生数据事件设置，另有 home 和 apps 两份规则，分别覆盖快捷方式及独立应用注册。完整规则见 [home](profiles/home.json)、[apps](profiles/apps.json)。本机首次操作 2,036 项，数量受已存在的 Explorer OpenWithProgids 项影响，重复应用应为 0。完成后正常重启，再从桌面快捷方式首启。
 
 compact 的 plan 应列出 1,356 个隔离文件、4 个任务、9 份界面配置和 1 项宿主配置。首次 apply 为 1,370 项，重复为 0。不支持切换界面语言。需要原先的 deep 时，在独立全新安装中选择 profiles/deep.json。
 
@@ -48,7 +62,7 @@ $bin = Join-Path $env:LOCALAPPDATA 'Kingsoft\WPS Office\12.2.0.23196\office6'
 Start-Process "$bin\wps.exe" -ArgumentList ('"'+$Document+'"')
 ~~~
 
-已完成首次使用并正常退出 WPS 后，可用任务栏的原厂入口直达空白页。将 $app 设为 wps、et 或 wpp。M11 在 deep 叠加四项 CEF 隔离后验证了三种路径。主动点击首页或网页功能仍可启动浏览器。
+minimal-local 已在首次使用前验证以下参数。旧配置完成首次使用并正常退出 WPS 后，可用任务栏的原厂入口直达空白页。将 $app 设为 wps、et 或 wpp。M11 在 deep 叠加四项 CEF 隔离后验证了三种路径。主动点击首页或网页功能仍可启动浏览器。
 
 ~~~powershell
 $app = 'wps'
@@ -57,15 +71,21 @@ Start-Process "$bin\wps.exe" -ArgumentList "/prometheus /nostartpage /newFromJum
 
 ## 恢复
 
-关闭所有编辑器。保留 %LOCALAPPDATA%\WPS-Lab-12.2.0.23196 中的 original.zip、state.json 和 operations.jsonl。中断时先检查日志、排除占用，再运行恢复。若内容、任务或隔离数据不匹配，请保留现场并使用独立快照或原版重装。恢复原文件和任务启用状态。compact 还恢复九份 XML（deep 为四份），移除完整匹配的宿主配置，并将首次应用后生成的对应版本界面缓存改名保留为 .bak，位置见 operations.jsonl。不回滚文档或账户设置。
+关闭所有编辑器。minimal-local 额外需要同一隔离区内的 home.zip 和 apps.zip。恢复会还原原始快捷方式、已核实的 WPS 注册、数据事件值和界面资源，并保留运行后生成的对应版本缓存副本。勿在操作中打开或编辑日志。保留 %LOCALAPPDATA%\WPS-Lab-12.2.0.23196 中的 original.zip、state.json 和 operations.jsonl。中断时先检查日志、排除占用，再运行恢复。若内容、任务或隔离数据不匹配，请保留现场并使用独立快照或原版重装。恢复原文件和任务启用状态。compact 还恢复九份 XML（deep 为四份），移除完整匹配的宿主配置，并将首次应用后生成的对应版本界面缓存改名保留为 .bak，位置见 operations.jsonl。不回滚文档或账户设置。
 
 ~~~powershell
-$rules = './profiles/compact.json'  # Use the same profile as apply.
+$rules = './profiles/minimal-local.json'  # Use the same profile as apply.
 ./scripts/trim.ps1 restore $rules
 ./scripts/trim.ps1 verify $rules
 ~~~
 
+恢复后正常重启，核对原厂快捷方式和关联。**回退 compact** 时先保存文档，另从干净系统盘重装，首次打开前在上面的命令中选择 ./profiles/compact.json。不同配置的隔离区和备份不可混用。
+
 ## 实验复现
+
+### M16
+
+使用与 dist/control 同批次的 dist/fixtures，从 clean 派生独立差分盘。按 M13 流程，将 stage.ps1、state.ps1 的参数改为 -MinimalLocal，清单使用 minimal-local.json。执行 fresh、正常关机、同盘离线重启、settled。通过 desktop.ps1 gui.ps1 在客体桌面启动 WPS Writer.lnk，核对隐私政策并正常确认。三编辑器本地新建、选择、拼写后退出临时文档。关联打开 form.docx，最大化窗口，按共用步骤运行 replay、replay-rest、legacy、filter、layout。收回结果执行 task test -- dist/run16。正常关机封存，再分别派生恢复盘和联网盘。恢复盘执行 ./state.ps1 recover -MinimalLocal，联网盘及同盘离线重启按 M13 执行。
 
 ### M13
 

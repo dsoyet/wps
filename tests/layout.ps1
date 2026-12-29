@@ -25,5 +25,14 @@ try {
         $chart.SetSourceData($sheet.Range('A1:A2'))
         if ($chart.SeriesCollection().Count -ne 1) {throw 'Chart data'}
         'Chart with one series'
+        if (Test-Path "$PSScriptRoot\minimal-local.json") {
+            $picture=$sheet.Shapes.AddPicture("$PSScriptRoot\mark.png",0,-1,10,250,120,60)
+            $name=$picture.Name
+            $book.SaveAs("$PSScriptRoot\picture.xlsx",51)
+            $book.Close($false)
+            $book=$et.Workbooks.Open("$PSScriptRoot\picture.xlsx")
+            if ($book.Worksheets.Item(1).Shapes.Item($name).Type -ne 13) {throw 'Missing embedded picture'}
+            'Spreadsheet picture reopened'
+        }
     } finally {$book.Close($false); $et.Quit()}
 } finally {Stop-Transcript}

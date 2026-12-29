@@ -1,12 +1,17 @@
-﻿param([ValidateSet('fresh','settled','recover')][string]$Phase,[switch]$Local,[switch]$Deep,[switch]$Compact)
+param([ValidateSet('fresh','settled','recover')][string]$Phase,[switch]$Local,[switch]$Deep,[switch]$Compact,[switch]$MinimalLocal)
 $ErrorActionPreference='Stop'
 if ($env:COMPUTERNAME -ne 'WPS-LAB' -or !(Test-Path "$PSScriptRoot\lab.pub")) {throw 'Wrong guest'}
 Set-Location $PSScriptRoot
-if (([int]$Local.IsPresent + [int]$Deep.IsPresent + [int]$Compact.IsPresent) -gt 1) {throw 'Select one profile'}
-$profileFile=if ($Compact) {'compact.json'} elseif ($Deep) {'deep.json'} elseif ($Local) {'local.json'} else {'minimal.json'}
+if (([int]$Local.IsPresent + [int]$Deep.IsPresent + [int]$Compact.IsPresent + [int]$MinimalLocal.IsPresent) -gt 1) {throw 'Select one profile'}
+$profileFile=if ($MinimalLocal) {'minimal-local.json'} elseif ($Compact) {'compact.json'} elseif ($Deep) {'deep.json'} elseif ($Local) {'local.json'} else {'minimal.json'}
 $count=if ($Compact) {1356} elseif ($Deep) {575} elseif ($Local) {161} else {97}
 $ribbons=if ($Compact) {9} elseif ($Deep) {4} else {0}
 $operations=$count+4+$ribbons+[int]($Deep -or $Compact)
+if ($MinimalLocal) {
+    $count=1818
+    $ribbons=16
+    $operations=2036
+}
 function Assert-State($mode,$expected,$changes) {
     $row=./trim.ps1 $mode $profileFile files.csv | ConvertFrom-Json
     $row | ConvertTo-Json -Compress | Tee-Object -FilePath "$PSScriptRoot\$Phase.txt" -Append

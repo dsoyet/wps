@@ -1,0 +1,233 @@
+{
+  "inventory": {
+    "mode": "verify",
+    "state": "trimmed",
+    "changes": 0,
+    "removed": 1818,
+    "tasksDisabled": 4,
+    "policyApplied": true,
+    "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+    "home": "trimmed",
+    "apps": "trimmed",
+    "disableGlobalInfoCollect": "1",
+    "version": "12.2.0.23196",
+    "profile": "93A6B1E0594E5EF1020F6AC775AED041AF8D67B842F235132C51E7D6B061B994",
+    "fileCount": 2176,
+    "logicalBytes": 530210109,
+    "filesDigest": "1844493edda88ef0a4b5e564b3660c855c8cbaa0c6c8b50f19b1a7ef180a3044"
+  },
+  "fresh": [
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 2036,
+      "removed": 1818,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "home": "trimmed",
+      "apps": "trimmed",
+      "disableGlobalInfoCollect": "1"
+    },
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1818,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "home": "trimmed",
+      "apps": "trimmed",
+      "disableGlobalInfoCollect": "1"
+    }
+  ],
+  "settled": [
+    {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1818,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "home": "trimmed",
+      "apps": "trimmed",
+      "disableGlobalInfoCollect": "1"
+    }
+  ],
+  "moduleFilter": [
+    "libcef",
+    "jscefservice",
+    "jsapibrowser",
+    "kgdpragreement",
+    "kstartpage",
+    "knewdocs",
+    "ksmartspellcheck",
+    "wpscore",
+    "etcore",
+    "wppcore",
+    "kpluginrunner",
+    "kcefwebview",
+    "advancedexportpdf",
+    "pdfmain",
+    "pdfcore",
+    "qingipc",
+    "kximagemodule",
+    "kprometheus",
+    "kpromeworkarea",
+    "khyperion",
+    "ksolite",
+    "kdcsdk",
+    "libhunspell",
+    "qpdfpaint"
+  ],
+  "snapshots": {
+    "editors16": {
+      "processes": [
+        "et",
+        "wpp",
+        "wps"
+      ],
+      "modules": [
+        "etcore",
+        "kdcsdk",
+        "kgdpragreement",
+        "kprometheus",
+        "kpromeworkarea",
+        "ksolite",
+        "qingipc",
+        "wppcore",
+        "wpscore"
+      ]
+    },
+    "export16": {
+      "processes": [
+        "wps"
+      ],
+      "modules": [
+        "kdcsdk",
+        "kgdpragreement",
+        "kprometheus",
+        "kpromeworkarea",
+        "ksolite",
+        "qingipc",
+        "qpdfpaint",
+        "wpscore"
+      ]
+    },
+    "first16": {
+      "processes": [
+        "wps"
+      ],
+      "modules": [
+        "kdcsdk",
+        "kgdpragreement",
+        "kprometheus",
+        "kpromeworkarea",
+        "ksolite",
+        "qingipc",
+        "wpscore"
+      ]
+    },
+    "spell16": {
+      "processes": [
+        "wps"
+      ],
+      "modules": [
+        "kdcsdk",
+        "kgdpragreement",
+        "kprometheus",
+        "kpromeworkarea",
+        "ksolite",
+        "libhunspell",
+        "qingipc",
+        "wpscore"
+      ]
+    }
+  },
+  "recover": [
+    {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1818,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "home": "trimmed",
+      "apps": "trimmed",
+      "disableGlobalInfoCollect": "1"
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 2036,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "home": "original",
+      "apps": "original",
+      "disableGlobalInfoCollect": "0"
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "home": "original",
+      "apps": "original",
+      "disableGlobalInfoCollect": "0"
+    },
+    {
+      "mode": "verify",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0,
+      "policyApplied": false,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "home": "original",
+      "apps": "original",
+      "disableGlobalInfoCollect": "0"
+    }
+  ],
+  "run13": {
+    "passed": [
+      "W02",
+      "E01",
+      "E02",
+      "P01-pptx",
+      "W01",
+      "W03",
+      "E03",
+      "P01",
+      "R01-writer",
+      "R01-sheet",
+      "R01-slides",
+      "R02"
+    ],
+    "sha256": "c4f0d03a58b30fdcbd4361cccffe6d7ce7d168df9621712177254b045eb86be2"
+  },
+  "run16": {
+    "passed": [
+      "W02",
+      "E01",
+      "E02",
+      "P01-pptx",
+      "W01",
+      "W03",
+      "E03",
+      "P01",
+      "R01-writer",
+      "R01-sheet",
+      "R01-slides",
+      "R02"
+    ],
+    "sha256": "c4f0d03a58b30fdcbd4361cccffe6d7ce7d168df9621712177254b045eb86be2"
+  }
+}

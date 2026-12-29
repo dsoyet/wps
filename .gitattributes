@@ -4,3 +4,6 @@ profiles/local.json -text
 profiles/native.json -text
 profiles/deep.json -text
 profiles/compact.json -text
+profiles/home.json -text whitespace=cr-at-eol
+profiles/apps.json -text
+profiles/minimal-local.json -text

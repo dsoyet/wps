@@ -1,0 +1,291 @@
+{
+  "version": "12.2.0.23196",
+  "os": "Windows 11 Enterprise 26300.9457",
+  "user": "lab administrator",
+  "guestNetwork": "QEMU SLIRP IPv4 restrict=off",
+  "probe": "1.1.1.1:443 TCP",
+  "p01": "fail",
+  "afdEventsObserved": false,
+  "ksoliteSHA256": "3176C8729945FF3FADCDCF1556590C2F78F3211BF50A7DD036E01B75B3D74117",
+  "wpsSHA256": "8A75400ABFE4967523197122D79F807BD566BE803C788CE200E4F88241059435",
+  "domainCacheBytes": 45952,
+  "domainCacheSHA256": "0D33ECB226A09183B835CFF881B9ABD72222BFFDE1D59085E8AE5A6A8595445A",
+  "experiments": {
+    "original20": {
+      "parent": "original (read-only copy)",
+      "probes": [
+        {
+          "localPort": 62342,
+          "utc": "2026-12-30T05:07:02.6961709Z"
+        },
+        {
+          "localPort": 54700,
+          "utc": "2026-12-30T05:07:28.9789882Z"
+        }
+      ],
+      "pcapSHA256": "cd6c47d48ece927b82d4d206aba9ef25735665e053b824bf161cefce6d528243",
+      "etlSHA256": "6f47ef291a15916ac03e1db856e7539410e2d1eba8187d6f477bff154f982b36",
+      "etwHeaderLoss": [
+        0,
+        0
+      ],
+      "dns3006": 133,
+      "dnsNames": {
+        "cloud.wpscdn.com": 4,
+        "dyn.kingsoftstore.com": 6,
+        "www.google-analytics.com": 92,
+        "api.wps.com": 4,
+        "wdl1.pcfg.cache.wpscdn.com": 8,
+        "tiance.wps.com": 4,
+        "wpad": 7,
+        "api-ad-adapter.wps.com": 2,
+        "time.windows.com": 2,
+        "abtest-api.wps.com": 2,
+        "params.wps.com": 2
+      },
+      "dns3008Status": {
+        "87": 62,
+        "0": 16,
+        "9003": 48,
+        "123": 7
+      },
+      "syn": 81,
+      "synAck": 81,
+      "udpOut": 1,
+      "tlsServerHello": 81,
+      "sni": {
+        "cloud.wpscdn.com": 2,
+        "dyn.kingsoftstore.com": 3,
+        "api.wps.com": 2,
+        "wdl1.pcfg.cache.wpscdn.com": 69,
+        "tiance.wps.com": 3,
+        "params.wps.com": 1,
+        "abtest-api.wps.com": 1
+      },
+      "wfpEvents": {
+        "5156": 82
+      },
+      "byImage": {
+        "wps.exe": 63,
+        "wpscloudsvr.exe": 17,
+        "ksomisc.exe": 2
+      },
+      "otherImageFlowCount": 29,
+      "unassignedDnsDatagrams": 12,
+      "cloud": [
+        {
+          "local": 62355,
+          "ip": "101.47.83.86",
+          "port": 443,
+          "protocol": 6,
+          "exe": "wps.exe",
+          "pid": 7300,
+          "event": 5156,
+          "SYN": 1,
+          "SYNACK": 1,
+          "in": 41277,
+          "out": 778,
+          "sni": "cloud.wpscdn.com",
+          "serverHello": true,
+          "tidChain": [
+            8828,
+            8972,
+            7848
+          ],
+          "downloadThreadCreateTicks": 583238842
+        },
+        {
+          "local": 62356,
+          "ip": "101.47.83.86",
+          "port": 443,
+          "protocol": 6,
+          "exe": "wps.exe",
+          "pid": 7292,
+          "event": 5156,
+          "SYN": 1,
+          "SYNACK": 1,
+          "in": 41271,
+          "out": 778,
+          "sni": "cloud.wpscdn.com",
+          "serverHello": true,
+          "tidChain": [
+            8404,
+            8588,
+            5720
+          ],
+          "downloadThreadCreateTicks": 583209224
+        }
+      ],
+      "setupCfgSHA256": [
+        "E9B005AC8661283D55083E38B97508937F74C9F7CA4FBCA05F14396D05EAC8FE",
+        "DB9CB2D06B0A2DD29ECEA24C843C48E422B366459E66400ACE81B6E09D750B06"
+      ],
+      "index": [
+        "False",
+        "True"
+      ],
+      "domainWriteTicks": {
+        "7292": 600403550,
+        "7300": 601761155
+      }
+    },
+    "trimmed20": {
+      "parent": "final",
+      "probes": [
+        {
+          "localPort": 60158,
+          "utc": "2026-12-30T05:05:16.1593451Z"
+        },
+        {
+          "localPort": 60176,
+          "utc": "2026-12-30T05:05:41.9679219Z"
+        }
+      ],
+      "pcapSHA256": "562f82f7a3430d168ce7a5f03a44b7ab5003626950b35d088d8e173549aeaf70",
+      "etlSHA256": "cc10ad1d32621ba4a9513aa37191ed89b0e867700d10d145fcf5f39b71d44d5b",
+      "etwHeaderLoss": [
+        0,
+        0
+      ],
+      "dns3006": 4,
+      "dnsNames": {
+        "cloud.wpscdn.com": 4
+      },
+      "dns3008Status": {
+        "87": 2,
+        "0": 2
+      },
+      "syn": 2,
+      "synAck": 2,
+      "udpOut": 0,
+      "tlsServerHello": 2,
+      "sni": {
+        "cloud.wpscdn.com": 2
+      },
+      "wfpEvents": {
+        "5156": 2
+      },
+      "byImage": {
+        "wps.exe": 2
+      },
+      "otherImageFlowCount": 15,
+      "unassignedDnsDatagrams": 3,
+      "cloud": [
+        {
+          "local": 60167,
+          "ip": "101.47.83.86",
+          "port": 443,
+          "protocol": 6,
+          "exe": "wps.exe",
+          "pid": 9912,
+          "event": 5156,
+          "SYN": 1,
+          "SYNACK": 1,
+          "in": 41277,
+          "out": 778,
+          "sni": "cloud.wpscdn.com",
+          "serverHello": true,
+          "tidChain": [
+            9916,
+            9972,
+            9984
+          ],
+          "downloadThreadCreateTicks": 405017155,
+          "forceKsoliteNotFoundTicks": 404957739,
+          "querySuccessTicks": {
+            "forBiddenHost": 405035148,
+            "disableGlobalInfoCollect": 407713897
+          }
+        },
+        {
+          "local": 60168,
+          "ip": "101.47.83.86",
+          "port": 443,
+          "protocol": 6,
+          "exe": "wps.exe",
+          "pid": 9940,
+          "event": 5156,
+          "SYN": 1,
+          "SYNACK": 1,
+          "in": 41277,
+          "out": 778,
+          "sni": "cloud.wpscdn.com",
+          "serverHello": true,
+          "tidChain": [
+            9944,
+            9988,
+            10008
+          ],
+          "downloadThreadCreateTicks": 405853650,
+          "forceKsoliteNotFoundTicks": 405827676,
+          "querySuccessTicks": {
+            "forBiddenHost": 405864130,
+            "disableGlobalInfoCollect": 408288312,
+            "modopsend": 427268899
+          }
+        }
+      ],
+      "setupCfgSHA256": [
+        "E9B005AC8661283D55083E38B97508937F74C9F7CA4FBCA05F14396D05EAC8FE",
+        "E9B005AC8661283D55083E38B97508937F74C9F7CA4FBCA05F14396D05EAC8FE"
+      ],
+      "index": [
+        "False",
+        "False"
+      ],
+      "domainWriteTicks": {
+        "9912": 421284449,
+        "9940": 426999152
+      }
+    },
+    "warm20": {
+      "parent": "trimmed20",
+      "probes": [
+        {
+          "localPort": 65417,
+          "utc": "2026-12-30T05:09:21.7150586Z"
+        },
+        {
+          "localPort": 57107,
+          "utc": "2026-12-30T05:10:12.9185315Z"
+        }
+      ],
+      "pcapSHA256": "afb8517e9a1d2f7d9468f190be781d8570fbe9b765e5eed4b2ed9e34d9b2eaa4",
+      "etlSHA256": "05c32a6888f902e68bea3eb43b6587f147fad2ccc0779b5944d8f0154af03a78",
+      "etwHeaderLoss": [
+        0,
+        0
+      ],
+      "dns3006": 0,
+      "dnsNames": {},
+      "dns3008Status": {},
+      "syn": 0,
+      "synAck": 0,
+      "udpOut": 0,
+      "tlsServerHello": 0,
+      "sni": {},
+      "wfpEvents": {},
+      "byImage": {},
+      "otherImageFlowCount": 29,
+      "unassignedDnsDatagrams": 11,
+      "cloud": [],
+      "setupCfgSHA256": [
+        "E9B005AC8661283D55083E38B97508937F74C9F7CA4FBCA05F14396D05EAC8FE",
+        "E9B005AC8661283D55083E38B97508937F74C9F7CA4FBCA05F14396D05EAC8FE"
+      ],
+      "index": [
+        "False",
+        "False"
+      ],
+      "domainWriteTicks": {},
+      "editorPids": {
+        "8796": "wps.exe",
+        "4080": "wps.exe",
+        "4872": "wps.exe",
+        "8748": "et.exe",
+        "9132": "wps.exe",
+        "7368": "wpp.exe"
+      }
+    }
+  }
+}

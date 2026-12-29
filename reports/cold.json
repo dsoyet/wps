@@ -1,0 +1,200 @@
+[
+  {
+    "parent": "acceptance",
+    "round": 0,
+    "position": 1,
+    "app": "wps",
+    "window": 1594,
+    "copy": 4307,
+    "workingSet": 374517760,
+    "private": 163934208,
+    "before": null
+  },
+  {
+    "parent": "acceptance",
+    "round": 0,
+    "position": 2,
+    "app": "et",
+    "window": 423,
+    "copy": 1778,
+    "workingSet": 223924224,
+    "private": 132632576,
+    "before": null
+  },
+  {
+    "parent": "acceptance",
+    "round": 0,
+    "position": 3,
+    "app": "wpp",
+    "window": 426,
+    "copy": 1882,
+    "workingSet": 258551808,
+    "private": 158953472,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 0,
+    "position": 1,
+    "app": "wps",
+    "window": 1403,
+    "copy": 4780,
+    "workingSet": 373411840,
+    "private": 203628544,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 0,
+    "position": 2,
+    "app": "et",
+    "window": 425,
+    "copy": 1802,
+    "workingSet": 224645120,
+    "private": 111493120,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 0,
+    "position": 3,
+    "app": "wpp",
+    "window": 433,
+    "copy": 2179,
+    "workingSet": 264818688,
+    "private": 147169280,
+    "before": null
+  },
+  {
+    "parent": "acceptance",
+    "round": 1,
+    "position": 1,
+    "app": "et",
+    "window": 1821,
+    "copy": 3321,
+    "workingSet": 225681408,
+    "private": 116629504,
+    "before": null
+  },
+  {
+    "parent": "acceptance",
+    "round": 1,
+    "position": 2,
+    "app": "wpp",
+    "window": 423,
+    "copy": 2177,
+    "workingSet": 262156288,
+    "private": 116998144,
+    "before": null
+  },
+  {
+    "parent": "acceptance",
+    "round": 1,
+    "position": 3,
+    "app": "wps",
+    "window": 217,
+    "copy": 2746,
+    "workingSet": 372879360,
+    "private": 183930880,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 1,
+    "position": 1,
+    "app": "et",
+    "window": 1820,
+    "copy": 3272,
+    "workingSet": 225546240,
+    "private": 115466240,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 1,
+    "position": 2,
+    "app": "wpp",
+    "window": 410,
+    "copy": 1729,
+    "workingSet": 263442432,
+    "private": 148881408,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 1,
+    "position": 3,
+    "app": "wps",
+    "window": 221,
+    "copy": 2329,
+    "workingSet": 372035584,
+    "private": 182681600,
+    "before": null
+  },
+  {
+    "parent": "acceptance",
+    "round": 2,
+    "position": 1,
+    "app": "wpp",
+    "window": 1997,
+    "copy": 3928,
+    "workingSet": 264101888,
+    "private": 139374592,
+    "before": null
+  },
+  {
+    "parent": "acceptance",
+    "round": 2,
+    "position": 2,
+    "app": "wps",
+    "window": 405,
+    "copy": 2102,
+    "workingSet": 370569216,
+    "private": 179552256,
+    "before": null
+  },
+  {
+    "parent": "acceptance",
+    "round": 2,
+    "position": 3,
+    "app": "et",
+    "window": 412,
+    "copy": 1797,
+    "workingSet": 225660928,
+    "private": 135024640,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 2,
+    "position": 1,
+    "app": "wpp",
+    "window": 2237,
+    "copy": 4235,
+    "workingSet": 265469952,
+    "private": 111878144,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 2,
+    "position": 2,
+    "app": "wps",
+    "window": 407,
+    "copy": 2595,
+    "workingSet": 372858880,
+    "private": 146464768,
+    "before": null
+  },
+  {
+    "parent": "prepared",
+    "round": 2,
+    "position": 3,
+    "app": "et",
+    "window": 416,
+    "copy": 1788,
+    "workingSet": 224878592,
+    "private": 75702272,
+    "before": null
+  }
+]

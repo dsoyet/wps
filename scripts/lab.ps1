@@ -2,7 +2,7 @@ param(
  [ValidateSet('boot','status','capture','key','run','put','get','stop','seal')][string]$Action,
  [ValidatePattern('^[a-z][a-z0-9-]+$')][string]$Name,
  [ValidatePattern('^[a-z][a-z0-9-]+$')][string]$Parent,
- [string]$Command,[string]$File,[switch]$Online
+ [string]$Command,[string]$File,[switch]$Online,[switch]$Observe
 )
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
@@ -22,6 +22,7 @@ if ($Action -in 'boot','seal') {
         return
     }
     if ((Get-Item $d).PSDrive.Free -lt 16GB) {throw 'Low free space'}
+    if ($Observe -and (!$Online -or !$Parent -or (Test-Path "$d\$Name.pcap"))) {throw 'Capture requires a new online experiment'}
     if ($Parent) {
         $base=Get-Item "$d\$Parent.qcow2"
         if (!$base.IsReadOnly -or $base.LinkType -or (Test-Path $disk)) {throw 'Need immutable parent and new overlay'}
@@ -40,6 +41,7 @@ if ($Action -in 'boot','seal') {
         '-drive',"if=ide,format=qcow2,file=$disk",
         '-netdev',"user,id=lab,restrict=$restrict,ipv6=off,hostfwd=tcp:127.0.0.1:$Port-:22",'-device','e1000,netdev=lab',
         '-qmp',"tcp:127.0.0.1:$Monitor,server=on,wait=off")
+    if ($Observe) {$params+=@('-object',"filter-dump,id=traffic,netdev=lab,file=$d\$Name.pcap")}
     $p=Start-Process "$Qemu\qemu-system-x86_64.exe" -ArgumentList ($params | ForEach-Object {'"'+$_+'"'}) -WindowStyle Hidden -RedirectStandardError "$d\$Name.err" -PassThru
     $record=@{pid=$p.Id; name=$Name; args=$params; chain=$chain.filename; shutdown=$false; start=[datetime]::UtcNow}
     $record | ConvertTo-Json | Set-Content $state

@@ -1,0 +1,27 @@
+[
+  {
+    "process": "wps.exe",
+    "name": "api.wps.com",
+    "count": 2
+  },
+  {
+    "process": "wps.exe",
+    "name": "cloud.wpscdn.com",
+    "count": 2
+  },
+  {
+    "process": "wps.exe",
+    "name": "dyn.kingsoftstore.com",
+    "count": 2
+  },
+  {
+    "process": "wps.exe",
+    "name": "tiance.wps.com",
+    "count": 3
+  },
+  {
+    "process": "wps.exe",
+    "name": "wdl1.pcfg.cache.wpscdn.com",
+    "count": 50
+  }
+]

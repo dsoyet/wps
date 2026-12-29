@@ -60,4 +60,3 @@ for title in ["Local review", "汇总 Total"]:
     slide.shapes.title.text = title
     slide.shapes.add_picture(str(mark), Inches(3), Inches(2), width=Inches(4))
 deck.save(out / "review.pptx")
-

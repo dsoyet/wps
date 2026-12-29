@@ -48,8 +48,9 @@ check("P01-pptx", len(slides) == 2 and "测试 23196" in slides[0].shapes.title.
       and all(any(s.shape_type == 13 for s in page.shapes) for page in slides),
       [page.shapes.title.text for page in slides])
 legacy = (run / "legacy.log").read_text(encoding="utf-8-sig", errors="replace")
-for case in ["W01", "W03", "E03", "P01"]:
-    check(case, case + " reopened" in legacy, "legacy.log")
+for case, app in {"W01": "KWPS", "W03": "KWPS", "E03": "KET", "P01": "KWPP"}.items():
+    check(case, case + " reopened" in legacy and app + " success" in legacy
+          and app + " failed" not in legacy, "legacy.log")
 
 for file, markers in {"writer": ["蓝色", "验收"], "sheet": ["35"],
                       "slides": ["23196", "汇总"], "filled": ["蓝色", "验收"]}.items():

@@ -2,6 +2,8 @@
 
 范围限于 Windows Server 2025 桌面体验 x64 中文专用实验客体。固定版本也会冻结安全修复，请仅打开可信文档。宿主机不要运行安装和裁剪。详见[原版](reports/baseline.md)、[组件](research/components.md)、[实验](research/experiments.md)。
 
+**当前仅建议离线试用，[验收](reports/acceptance.md)中的 O02 未通过。** 联网打开本地文档会触发额外插件落盘，观察到与安装版本不同的程序。主安装目录减少 6.40%，代价包括移除非英语拼写和同义词数据。CEF、AI、云端与首页仍有共享组件或入口。
+
 ## 准备
 
 1. 使用合法取得的[原版离线 EXE](https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/12.2.0.23196/500.1001/WPSOffice_23196.exe)，独立保留原包。宿主机在仓库根目录执行 ./scripts/check.ps1 -Path $Installer，参数为本地文件路径。
@@ -18,6 +20,8 @@ if ($p.ExitCode -ne 0) { throw "Installer exit $($p.ExitCode)" }
 ~~~
 
 plan 和 verify 不写入应用或隔离区。verify 报告 original、trimmed 或 restored，部分状态报错。用独立 powershell.exe 运行时异常返回非零退出码。
+
+若 %APPDATA%\Kingsoft\wps\addons\pool 非空，plan、apply 和 verify 会拒绝未知插件状态。restore 不清理插件和运行数据，仍要求主目录与任务符合已知状态。**曾联网的盘发生过主目录 DLL 自动替换，此时 restore 也会拒绝操作。** 请先保存并另行备份自己的文档，保留异常盘，从未联网的父盘新建差分盘。需要原版时用 original，需要重新安装时用 clean。不要手动清空用户数据目录。
 
 可直接通过文件关联打开，也可启动 wps.exe、et.exe、wpp.exe 并传入本地文档路径。首次使用需要本人决定是否接受隐私政策。未登录仍可能看到云端、AI、登录及订阅入口。
 
@@ -43,3 +47,23 @@ Start-Process "$bin\wps.exe" -ArgumentList ('"'+$Document+'"')
 - desktop.ps1 以交互用户启动单个脚本。gui.ps1 在客体内读取 steps.json，收到 quit 或超时退出。先 Shell 打开 form.docx，核对并处理首次对话框。确认文档在前台后执行 replay.ps1。待 prompt.png 出现，关闭默认应用提示，确认 filled.docx 在前台再执行 replay-rest.ps1。不要在已有同名结果的客体重放。
 - 检查 export.png 和实际输出，关闭导出窗口和编辑器，结束 GUI 执行者，再用 desktop.ps1 legacy.ps1 执行 COM 测试。原版输出和日志收回 dist/control，组合版单独放 dist/merge。uv run tests/check.py dist/control 及 uv run tests/check.py dist/merge 比较文档结构和 PDF 渲染。还须检查截图和弹窗。
 - bench.ps1 用于启动短测。online.ps1 仅在临时联网的专用客体执行，短暂开启连接审核并恢复。关机后恢复网络隔离。
+
+### 本地实验入口
+
+宿主机仓库中的 dist 为唯一实例目录。已封存的 acceptance 是经过恢复和故障测试的原版，prepared 从它派生并重新应用了 101 项变更，ready 又更新了插件池预检脚本。下列命令仅用于本机，实验编号必须未使用。启动后待用户会话建立再调用 SSH。
+
+~~~powershell
+task lab -- boot demo01 ready
+task lab -- status
+./scripts/lab.ps1 run -Command './trim.ps1 verify minimal.json files.csv'
+task lab -- capture
+task lab -- stop
+~~~
+
+默认使用无窗口后端，截图保存在 dist/screen.png。不要把封存盘当作可写盘启动，不要改动或单独移动父盘。桌面自动化用 ./desktop.ps1 gui.ps1 启动，待就绪后向客体 Lab 目录传一个 UTF-8 steps.json，样例如下。等待 gui.log 中对应的 done 后才可提交下一组步骤。
+
+~~~json
+{"id":"open","steps":["open form.docx","wait 7000","shot writer"]}
+~~~
+
+仅在专用客体中执行交互，首次打开需处理厂商隐私政策。停止交互执行者用 steps 数组 ["quit"]。关机前正常关闭编辑器。独立重现安装时，改从 clean 派生空白可写盘，执行 task fixtures 及 ./scripts/stage.ps1 $Installer，待客体 install.log 显示退出 0 后传入 tests/state.ps1 并执行 ./state.ps1 fresh。该流程要求原包文件名为 WPSOffice_23196.exe。正常重启后执行 ./state.ps1 settled，再跑 GUI 和旧格式测试。完成后执行 ./state.ps1 recover 验证两次恢复。interrupted.ps1 只用于专用恢复测试，不应用于日常办公。

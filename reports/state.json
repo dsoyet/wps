@@ -1,0 +1,67 @@
+{
+  "plan": "plan 97 files 4 tasks",
+  "fresh": [
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 101,
+      "removed": 97,
+      "tasksDisabled": 4
+    },
+    {
+      "mode": "apply",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 97,
+      "tasksDisabled": 4
+    }
+  ],
+  "afterBoot": {
+    "mode": "verify",
+    "state": "trimmed",
+    "changes": 0,
+    "removed": 97,
+    "tasksDisabled": 4
+  },
+  "recovery": [
+    {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 97,
+      "tasksDisabled": 4
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 101,
+      "removed": 0,
+      "tasksDisabled": 0
+    },
+    {
+      "mode": "restore",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0
+    },
+    {
+      "mode": "verify",
+      "state": "restored",
+      "changes": 0,
+      "removed": 0,
+      "tasksDisabled": 0
+    }
+  ],
+  "interruption": {
+    "cause": "File in use",
+    "restoredFiles": 77,
+    "finalState": "restored",
+    "metadataMismatch": 0
+  },
+  "checks": {
+    "control": "C4F0D03A58B30FDCBD4361CCCFFE6D7CE7D168DF9621712177254B045EB86BE2",
+    "merge": "C4F0D03A58B30FDCBD4361CCCFFE6D7CE7D168DF9621712177254B045EB86BE2",
+    "acceptance": "C4F0D03A58B30FDCBD4361CCCFFE6D7CE7D168DF9621712177254B045EB86BE2"
+  }
+}

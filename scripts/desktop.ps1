@@ -1,7 +1,7 @@
 ﻿param([ValidatePattern('^[a-z0-9-]+\.ps1$')][string]$Script)
 $ErrorActionPreference='Stop'
 if ($env:COMPUTERNAME -ne 'WPS-LAB' -or !(Test-Path "$PSScriptRoot\lab.pub")) {throw 'Wrong guest'}
-$desktop=@(Get-Process explorer | Where-Object SessionId -gt 0)
+$desktop=@(Get-Process explorer | Where-Object SessionId -gt 0 | Group-Object SessionId)
 if ($desktop.Count -ne 1) {throw 'Expected one interactive desktop'}
 $name='WPS-Lab-Desktop'
 if ((Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue).State -eq 'Running') {throw 'Desktop busy'}

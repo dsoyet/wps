@@ -50,6 +50,21 @@ function Record($object,$operation) {
 $dir=[IO.DirectoryInfo]$env:LOCALAPPDATA
 while ($dir) {Assert-Plain $dir.FullName; $dir=$dir.Parent}
 Assert-Plain $root
+# The offline baseline has no external plugin pool. Never clean user data on restore.
+if ($Action -ne 'restore') {
+    $dir=[IO.DirectoryInfo]$env:APPDATA
+    while ($dir) {Assert-Plain $dir.FullName; $dir=$dir.Parent}
+    $pool=$env:APPDATA
+    foreach ($part in 'Kingsoft','wps','addons','pool') {
+        $pool=Join-Path $pool $part
+        if (!(Test-Path -LiteralPath $pool)) {break}
+        Assert-Plain $pool
+        if (![IO.Directory]::Exists($pool)) {throw 'Unexpected plugin path'}
+        if ($part -eq 'pool' -and [IO.Directory]::GetFileSystemEntries($pool).Length) {
+            throw 'Unverified external WPS plugins. Restore remains available. Use a clean offline snapshot.'
+        }
+    }
+}
 if (Test-Path -LiteralPath $box) {
     foreach ($entry in Test-Tree $box) {
         if ($entry -notin $journal,$vault,"$box\state.json") {throw "Unexpected quarantine entry: $entry"}

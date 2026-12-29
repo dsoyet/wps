@@ -19,3 +19,10 @@ T01 在多次切换实验及恢复更新程序后重新核对，WpsUpdateTask �
 merge 独立派生于 original。首次 apply 返回 changes=101、removed=97、tasksDisabled=4。结果清单为 profiles/files.csv 扣除 profiles/minimal.json 的三个固定文件集合，路径和散列逐项定义。97 个文件移入本地 ZIP（17,586,835 B），备份不计入运行树。另有四个任务只禁用不删除。未修改 OS 更新或防火墙，未修改 WPS 二进制或授权。
 
 重放 Writer、表格、演示交互与 legacy.ps1。原版与组合版 tests/check.py 输出均为 12 项断言组通过，两个 checks.json SHA-256 同为 C4F0D03A58B30FDCBD4361CCCFFE6D7CE7D168DF9621712177254B045EB86BE2。页面渲染逐像素相同。正常关机，临时联网冷启动并打开原表单，审核 55 条 wps.exe 443 放行事件，无更新及云进程事件。关闭后 15 秒无安装树进程，verify 返回 trimmed、removed=97、tasksDisabled=4。未声称 wps.exe 的流量均有必要。已正常关机，后续使用 restrict=on。
+
+## M4 追加反例
+
+- N01 从 prepared 派生 names，复测合并规则对插件下载的作用。以 offlinecheck 为离线对照。首次联网时主目录未变，后续在断网重启的盘上发现动态加载及 kdcsdk.dll 自动替换。详见[联网和重启证据](../reports/acceptance.md)。保留异常盘，不将其作为父盘。
+- N02 从相同的 prepared 派生 notifytest。离线运行 ksomisc.exe 的 Advanced。实测本版六个选项卡未显示独立更新模式。Customize Features 仅有文件预览选项，Privacy Settings 的匿名统计及内容分析选项未改动。Others 提供 Multi-Component Mode。选中并等待切换结束，确认 DOCX 命令从 /prometheus /wps 变成 wps.exe 直接接收路径。截图 others.png SHA-256 为 A955220613610D548ACC362CD77C764843D2F561820063EF445648AEEBEE2205。正常关机，临时联网重启，执行 tests/online.ps1。Writer 正常打开 form.docx，5156 事件中 wps.exe 40 条、ksomisc.exe 2 条。退出后插件池 384 文件 157578788 B，包含 kdcsdk.dll 和 kversionswitchdaemon.exe。未能消除下载，另会改变文件关联，不合入。正常关机，恢复点仍为未改动的 prepared。
+
+检查本版配置文本和 Kingsoft 注册值名称，未找到可验证的插件下载总开关。kdownload.dll 有 34 个导入或延迟导入消费者，含 kshell、kprometheus 和 KUninstallUI。kpluginconfigcenter 和 kpluginrunner 在三个编辑器均有加载，配置涉及签名验证。没有证据支持移除整个加载和下载链且维持卸载、恢复及必要检查。未修改校验、机器码、系统防火墙或宿主机网络。该负面结果限制了联网场景交付。

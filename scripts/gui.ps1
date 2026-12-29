@@ -35,6 +35,20 @@ while ((Get-Date) -lt $until) {
                     [LabInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
                     [LabInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
                 }
+                double {
+                    $x,$y=$value.Split(',')
+                    [void][LabInput]::SetCursorPos([int]$x,[int]$y)
+                    Start-Sleep -Milliseconds 200
+                    foreach ($n in 1,2) {
+                        [LabInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+                        [LabInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
+                        Start-Sleep -Milliseconds 80
+                    }
+                }
+                select {
+                    if ($value -notmatch '^[a-z0-9-]+\.(docx?|xlsx?|pptx?)$') {throw 'Unexpected document'}
+                    Start-Process explorer.exe -ArgumentList "/select,$PSScriptRoot\$value"
+                }
                 open {Start-Process -FilePath $value}
                 shot {
                     $screen=[Windows.Forms.Screen]::PrimaryScreen.Bounds

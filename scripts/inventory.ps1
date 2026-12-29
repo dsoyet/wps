@@ -27,4 +27,3 @@ function Get-Tree($path) {
 $roots | ForEach-Object {Get-Tree $_} | Select-Object FullName,Length,Attributes,LastWriteTimeUtc | Export-Csv "$out\files.csv" -NoTypeInformation -Encoding UTF8
 Get-Process | Select-Object Id,Name,Path,SessionId | Export-Csv "$out\process.csv" -NoTypeInformation -Encoding UTF8
 Stop-Transcript
-

@@ -1,0 +1,224 @@
+{
+  "install": {
+    "files": 3897,
+    "bytes": 995413618,
+    "allocated": 1002430216
+  },
+  "offlineRoaming": {
+    "files": 107,
+    "bytes": 191885076,
+    "allocated": 191934872
+  },
+  "onlineRoaming": {
+    "files": 637,
+    "bytes": 358113875,
+    "allocated": 359017224
+  },
+  "offlinePool": {
+    "files": 0,
+    "bytes": 0,
+    "allocated": 0
+  },
+  "onlinePool": {
+    "files": 489,
+    "bytes": 165017082,
+    "allocated": 165839248
+  },
+  "packages": [
+    "MsoBuiltinIcon_1.1.2019.8",
+    "kbackupcenter_1.1.2019.1457",
+    "kdiagnostictool_1.1.2022.346",
+    "kdocreminder_1.1.2025.36",
+    "khyperion_1.0.2026.1",
+    "konlinedocer_xa_1.0.0.417",
+    "koperationstrategy_1.0.2026.1",
+    "kqingaccountsdk_1.1.2026.1",
+    "kqingdlg_1.1.2026.0",
+    "krpt_1.0.0.116",
+    "ksaitoolkits_1.1.2024.241",
+    "ksavepopuptip_1.0.2023.277",
+    "kscreengrabapp_1.0.2020.421",
+    "ksmartspellcheck_1.1.2025.51",
+    "kstartguide_1.1.2026.1",
+    "kwebintlupdateinvite_1.0.0.11",
+    "kwebstartup_commercialize_1.0.2025.117",
+    "officespace_1.1.2026.0",
+    "photo2pdfentry_1.1.2019.463",
+    "photo_1.1.2025.158",
+    "photoaimodel_1.1.2024.76",
+    "spellcheckset_list_1.1.2019.20",
+    "upkdcsdk_1.1.2026.4"
+  ],
+  "sameContentAsInstalled": {
+    "files": 267,
+    "bytes": 37028924,
+    "allocated": 37509016
+  },
+  "laterChanges": [
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "before": "3037C4279DA94A1C03F172675A2F874DEF3C581A68DAE3AAA3C086A62503B1D2",
+      "after": "BA28E2B46D1B2B0AE7164D4CBF2E56B5B8F3D72B872AC40795FA2C674065D99D"
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\cfgs\\repsvrsecurity.dat",
+      "before": null,
+      "after": "BAC094A1905296DA7F2D178D972D241A9FD4FD8B63FE850560998EA2D9B8FC5E"
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\cfgs\\setup.cfg",
+      "before": "7370CCF45E93EF3E9D59600E7E8786F351F75F546762C35CAFFA31D969C5E506",
+      "after": "74E3FB3AED4B37F86FB41A01241104FB7D38A595A903168A39C1CF43A0E05FAC"
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\utility\\diffbase\\office6\\addons\\kdcsdk\\kdcsdk.dll_bk",
+      "before": null,
+      "after": "3037C4279DA94A1C03F172675A2F874DEF3C581A68DAE3AAA3C086A62503B1D2"
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\utility\\installfilelist.dat",
+      "before": "05FE4D30CF46FA1CD8090313E340BB229C9B2506307E49247FE93ED0B87CEB89",
+      "after": "FCB9FDB17BA7DA2DAC09117E2B7139016D09A234FF9EF7C71696D00DA77D961E"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "wps\\addons\\pool\\win-i386\\kbackupcenter_1.1.2019.1457\\kbackupcenter.dll",
+      "bytes": "662520",
+      "version": "12,2,0,23196",
+      "sha256": "8BA72456E8918BDBF132FFAA30540F7773F47AD63737492BB4C0E90B011DF402"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\kdiagnostictool_1.1.2022.346\\kdiagnostictool.dll",
+      "bytes": "846328",
+      "version": "12,2,0,23196",
+      "sha256": "453FB56D45C8067DCE66B1FB9F4F30ADE57C20C4A8B2C83A3CDA65419FBE2614"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\kdocreminder_1.1.2025.36\\kdocreminder.dll",
+      "bytes": "504312",
+      "version": "12,2,0,23196",
+      "sha256": "676A28ED0605D7CBC3BEE361FD1F706112A62E0F17BA15038CC11B3E990CA097"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\khyperion_1.0.2026.1\\khyperion.dll",
+      "bytes": "11858424",
+      "version": "12,9,0,23224",
+      "sha256": "988A1E7D04ABA14532B72919D99438ABC032FE962AE556CC9BCC3D07F096F3DB"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\konlinedocer_xa_1.0.0.417\\konlinedocer_xa.dll",
+      "bytes": "259064",
+      "version": "12,2,0,23196",
+      "sha256": "CB8C906A6AE77D6279642F4DAC1827292EED2A5BD8E1D0B0B595CA503C3CF0CD"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\kqingaccountsdk_1.1.2026.1\\kaccountsdk.dll",
+      "bytes": "2563576",
+      "version": "12,9,0,23226",
+      "sha256": "198400CB1E8E2A654F9F4E627F6BB098E356F75B215AA93C3FF133BC1CF8F91C"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\kqingaccountsdk_1.1.2026.1\\kqingaccountsdk.dll",
+      "bytes": "3740664",
+      "version": "12,9,0,23226",
+      "sha256": "FB2918E6103CDD38CC7C302BE3E510EDDAD57C631249912231079362302550AF"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\kqingdlg_1.1.2026.0\\kqingdlg.dll",
+      "bytes": "2736632",
+      "version": "12,9,0,23198",
+      "sha256": "2188FBA114B2777EA2040800D389595E2514ED54587236C5228AC0E6D2F814AA"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\ksaitoolkits_1.1.2024.241\\ksaiengine.dll",
+      "bytes": "41976",
+      "version": "1, 0, 0",
+      "sha256": "19474C0E863F09FE31E98695526F199A348AD30875066C8AD3A53C04502DD16D"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\ksaitoolkits_1.1.2024.241\\ksailite.dll",
+      "bytes": "1678840",
+      "version": "2, 6, 0",
+      "sha256": "06F48B2E518044B18E656E4AEEB17CF340A93FB916215DC5718C1987E82B1C4A"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\ksaitoolkits_1.1.2024.241\\ksaitoolkits.dll",
+      "bytes": "599032",
+      "version": "12,2,0,23196",
+      "sha256": "BCE41E2F014083F69727C9D3F06D77DB44FD248954CE62124AA83CDEA041EC9E"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\ksaitoolkits_1.1.2024.241\\opencv_world440.dll",
+      "bytes": "6653432",
+      "version": "4.4.0",
+      "sha256": "689953C00DE238042491430C6795DC066949FEDC66394E211E70ACDB9EDEBCEC"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\ksavepopuptip_1.0.2023.277\\ksavepopuptip.dll",
+      "bytes": "361464",
+      "version": "12,2,0,23196",
+      "sha256": "8552DA9FEC594C8E09CCF03B178B034DFCB7029AEB9B93A73C50104B3E9386CF"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\kscreengrabapp_1.0.2020.421\\kscreengrabapp.dll",
+      "bytes": "56312",
+      "version": "12,2,0,23196",
+      "sha256": "42533A1312F6E2DF9058B1E9F3C194D3435E40BB8E18D63D334C8A51A0A9A1DD"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\ksmartspellcheck_1.1.2025.51\\ksmartspellcheck.dll",
+      "bytes": "1521656",
+      "version": "12,2,0,23196",
+      "sha256": "55EED34D1281B48E7E94DEC97DC89635326EA142512FD8ED4777BA370DE03659"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\kwebintlupdateinvite_1.0.0.11\\kversionswitchdaemon.exe",
+      "bytes": "429048",
+      "version": "12,9,0,23228",
+      "sha256": "B95941CBED7E5DCBFCD671FEEACE264440DBB63F8B2BCD5284371930647DD738"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\officespace_1.1.2026.0\\officespace.dll",
+      "bytes": "11951096",
+      "version": "12,9,0,23198",
+      "sha256": "8491364B7E71F36A6F6DE72E4E75C0FE9753062F48BBF341F88E80A5D0D04C3B"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\photo2pdfentry_1.1.2019.463\\photo2pdfentry.dll",
+      "bytes": "239608",
+      "version": "12,2,0,23196",
+      "sha256": "B8A5699568FEDCBB53035D01441EC48A93EA138DCFE598F613ADADC1B1615505"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\photo_1.1.2025.158\\kximagemodule.dll",
+      "bytes": "444920",
+      "version": "12,2,0,23196",
+      "sha256": "93C7BEBDD96DD1E34C12649343B083652E9890D1B34385BB6F2055BF28CAAEDB"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\photo_1.1.2025.158\\photo.dll",
+      "bytes": "13553656",
+      "version": "12,2,0,23196",
+      "sha256": "19A2ABA3FA516999935B5C381678CE1D2B276CF73E6E02B4CE1806DA251B02F1"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\photo_1.1.2025.158\\photomultiview.dll",
+      "bytes": "6257656",
+      "version": "12,2,0,23196",
+      "sha256": "9BE19209071C6005785C5E9F83646033B965D352F44906EECEABAB53323CEBB3"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\upkdcsdk_1.1.2026.4\\files\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "bytes": "1215480",
+      "version": "12,2,0,23206",
+      "sha256": "BA28E2B46D1B2B0AE7164D4CBF2E56B5B8F3D72B872AC40795FA2C674065D99D"
+    },
+    {
+      "path": "wps\\addons\\pool\\win-i386\\upkdcsdk_1.1.2026.4\\repsvr.dll",
+      "bytes": "670712",
+      "version": "12,2,0,23206",
+      "sha256": "AAEFE5DAFF4653358E57BD613CD282711F899CF9C6838A0DD1E24220BACD4D08"
+    }
+  ]
+}

@@ -33,7 +33,7 @@ try {
     Get-WinEvent -FilterHashtable @{LogName='Security';Id=5156,5157;StartTime=$t} | ForEach-Object {
         $p=$_.Properties.Value
         if ($p[1] -match '\\kingsoft\\' -or $p[5] -eq '1.1.1.1') {
-            [pscustomobject]@{time=$_.TimeCreated;event=$_.Id;exe=Split-Path $p[1] -Leaf;ip=$p[5];port=$p[6];protocol=$p[7]}
+            [pscustomobject]@{time=$_.TimeCreated;event=$_.Id;exe=Split-Path $p[1] -Leaf;localPort=$p[4];ip=$p[5];port=$p[6];protocol=$p[7]}
         }
     } | Export-Csv online.csv -Encoding UTF8 -NoTypeInformation
 } finally {

@@ -20,11 +20,19 @@ function Get-WpsProcesses {
     Get-Process | Where-Object Path -like "$bin\*"
 }
 function Send-Key($k) {[Windows.Forms.SendKeys]::SendWait($k)}
-foreach ($item in 'wps form.docx','et items.xlsx','wpp review.pptx') {
+$order=@('wps form.docx','et items.xlsx','wpp review.pptx')
+$rounds=3
+if (Test-Path cold.txt) {
+    $first=[int](Get-Content cold.txt)
+    if ($first -notin 0,1,2) {throw 'Invalid editor order'}
+    $rounds=1
+    $order=0..2 | ForEach-Object {$order[($first+$_)%3]}
+}
+foreach ($item in $order) {
     $editor,$file=$item.Split(' ')
     $test=Join-Path $PSScriptRoot "bench-$file"
     if (!(Test-Path $test)) {Copy-Item $file $test}
-    for ($trial=1;$trial -le 3;$trial++) {
+    for ($trial=1;$trial -le $rounds;$trial++) {
         "$editor trial $trial"
         $start=@(Get-WpsProcesses).Name
         $timer=[Diagnostics.Stopwatch]::StartNew()
@@ -60,6 +68,3 @@ foreach ($item in 'wps form.docx','et items.xlsx','wpp review.pptx') {
     }
 }
 Stop-Transcript
-
-
-

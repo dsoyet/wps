@@ -8,3 +8,10 @@ tasks:
     desc: Check the local WPS installer without running it
     cmds:
       - pwsh -NoProfile -File scripts/check.ps1 {{.CLI_ARGS}}
+  fixtures:
+    cmds:
+      - uv run tests/fixtures.py
+  test:
+    desc: Check collected office documents and rendered PDF pages against dist/control
+    cmds:
+      - uv run tests/check.py {{.CLI_ARGS}}

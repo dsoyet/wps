@@ -1,0 +1,22 @@
+[
+  {
+    "name": "wps",
+    "module": "kaccountsdk.dll"
+  },
+  {
+    "name": "wps",
+    "module": "kqingdlg.dll"
+  },
+  {
+    "name": "wps",
+    "module": "ksmartspellcheck.dll"
+  },
+  {
+    "name": "wps",
+    "module": "officespace.DLL"
+  },
+  {
+    "name": "wpscenter",
+    "module": "kdocreminder.dll"
+  }
+]

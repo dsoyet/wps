@@ -1,0 +1,8 @@
+{
+  "version": "12.2.0.23196",
+  "extends": "local.json",
+  "evidence": "research/oem.md",
+  "key": "HKCU:\\Software\\Kingsoft\\Office\\6.0\\plugins\\kpluginmgr",
+  "name": "forBiddenHost",
+  "value": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf"
+}

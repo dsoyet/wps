@@ -1,0 +1,98 @@
+{
+  "phase": "cycle",
+  "profile": "local.json",
+  "complete": true,
+  "before": {
+    "background": [],
+    "poolFiles": 0,
+    "poolBytes": 0,
+    "tasks": 4,
+    "disabled": 4,
+    "sha256": {
+      "kdcsdk.dll": "3037C4279DA94A1C03F172675A2F874DEF3C581A68DAE3AAA3C086A62503B1D2",
+      "setup.cfg": "7370CCF45E93EF3E9D59600E7E8786F351F75F546762C35CAFFA31D969C5E506",
+      "installfilelist.dat": "05FE4D30CF46FA1CD8090313E340BB229C9B2506307E49247FE93ED0B87CEB89"
+    },
+    "verify": {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 161,
+      "tasksDisabled": 4
+    }
+  },
+  "outbound": true,
+  "edit": {
+    "loads": [
+      "promecefpluginhost WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kqingdlg\\kqingdlg.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\ksmartspellcheck\\ksmartspellcheck.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\kaccountsdk.dll",
+      "wps WPSOFF~1\\1220~1.231\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\kaccountsdk.dll",
+      "wpscenter wps\\addons\\pool\\win-i386\\kdocreminder_1.1.2025.36\\kdocreminder.dll"
+    ],
+    "exit": {
+      "background": [
+        "wpscenter"
+      ],
+      "poolFiles": 389,
+      "poolBytes": 157654057,
+      "tasks": 4,
+      "disabled": 4,
+      "sha256": {
+        "kdcsdk.dll": "BA28E2B46D1B2B0AE7164D4CBF2E56B5B8F3D72B872AC40795FA2C674065D99D",
+        "setup.cfg": "884696B486F48EC093D0EDF373455780422F66E187D50473AF7871DD4B6709E9",
+        "installfilelist.dat": "FCB9FDB17BA7DA2DAC09117E2B7139016D09A234FF9EF7C71696D00DA77D961E"
+      },
+      "verify": "pool rejected"
+    }
+  },
+  "reopen": {
+    "loads": [
+      "promecefpluginhost WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wps wps\\addons\\pool\\win-i386\\kinsertlatex_1.1.2022.325\\kinsertlatex.dll",
+      "wps wps\\addons\\pool\\win-i386\\kqingaccountsdk_1.1.2026.1\\kaccountsdk.dll",
+      "wps wps\\addons\\pool\\win-i386\\kqingdlg_1.1.2026.0\\kqingdlg.dll",
+      "wps wps\\addons\\pool\\win-i386\\ksmartspellcheck_1.1.2025.51\\ksmartspellcheck.dll",
+      "wps wps\\addons\\pool\\win-i386\\officespace_1.1.2026.0\\officespace.DLL",
+      "wps WPSOFF~1\\1220~1.231\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\kaccountsdk.dll",
+      "wpscenter wps\\addons\\pool\\win-i386\\kdocreminder_1.1.2025.36\\kdocreminder.dll"
+    ],
+    "readBack": true,
+    "exit": {
+      "background": [
+        "wpscenter"
+      ],
+      "poolFiles": 532,
+      "poolBytes": 171946884,
+      "tasks": 4,
+      "disabled": 4,
+      "sha256": {
+        "kdcsdk.dll": "BA28E2B46D1B2B0AE7164D4CBF2E56B5B8F3D72B872AC40795FA2C674065D99D",
+        "setup.cfg": "884696B486F48EC093D0EDF373455780422F66E187D50473AF7871DD4B6709E9",
+        "installfilelist.dat": "FCB9FDB17BA7DA2DAC09117E2B7139016D09A234FF9EF7C71696D00DA77D961E"
+      },
+      "verify": "pool rejected"
+    }
+  },
+  "audit": [
+    {
+      "Name": "5156, wps.exe",
+      "Count": 79
+    },
+    {
+      "Name": "5156, powershell.exe",
+      "Count": 1
+    }
+  ]
+}

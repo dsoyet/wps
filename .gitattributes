@@ -1,3 +1,4 @@
 profiles/files.csv text eol=lf
 profiles/minimal.json -text
 profiles/local.json -text
+profiles/native.json -text

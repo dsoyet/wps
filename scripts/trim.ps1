@@ -12,9 +12,18 @@ $baseline='B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A'
 $profileHash=(Get-FileHash -LiteralPath $Profile).Hash
 $extension=$null
 $baseFile=$Profile
-if ($profileHash -eq '10C15A82D6C555EFF79004B241330291CF334CFE3A64A78C681961BDAB7AB519') {
-    $extension=Get-Content -LiteralPath $Profile -Raw -Encoding UTF8 | ConvertFrom-Json
-    $baseFile=Join-Path (Split-Path -Parent (Resolve-Path -LiteralPath $Profile)) $extension.extends
+$policy=$null
+$localHash='10C15A82D6C555EFF79004B241330291CF334CFE3A64A78C681961BDAB7AB519'
+$nativeHash='10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9'
+$parentDir=Split-Path -Parent (Resolve-Path -LiteralPath $Profile)
+if ($profileHash -eq $nativeHash) {
+    $policy=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $baseFile=Join-Path $parentDir $policy.extends
+    if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $localHash) {throw 'Unexpected local profile'}
+}
+if ($policy -or $profileHash -eq $localHash) {
+    $extension=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $baseFile=Join-Path $parentDir $extension.extends
 }
 if ((Get-FileHash -LiteralPath $baseFile).Hash -ne '06B9C00EE4E67A8A2A1B67241D7DF7C58E1E71421447CB3AA5B35D31AC4D8AAF') {throw 'Unrecognized rules'}
 $rules=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -149,6 +158,16 @@ if ($rules.tasks.Count) {
     if ($tasks.Count -ne $rules.tasks.Count) {throw 'Unexpected task set'}
 }
 $backed=Test-Path -LiteralPath $vault
+function Test-PluginPolicy {
+    if (!(Test-Path -LiteralPath (Split-Path $policy.key))) {throw 'Missing plugin settings'}
+    if (!(Test-Path -LiteralPath $policy.key)) {return $false}
+    $key=Get-Item -LiteralPath $policy.key
+    if ($key.SubKeyCount -or $key.ValueCount -ne 1 -or
+        $key.GetValueNames()[0] -cne $policy.name -or $key.GetValueKind($policy.name) -ne 'String' -or
+        $key.GetValue($policy.name) -cne $policy.value) {throw 'Unexpected plugin manager settings'}
+    return $true
+}
+if ($policy -and (Test-PluginPolicy) -and !$backed) {throw 'Existing plugin manager settings'}
 $missing=@($selected.Keys | Where-Object {!$allPresent[$_]})
 if (!$backed -and ($missing.Count -or @($tasks | Where-Object {!$_.Enabled}).Count)) {throw 'Original state or recovery archive required'}
 if ($write) {
@@ -156,7 +175,7 @@ if ($write) {
     if ($running) {throw "Close WPS normally first: $($running.Name)"}
 }
 if ($Action -eq 'plan') {
-    [pscustomobject]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing} | ConvertTo-Json -Depth 8
+    [pscustomobject]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing;policy=$policy} | ConvertTo-Json -Depth 8
     return
 }
 if (!$backed -and $Action -eq 'apply') {
@@ -211,6 +230,16 @@ if ($backed) {
                     Record $task.Name "Enabled=$restore"
                 }
             }
+            if ($policy -and (Test-PluginPolicy) -eq $restore) {
+                if ($restore) {
+                    [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKey($policy.key.Substring(6))
+                    Record $policy.key restore
+                } else {
+                    New-Item -Path $policy.key | Out-Null
+                    New-ItemProperty -LiteralPath $policy.key -Name $policy.name -Value $policy.value -PropertyType String | Out-Null
+                    Record $policy.key configure
+                }
+            }
         }
     } finally {$zip.Dispose()}
 }
@@ -226,6 +255,11 @@ $status=if ($count -eq $selected.Count -and $enabled -eq $tasks.Count) {
     if ($backed) {'restored'} else {'original'}
 } elseif (!$count -and !$enabled) {'trimmed'} else {'partial'}
 $result=[ordered]@{mode=$Action;state=$status;changes=$changes;removed=$selected.Count-$count;tasksDisabled=$tasks.Count-$enabled}
+if ($policy) {
+    $result.policyApplied=Test-PluginPolicy
+    $result.policyHash=$nativeHash
+    if ($result.policyApplied -ne ($status -eq 'trimmed')) {$status=$result.state='partial'}
+}
 if ($Inventory -and $status -ne 'partial') {
     $result.version=$version
     $result.profile=$profileHash

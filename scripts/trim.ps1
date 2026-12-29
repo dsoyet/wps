@@ -1,4 +1,4 @@
-﻿param(
+param(
  [Parameter(Mandatory)][ValidateSet('plan','apply','restore','verify')][string]$Action,
  [string]$Profile="$PSScriptRoot\..\profiles\minimal.json",
  [string]$Manifest="$PSScriptRoot\..\profiles\files.csv",
@@ -16,7 +16,13 @@ $policy=$null
 $localHash='10C15A82D6C555EFF79004B241330291CF334CFE3A64A78C681961BDAB7AB519'
 $nativeHash='10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9'
 $parentDir=Split-Path -Parent (Resolve-Path -LiteralPath $Profile)
-if ($profileHash -eq $nativeHash) {
+$deep=$null
+if ($profileHash -eq '61D247FEAD46CDB6369B76CB42F0E9FC1640D3221E01052DEE36CB2AB0B4DA34') {
+    $deep=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $baseFile=Join-Path $parentDir $deep.extends
+    if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $nativeHash) {throw 'Unexpected native profile'}
+}
+if ($deep) {
     $policy=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
     $baseFile=Join-Path $parentDir $policy.extends
     if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $localHash) {throw 'Unexpected local profile'}
@@ -28,6 +34,7 @@ if ($policy -or $profileHash -eq $localHash) {
 if ((Get-FileHash -LiteralPath $baseFile).Hash -ne '06B9C00EE4E67A8A2A1B67241D7DF7C58E1E71421447CB3AA5B35D31AC4D8AAF') {throw 'Unrecognized rules'}
 $rules=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($extension) {$rules.groups+=$extension.groups}
+if ($deep) {$rules.groups+=$deep.groups}
 if ($rules.baseline -ne $baseline -or $rules.version -ne $version -or (Get-FileHash -LiteralPath $Manifest).Hash -ne $baseline) {throw 'Unrecognized profile or manifest'}
 $root=Join-Path $env:LOCALAPPDATA Kingsoft
 $office=Join-Path $root 'WPS Office'
@@ -122,11 +129,19 @@ foreach ($group in $rules.groups) {
     }
 }
 $sha=[Security.Cryptography.SHA256]::Create()
+$tabs=@{}
+$edited=@{}
+foreach ($tab in $deep.tabs) {$tabs[$tab.path]=$tab}
+$backupPaths=@($selected.Keys)+@($tabs.Keys)
 $allPresent=@{}
 foreach ($p in Test-Tree $office) {
     $rel=$p.Substring($root.Length+1)
     if (!$all.ContainsKey($rel)) {throw "Unknown file: $rel"}
-    if ((Get-Digest ([IO.File]::OpenRead($p))) -ne $all[$rel].sha256) {throw "Unexpected contents: $rel"}
+    $digest=Get-Digest ([IO.File]::OpenRead($p))
+    if ($digest -ne $all[$rel].sha256) {
+        if (!$tabs[$rel] -or $digest -ne $tabs[$rel].sha256) {throw "Unexpected contents: $rel"}
+        $edited[$rel]=$true
+    }
     $allPresent[$rel]=$true
 }
 foreach ($rel in $all.Keys) {
@@ -158,6 +173,24 @@ if ($rules.tasks.Count) {
     if ($tasks.Count -ne $rules.tasks.Count) {throw 'Unexpected task set'}
 }
 $backed=Test-Path -LiteralPath $vault
+if ($edited.Count -and !$backed) {throw 'Unexpected ribbon settings'}
+$caches=@()
+if ($deep) {
+    $cache="$env:APPDATA\Kingsoft\office6\cache"
+    $dir=[IO.DirectoryInfo]$cache
+    while ($dir) {
+        if (Test-Path -LiteralPath $dir.FullName) {Assert-Plain $dir.FullName}
+        $dir=$dir.Parent
+    }
+    foreach ($app in 'wps','et','wpp','pdf','wpsoffice') {
+        $path="$cache\12_2_0_23196bin$($app)cache.merge"
+        if (Test-Path -LiteralPath $path) {
+            Assert-Plain $path
+            if (!$edited.Count -and $Action -in 'plan','apply') {throw 'Use a fresh installation before editor startup'}
+            $caches+=$path
+        }
+    }
+}
 function Test-PluginPolicy {
     if (!(Test-Path -LiteralPath (Split-Path $policy.key))) {throw 'Missing plugin settings'}
     if (!(Test-Path -LiteralPath $policy.key)) {return $false}
@@ -175,7 +208,7 @@ if ($write) {
     if ($running) {throw "Close WPS normally first: $($running.Name)"}
 }
 if ($Action -eq 'plan') {
-    [pscustomobject]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing;policy=$policy} | ConvertTo-Json -Depth 8
+    [pscustomobject]@{mode='dry-run';version=$version;groups=$rules.groups;tasks=@($tasks | Select-Object Name,Enabled);taskRules=$rules.tasks;missing=$missing;policy=$policy;tabs=$deep.tabs} | ConvertTo-Json -Depth 8
     return
 }
 if (!$backed -and $Action -eq 'apply') {
@@ -183,7 +216,7 @@ if (!$backed -and $Action -eq 'apply') {
     [IO.Directory]::CreateDirectory($box) | Out-Null
     $zip=[IO.Compression.ZipFile]::Open("$vault.tmp",'Create')
     try {
-        $meta=foreach ($rel in $selected.Keys) {
+        $meta=foreach ($rel in $backupPaths) {
             $f=Get-Item -LiteralPath "$root\$rel" -Force
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$f.FullName,$rel)
             [pscustomobject]@{path=$rel;attributes=[int]$f.Attributes;creation=$f.CreationTimeUtc.Ticks;modified=$f.LastWriteTimeUtc.Ticks}
@@ -195,22 +228,51 @@ if (!$backed -and $Action -eq 'apply') {
 }
 if ($backed) {
     $state=Get-Content "$box\state.json" -Raw | ConvertFrom-Json
-    if ($state.profile -ne $profileHash -or $state.files.Count -ne $selected.Count -or
-        (Compare-Object @($selected.Keys) @($state.files.path))) {throw 'Wrong quarantine state'}
+    if ($state.profile -ne $profileHash -or $state.files.Count -ne $backupPaths.Count -or
+        (Compare-Object $backupPaths @($state.files.path))) {throw 'Wrong quarantine state'}
     $zip=[IO.Compression.ZipFile]::OpenRead($vault)
     try {
-        foreach ($rel in $selected.Keys) {
-            if ((Get-Digest ($zip.GetEntry($rel).Open())) -ne $selected[$rel].sha256) {throw "Bad backup: $rel"}
+        foreach ($rel in $backupPaths) {
+            if ((Get-Digest ($zip.GetEntry($rel).Open())) -ne $all[$rel].sha256) {throw "Bad backup: $rel"}
         }
         foreach ($task in $tasks) {if ($task.Name -notin $state.tasks) {throw 'Task identity changed'}}
         if ($write) {
             $restore=$Action -eq 'restore'
+            if ($restore -and $edited.Count) {
+                foreach ($path in $caches) {
+                    $saved="$path.$([guid]::NewGuid()).bak"
+                    [IO.File]::Move($path,$saved)
+                    [pscustomobject]@{operation="preserve-cache";file=$saved} | ConvertTo-Json -Compress | Add-Content -LiteralPath $journal -Encoding UTF8
+                }
+            }
             foreach ($f in $state.files) {
                 $rel=$f.path
-                if (!$selected.ContainsKey($rel)) {throw 'Unexpected recovery entry'}
                 $target="$root\$rel"
                 $parent=[IO.DirectoryInfo][IO.Path]::GetDirectoryName($target)
                 while ($parent) {Assert-Plain $parent.FullName; $parent=$parent.Parent}
+                if ($tabs.ContainsKey($rel)) {
+                    if ($edited.ContainsKey($rel) -ne $restore) {continue}
+                    Assert-Plain $target
+                    $original=$all[$rel].sha256
+                    $modified=$tabs[$rel].sha256
+                    $expected=if ($restore) {$modified} else {$original}
+                    if ((Get-Digest ([IO.File]::OpenRead($target))) -ne $expected) {throw 'Ribbon changed'}
+                    $tmp="$target.$([guid]::NewGuid()).tmp"
+                    [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry($rel),$tmp,$false)
+                    if (!$restore) {
+                        # A single-byte mapping preserves every byte outside the two XML lines.
+                        $pattern='(?m)^[ \t]*<(?:KAlwaysShowSeparatorCommand idKey="(?:PDFWpsCopilotEntry|WpsCopilotAI)"|KRbTabProxyCommand [^\r\n]+id="CT_Copilot"[^\r\n]+?)/>\r?\n'
+                        $encoding=[Text.Encoding]::GetEncoding(28591)
+                        [IO.File]::WriteAllText($tmp,([IO.File]::ReadAllText($tmp,$encoding) -creplace $pattern,''),$encoding)
+                        if ((Get-Digest ([IO.File]::OpenRead($tmp))) -ne $modified) {throw 'Ribbon transform mismatch'}
+                    }
+                    [IO.File]::Replace($tmp,$target,"$tmp.bak")
+                    [IO.File]::Delete("$tmp.bak")
+                    [IO.File]::SetLastWriteTimeUtc($target,[datetime]::new([long]$f.modified,[DateTimeKind]::Utc))
+                    Record $rel $Action
+                    continue
+                }
+                if (!$selected.ContainsKey($rel)) {throw 'Unexpected recovery entry'}
                 if ($restore -and !$allPresent[$rel]) {
                     [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry($rel),$target,$false)
                     [IO.File]::SetCreationTimeUtc($target,[datetime]::new([long]$f.creation,[DateTimeKind]::Utc))
@@ -256,6 +318,15 @@ $status=if ($count -eq $selected.Count -and $enabled -eq $tasks.Count) {
 } elseif (!$count -and !$enabled) {'trimmed'} else {'partial'}
 $result=[ordered]@{mode=$Action;state=$status;changes=$changes;removed=$selected.Count-$count;tasksDisabled=$tasks.Count-$enabled}
 if ($policy) {
+    foreach ($rel in $tabs.Keys) {
+        $digest=Get-Digest ([IO.File]::OpenRead("$root\$rel"))
+        if ($digest -eq $tabs[$rel].sha256) {
+            $all[$rel].sha256=$digest
+            $all[$rel].bytes=[string]$tabs[$rel].bytes
+            if ($status -ne 'trimmed') {$status='partial'}
+        } elseif ($digest -ne $all[$rel].sha256 -or $status -eq 'trimmed') {$status='partial'}
+    }
+    $result.state=$status
     $result.policyApplied=Test-PluginPolicy
     $result.policyHash=$nativeHash
     if ($result.policyApplied -ne ($status -eq 'trimmed')) {$status=$result.state='partial'}

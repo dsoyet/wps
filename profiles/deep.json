@@ -1,0 +1,2140 @@
+{
+  "version": "12.2.0.23196",
+  "baseline": "B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A",
+  "extends": "native.json",
+  "evidence": "research/m9.md",
+  "tabs": [
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wpsongmani.kui",
+      "sha256": "3834AFD462DB96F0A950EA48F8ED7119423DA406E789710FAFAE8FBD33608587",
+      "bytes": 54285
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\etongmani.kui",
+      "sha256": "18B4E3D776318CEA303379AAB795C7E90C8DCA6B2882406ECBDBC695156CDDDD",
+      "bytes": 35666
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wppongmani.kui",
+      "sha256": "D4F89EE90FA5D835478D723365D3F9AD91F5FBF1D2C8CCE7ACDD9313E0FAA37D",
+      "bytes": 27886
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\pdfongmani.kui",
+      "sha256": "4CC9657B53418665E52F38D25C4316F7E0E51A74D928D6FEFFA1D80AF321B69B",
+      "bytes": 30242
+    }
+  ],
+  "groups": [
+    {
+      "id": "vulkan",
+      "reason": "Optional Vulkan backend on the lab VGA desktop",
+      "dependencies": "Retain CEF host, ANGLE and en-US",
+      "coverage": "O01 W02 E01 P01 R01 R02 I01 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\cef\\vk_swiftshader.dll",
+          "bytes": 4203512,
+          "sha256": "ED8015645BA839E11A55D215E58DE233AAF323FC508E149A015E1A546D87020D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\cef\\vk_swiftshader_icd.json",
+          "bytes": 106,
+          "sha256": "32D83FF113FEF532A9F97E0D2831F8656628AB1C99E9060F0332B1532839AFD9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\cef\\vulkan-1.dll",
+          "bytes": 766456,
+          "sha256": "69D7A7743082A73156D2BB9B30309233EBEC476ADB9AEAEE9BD3D3D325DDFDF8"
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "reason": "Campaign and document promotion plugins",
+      "dependencies": "Keep configuration center and startup UI",
+      "coverage": "O01 W02 E01 P01 R01 R02 I01 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\default\\html\\ksavepopup\\css\\app.css",
+          "bytes": 8474,
+          "sha256": "C3FF4729E4AE3B4EC456124A427BFF550F41D5F03F851A81661B963B59233BB8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\default\\html\\ksavepopup\\img\\close.svg",
+          "bytes": 216,
+          "sha256": "3C94C153044AA4668868FC49A5923059B5AEE36430702FCBB3C4D3D11508F591"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\default\\html\\ksavepopup\\img\\pro.png",
+          "bytes": 36714,
+          "sha256": "7159143A014FE5D06C9B08106DB0BEC8FD82C92E95222BE9B2CD8825CBF54E86"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\default\\html\\ksavepopup\\img\\success.svg",
+          "bytes": 738,
+          "sha256": "45B2EB27E217E3273074FFFC781EE9F8ADDD371DDEB37DA59CEE0C0B0FD5BEAB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\default\\html\\ksavepopup\\js\\app.js",
+          "bytes": 17295,
+          "sha256": "F7E0C12D44E79B7CDCD7821EF6BEE33C482D6941C3DAD48703E895C311F03260"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\default\\html\\ksavepopup\\js\\chunk-vendors.js",
+          "bytes": 308782,
+          "sha256": "C69D5041B6CFF644225109A5F33DE077BECFBC5945E750F3797476703B366152"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\default\\html\\ksavepopup\\index.html",
+          "bytes": 970,
+          "sha256": "4BB5A876BE7C5D234B23206E4C61171AE8A684487DD453752D890CE5731C665D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\default\\cmds_cfg.json",
+          "bytes": 4094,
+          "sha256": "AA7F4BBB72BB45B650BEAFFBD78CB80CF57AA4EFE023D54E272C6028E6D0ABF7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\de_DE\\koperationdocstrategy.qm",
+          "bytes": 1602,
+          "sha256": "4F1130A04A749EFFD30C8A7B779ADDD4E3772CF37F7615FEAA7F0B243F292926"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\en_US\\koperationdocstrategy.qm",
+          "bytes": 1308,
+          "sha256": "707FF86F349641BA5271EC0CA9821B7741622D59A3128F289EABEE7EE9232BE2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\es_ES\\koperationdocstrategy.qm",
+          "bytes": 1508,
+          "sha256": "D783E6BF26840B6EE08EB330B284D1268CEC259F7FDE2543026BC4D3E494DD21"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\fr_FR\\koperationdocstrategy.qm",
+          "bytes": 1566,
+          "sha256": "25F41736F689ED582AB1214FE0C298CA7036FA52781434A8CD71E9E3FCDAA157"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\id_ID\\koperationdocstrategy.qm",
+          "bytes": 1495,
+          "sha256": "BF71FFA31A7F0B9475C5A59B12576246C8CBE7238274A866710220B5899978D6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\ja_JP\\koperationdocstrategy.qm",
+          "bytes": 979,
+          "sha256": "08A1B8EB6CE64F902948FD7CD3E1F115195B702DBCE1A243F6DEFA8DD4D0C373"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\pl_PL\\koperationdocstrategy.qm",
+          "bytes": 1426,
+          "sha256": "4137015D5EF7119F671DCE72B4DD99FDC8FBEBCA9B0CED539C1B51BF15897E70"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\pt_BR\\koperationdocstrategy.qm",
+          "bytes": 1470,
+          "sha256": "535A895C05F92D657F27F537F06343D5A2BD1F8F8D74256E4C8654DB203AD406"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\pt_PT\\koperationdocstrategy.qm",
+          "bytes": 1556,
+          "sha256": "11FF06F541062CEA89CCC142FD6A8E3D1D462BF32A492B4124AC319CFC3CEDE7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\ru_RU\\koperationdocstrategy.qm",
+          "bytes": 1511,
+          "sha256": "52E6622E8EED1E5A5796432DB7FDFFDCAD40F9BC42E577E4C93F0A5044E97378"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\th_TH\\koperationdocstrategy.qm",
+          "bytes": 1321,
+          "sha256": "691AF43CACD0E8C77DA6F0D61AC5C5508D7371AE8C5411A9F28271C9910EDCFE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\tr_TR\\koperationdocstrategy.qm",
+          "bytes": 1349,
+          "sha256": "725DE4EAAD8F9BEF4B0AB8C9880EA25DBC30A9C19F706EE3694DD427DEAB7AF6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\mui\\zh_HK\\koperationdocstrategy.qm",
+          "bytes": 1035,
+          "sha256": "37A88ECF21DB11E7F32CA9B0F918B913209B0E1C3AA1ADC63C057C7576144DAA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationdocstrategy\\koperationdocstrategy.dll",
+          "bytes": 2054648,
+          "sha256": "C503C86F8ABA270803174D03F588DE9434ADB0BA33057D952356370074D1CB5B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\errorpage\\css\\app.css",
+          "bytes": 2509,
+          "sha256": "C0A102A1667C7F598F5B32037C57842D257C4C93717FB7880BDE758AE2B944C4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\errorpage\\css\\homePage.css",
+          "bytes": 803,
+          "sha256": "C744D1FBA3951F791B93BC34A0B65460A14796423B6F5E90AACC8AF046A5618F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\errorpage\\img\\error-net.svg",
+          "bytes": 2040,
+          "sha256": "20CA78F9C8C1D6D42113CF78C663808258FEAE2B1B324CA4280471083FF3697F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\errorpage\\js\\app.js",
+          "bytes": 5319,
+          "sha256": "643B00D5FBBFA19D2A67C4DA62DCF668085FFA1B80D0023B9F82D80564247ED3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\errorpage\\js\\chunk-vendors.js",
+          "bytes": 331638,
+          "sha256": "15B862F804B0667E6F364A336DE69FAED945920FAE5F1A62613C617164D95E7E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\errorpage\\js\\homePage.js",
+          "bytes": 1184,
+          "sha256": "B2EE299ED4E2EA881ED8CF99A54CC540A2EA37CB1606DCF046EA259FD644754D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\errorpage\\index.html",
+          "bytes": 1246,
+          "sha256": "424F5E40481D0C6324A1344B3E93DD6BA394E6CBB1079E5A67D3694880B05078"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kheaderupgradenotice\\static\\css\\app.css",
+          "bytes": 9050,
+          "sha256": "C2EBCC42F7465F0972705F855B6877E97F8C230A17F00E04B97F889AD327503D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kheaderupgradenotice\\static\\js\\app.js",
+          "bytes": 318404,
+          "sha256": "AC84C918A748B8DCC98F17A6636B527E181FE140AC9D622D3180BFEDB9F48B2C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kheaderupgradenotice\\static\\js\\manifest.js",
+          "bytes": 800,
+          "sha256": "77B87F2E8468B07DF6DCB7C12FE7CEDC619153BB8489B20E12FB5092136CC948"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kheaderupgradenotice\\static\\js\\vendor.js",
+          "bytes": 187046,
+          "sha256": "436A34F05577716A3F4FD939277CCA7F8DA27F604055C51E63F076A07C898A94"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kheaderupgradenotice\\index.html",
+          "bytes": 1787,
+          "sha256": "CE3977CB6ED33B7323B4F70E0AEBC9273326196E0DCF6EE3F9699A006051633C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kheaderupgradenotice\\run.ini",
+          "bytes": 171,
+          "sha256": "3AB7BB6175885FC6ACBF5EED0062B0D00C059CB4C68BD2EF90149B2C8763E658"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\css\\app.css",
+          "bytes": 4630,
+          "sha256": "496B94A903F9FB4DB5B190AE1FF84AE46A7D2957A9F2EBF9D96A9B6012A34941"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\css\\banner.css",
+          "bytes": 3664,
+          "sha256": "FAEC52D57ABD986AD3260C2B3CB15D6C4070781B6FFA14BE1B63308B9E063BCD"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\css\\dailyVotePopup.css",
+          "bytes": 4887,
+          "sha256": "F203452D6DC3C18A35573CED2064BF93A221706E15872E970CD9049867270DBD"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\css\\dailyVotePopup~rightPanel.css",
+          "bytes": 6522,
+          "sha256": "AF1C9B13F1DAA93C73C7F0C769B09B14AF6DA95CD1833877B363B4CBDDF07FFB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\css\\rightPanel.css",
+          "bytes": 1394,
+          "sha256": "1915625EAB479E1377CC992CA745C62BEE54CC1FD451823AB7D37B8BD232B04A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\css\\rightPanel~rightPanelApp.css",
+          "bytes": 2784,
+          "sha256": "2CC829DBF6951B85745CEFAB73D7F01F7E257FA46752812938C9EABFA506A9A6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon-arrow.svg",
+          "bytes": 322,
+          "sha256": "E65B224527878C0095B53D65CB07D79B7B2DDCAFE285596160367D822EC68914"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon-close-hover.svg",
+          "bytes": 742,
+          "sha256": "34BDE4A261024C7F1765684836CA58DF2928D35069B9E35913A79274B22F60E6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon-close.svg",
+          "bytes": 787,
+          "sha256": "3B315EFB51C084C848EE511DC462ECA1B28A6B1C149AA4BEFE3B98D26281DB4B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon-exlarge.svg",
+          "bytes": 543,
+          "sha256": "041B398D946ABFA5C1B4626AC65945A17970488A465B871A63EC33336F31C933"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon-flash.svg",
+          "bytes": 1003,
+          "sha256": "994B8735024B797920CC2CCA3FA6F8A5E5AA12137076101A5C35790F55FB8FD7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon-help.svg",
+          "bytes": 1509,
+          "sha256": "F9413ABA200DD8BB2195A0C1A9E05DCED5BB0763F082FA5D4D0C222434BD970F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon-pause.svg",
+          "bytes": 1264,
+          "sha256": "38F66C15981ABC02211595D8747FC9DCF37C51CAC7C17C34A513AC169A3E5636"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon-timer.svg",
+          "bytes": 737,
+          "sha256": "92631C5DD14D40251971A1E0B5F71AFE16556E04B11C1F3FF6F6BE6F00906AC6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon_btn_blue.svg",
+          "bytes": 244,
+          "sha256": "D0D680C1BB995F21B92E670BE064D58BB2305A0DB319ECDEC6814037814EA017"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon_btn_yellow.svg",
+          "bytes": 294,
+          "sha256": "D8DAC14909AA5306E9285FFDBE6BD439CAD1F239608056F39C8EE0E90D1759F4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon_future.svg",
+          "bytes": 1175,
+          "sha256": "F727B2D369BDF8C9614056BD7A0C21677F4A81F5D666017CE11ED68029265D25"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon_not_voted.svg",
+          "bytes": 1174,
+          "sha256": "72DD2251F71E3DF4C520EA69F0FBCCD5F26ACA509C0232F38B8304C943C6E293"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon_ratio_blue.svg",
+          "bytes": 148,
+          "sha256": "2C283D02B170CB94F0B34BCA4E02A2693BF96C63ADC4421998B0E239589CEABE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon_ratio_yellow.svg",
+          "bytes": 150,
+          "sha256": "FC514114AB37ACBBAA643C14FEC0C9D639ADB62D7E234BBC299D4C65E9359852"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon_today_no.svg",
+          "bytes": 1155,
+          "sha256": "6BAC9266CE19E7EB16DB8DF235AC92BE3AC615F17DF0B013C8BD976DBE7E413E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\img\\icon_voted.svg",
+          "bytes": 390,
+          "sha256": "2D37DF341B9B7F481B8EBCE822B7A896C459932245C2C2CE6F8F484DD17F849E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\app.js",
+          "bytes": 15377,
+          "sha256": "D9485174D40307526D984BD2E7FDAC40EE33D699363C7560C3A48DC2897493DA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\banner.js",
+          "bytes": 17163,
+          "sha256": "AD8EF7438CF431DCDE8290896EB71A58D2C80B9A2D0086C4AB88FC204850B667"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\banner~dailyVotePopup~rightPanel~rightPanelApp.js",
+          "bytes": 31117,
+          "sha256": "0EF55C84993BE53589CFD86CF5C9110B65EB2EF09F4359E47A389D5A4B16BA5F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\chunk-vendors.js",
+          "bytes": 344462,
+          "sha256": "E77504E4C6FC0B4C794AE2795AE183FD5037D335860E7EE1707D6B482BBA1854"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\dailyVotePopup.js",
+          "bytes": 490,
+          "sha256": "C04C3310D4F2347CE43CBF7D9A9192766B616FF10AC7EA2B5FC1439864BD8D2A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\dailyVotePopup~rightPanel.js",
+          "bytes": 13959,
+          "sha256": "FC5BC3D51D11E02BDEF4D6912321E4C743C33D2A3FA0381390C54C5E0F6B2625"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\rightPanel.js",
+          "bytes": 11655,
+          "sha256": "439A552A41800A771C743B5F2B2F316F8111373E811EE43B9E55DA643CB645DA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\rightPanelApp.js",
+          "bytes": 9678,
+          "sha256": "4257D02ED1AF2FE71C42D72008202283DBE70C2D87C27C76398EF9B4CD89D9F9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\js\\rightPanel~rightPanelApp.js",
+          "bytes": 19976,
+          "sha256": "088261D72A0BF0EE92B2647D154B3C82BE880F808C4F9A825D7A43D2332E1C65"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kstartpagebanner\\index.html",
+          "bytes": 2885,
+          "sha256": "6AC45C4FACD8F218152D231D17A5D827FB41A45A704C8B0EA74C55EB4CD9D819"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kwebuserinfomenu\\static\\css\\app.css",
+          "bytes": 6303,
+          "sha256": "EBFC59B5ED75760DD30338434DC19F6D429E37F606B08C0C61EF98A9738D0F14"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kwebuserinfomenu\\static\\js\\app.js",
+          "bytes": 45037,
+          "sha256": "6461F99EAA034BE0365244B8CCB1CFF7777E3894DEBD250603D181C80A356B56"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kwebuserinfomenu\\static\\js\\manifest.js",
+          "bytes": 800,
+          "sha256": "77B87F2E8468B07DF6DCB7C12FE7CEDC619153BB8489B20E12FB5092136CC948"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kwebuserinfomenu\\static\\js\\vendor.js",
+          "bytes": 174183,
+          "sha256": "CB1F1CA903D2C03709FF466FA2921D41B74E7BCD005924F882B153535D1BE8A8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kwebuserinfomenu\\index.html",
+          "bytes": 1712,
+          "sha256": "5F5666DFD4F7F717E265F7FC9D314583542DE5365DD78C5F075C4B92EFAE6D20"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\kwebuserinfomenu\\run.ini",
+          "bytes": 171,
+          "sha256": "3AB7BB6175885FC6ACBF5EED0062B0D00C059CB4C68BD2EF90149B2C8763E658"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\ovsbubble\\css\\app.css",
+          "bytes": 657,
+          "sha256": "106024A322661626333C8B44F411408500759D4A4C232CCBB884FA68557D7A81"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\ovsbubble\\css\\banner.css",
+          "bytes": 369,
+          "sha256": "A956A02AF9266C93ACE0AB2808EF246AD58774B07BCA8C94348FCFFBAF99F4B6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\ovsbubble\\img\\icon-close.svg",
+          "bytes": 787,
+          "sha256": "3B315EFB51C084C848EE511DC462ECA1B28A6B1C149AA4BEFE3B98D26281DB4B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\ovsbubble\\js\\app.js",
+          "bytes": 3881,
+          "sha256": "5711F331BDB311305E18B611B735A8599488441B933DF5CD0138BC9027620D76"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\ovsbubble\\js\\banner.js",
+          "bytes": 133486,
+          "sha256": "749560CFF5BC178527103DCC9F6A006B04DB3E079F7FEC10FA09D64BC451E06F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\ovsbubble\\js\\chunk-vendors.js",
+          "bytes": 268413,
+          "sha256": "4DCD3C22F3C35FC04A1F13B4A4FFEF2774DF3CDB621E1FB74A8C79F543067677"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\ovsbubble\\index.html",
+          "bytes": 1242,
+          "sha256": "04E7BBED1F9F4AC14107E117DF9B7CA196240AB7DB1CA52FC1595075667FDC06"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\css\\app.css",
+          "bytes": 1029,
+          "sha256": "A8C3BD7978E4A42EF7D926C3CAF2365847E92ABB091E7C11ED36614138C5730C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\css\\homePage.css",
+          "bytes": 580,
+          "sha256": "BA665F18D5D56CD4F1D8019A7DE6C5EAEA80536A42F94CF3446FEF497BA30069"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\css\\multiPage.css",
+          "bytes": 2462,
+          "sha256": "961AB1402D1A5746B2394B7E032C6BA9A3DB6C7BCF531DCBB5202A37A8F0E2F9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\img\\icon-close.svg",
+          "bytes": 685,
+          "sha256": "C4BCD8B8845597087720FD45EC897B059C14D7D334D6AC2E24D896FD74C39EC1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\img\\loading.gif",
+          "bytes": 117508,
+          "sha256": "82D8414B3B6CC2EEC424BB3467A0E2D5C7B29BD98051E2ADC4C86B071C2059B2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\js\\app.js",
+          "bytes": 16185,
+          "sha256": "CEDF595D2A6002ACDE2A7512C1D09DC31069A3D853711208E000685D55F18FEA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\js\\chunk-vendors.js",
+          "bytes": 335869,
+          "sha256": "240CAE849357B5643038E2B7EB9542659299747DF9017AC2467E602A2E38F911"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\js\\homePage.js",
+          "bytes": 3183,
+          "sha256": "E3876BD3C6BA9783EFC57CF65760CF36D73B4EC8DD15F913B404F274FCA76F05"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\js\\multiPage.js",
+          "bytes": 49813,
+          "sha256": "E9B2F3DBDB304398FDCA8BE2EE9B837B8DE9A1CEABD5E11A662F839DEB6761AA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\html\\popupVideo\\index.html",
+          "bytes": 1552,
+          "sha256": "152CF3A8F0186118B36B964436CFE44F4DDA5CBDBF0E6740436ACC8AF6FB4D26"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\resources\\operationdialog\\operation_dialog.json",
+          "bytes": 3858,
+          "sha256": "00E39AA9D157D91DCB1BAFEC3036D2B2B1FB786EE117F1D857BD523418E881F5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\resources\\tiancelocaldata\\meta_operation.json",
+          "bytes": 6192,
+          "sha256": "98A81725CBFB101489622949880F5894AF25B65C7B2C3BC105CCCE1FF98122E1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\resources\\titlebaruserwidget\\meta.json",
+          "bytes": 1805,
+          "sha256": "5A26618C45B3BFDE0EC1716B4A7716C585FB56898100CB217B1DA9E3855884F0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\default\\resources\\userguides\\meta.json",
+          "bytes": 2156,
+          "sha256": "30E65FDCC6D84278A47B0D6946F049BB29A0CC7D6A40BDDF1B8CB4BBA65D0BAD"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\de_DE\\koperationstrategy.qm",
+          "bytes": 19626,
+          "sha256": "EB1699952053DEE779C1C5A9B3EAC335153050BDD6EBC049DA7C47AAB296EB5F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\en_US\\koperationstrategy.qm",
+          "bytes": 11312,
+          "sha256": "B381ECAB6DFB4CF7E090AA115E2CDA6030B9FC8B16C6B0E2928A3E7258953F62"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\es_ES\\koperationstrategy.qm",
+          "bytes": 18562,
+          "sha256": "2A46E288663E82B8D1F43CA332C41673B12BAFF8E36090D5446AD44F299548A1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\fr_FR\\koperationstrategy.qm",
+          "bytes": 20510,
+          "sha256": "A0F27119BDB5D8BB515C4E81E9B133AF9D411868380BF79F1FBEFC87C2D43B4A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\id_ID\\koperationstrategy.qm",
+          "bytes": 16591,
+          "sha256": "758023A36932E213A346D907617488B41CB2F69D4A5CA09F1F27FDD779EAE495"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\ja_JP\\koperationstrategy.qm",
+          "bytes": 10093,
+          "sha256": "1AA8C8BCE83AB3580DF370D1BAECB5A948F2CE0A4843E5D08CA0F9AB48730533"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\pl_PL\\koperationstrategy.qm",
+          "bytes": 18682,
+          "sha256": "33AADEE1560C9C5866E9DB0090107E0F90688F390202A10DB7B89D8A2FE8C47E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\pt_BR\\koperationstrategy.qm",
+          "bytes": 800,
+          "sha256": "4110D4012993C358790AA6363AAFA968F1BC701711829DF36165790D2432F0D5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\pt_PT\\koperationstrategy.qm",
+          "bytes": 18566,
+          "sha256": "A8A749A38386160F8FC2FF5630407ED880CD3E7DD83E30345F93B4F1F7517A74"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\ru_RU\\koperationstrategy.qm",
+          "bytes": 19123,
+          "sha256": "B9078229C5CAA1C40C1AA832BFEF47D3713C315A549CDFE2ED583A5099CB37D4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\th_TH\\koperationstrategy.qm",
+          "bytes": 15039,
+          "sha256": "ECB2C47F78AC97AFA1BCA0111FEC1F38FCCE3E3EE18C1E61054052E0B8E114D1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\tr_TR\\koperationstrategy.qm",
+          "bytes": 15809,
+          "sha256": "A6B3C4DC535CA169B00854D3F827C97A44076F77CF32E83B946C76E30BB890BF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\mui\\zh_HK\\koperationstrategy.qm",
+          "bytes": 8221,
+          "sha256": "888AC7E325ECC6BFF1E62F18C8C668746706864165E0689A31C72FCCEB7AE2AC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\koperationstrategy\\koperationstrategy.dll",
+          "bytes": 2085368,
+          "sha256": "2F2E4BD50D60C431429262E005B3C16CA26F75C504B926CE00C6DB4F65AB9F47"
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "reason": "Sharing and upload extensions",
+      "dependencies": "OfficeSpace removed, keep qingipc and file dialogs",
+      "coverage": "O01 W02 E01 P01 R01 R02 I01 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kclouduploader\\kclouduploader.dll",
+          "bytes": 224248,
+          "sha256": "26DFA8BC2A8F1ADC38C8D9D7FDB1E4EADEC057066AF4F0857FE00D9DD3A5EE01"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\de_DE\\ksharedoc.qm",
+          "bytes": 9390,
+          "sha256": "27A25B59376D70F28952D56A9F399324F3DE451A9FC89C4BAF89B06A382A067C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\en_US\\ksharedoc.qm",
+          "bytes": 5320,
+          "sha256": "6E836D1E4058FD08F3353CA0FBD1EFA5B06245E6149AB68A2A90084FCAE5922F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\es_ES\\ksharedoc.qm",
+          "bytes": 9232,
+          "sha256": "EF65D27CAF3C0F3F643524FCED25703A444482E43393BBEE8CEAA6A5FF219E91"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\fr_FR\\ksharedoc.qm",
+          "bytes": 9728,
+          "sha256": "CEB73F63D11479DCAD220391EC9DBC9F8DE92033D77EB02AF00505A1F42547E9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\id_ID\\ksharedoc.qm",
+          "bytes": 8267,
+          "sha256": "7471700043C4684ED3A9FC0F9EB3C26780C5538E68869E2AF53521B7DC1F2A1B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\ja_JP\\ksharedoc.qm",
+          "bytes": 5123,
+          "sha256": "2F0A360A8C9B292DA9932285AC1000E860D4EAF1C42FC01A31A85EA8E1F8F9A6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\pl_PL\\ksharedoc.qm",
+          "bytes": 8908,
+          "sha256": "CD32488E897E059923787DFB804A51FEB7F4FBCD3C27E041DDB1C86C19795C82"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\pt_BR\\ksharedoc.qm",
+          "bytes": 4276,
+          "sha256": "B08371C7AB47966089141E185D8A77E06D567EDF2F7E366A2FE803AC1E7C3D93"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\pt_PT\\ksharedoc.qm",
+          "bytes": 9098,
+          "sha256": "B14AE474B601813D3D6C02C62C4C5E8EBA15DAF5ED8933D7EB105D546200A670"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\ru_RU\\ksharedoc.qm",
+          "bytes": 9383,
+          "sha256": "6AD82BB92BFCA5B4B01DFB5C4AEE5A99672EA56387306C498FB8286DEF14A5B6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\th_TH\\ksharedoc.qm",
+          "bytes": 7217,
+          "sha256": "43437C89D55B96D6B7E48AC2B21AF2EDEFC0744B8E73953C0BD27E63C7280952"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\tr_TR\\ksharedoc.qm",
+          "bytes": 8547,
+          "sha256": "607653201B1C2032811C9A7EAF511F20F4F5CC57ADE78F012C6C44D905F39451"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\mui\\zh_HK\\ksharedoc.qm",
+          "bytes": 4487,
+          "sha256": "475834A20174A58065C725A83C827E23CE0271F07A02FC83C2830E05A5C7D83E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksharedoc\\ksharedoc.dll",
+          "bytes": 997368,
+          "sha256": "29A4E74733C19E722A45F36BB3A85BE3727B190B42DA6104A37D2F6CD3231BD3"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "reason": "Generative editing and Copilot clients",
+      "dependencies": "Disable host manager and unregister ribbon proxies",
+      "coverage": "O01 W02 E01 P01 R01 R02 I01 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\de_DE\\default.qm",
+          "bytes": 2898,
+          "sha256": "66D814D12C35365F4D19589EF6ABF9E8D03B7F97AD20082651A0B308912B5A1C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\en_US\\default.qm",
+          "bytes": 2474,
+          "sha256": "2DCE8469CAC611DDB71374675DB8C856AC2BBEFF8C44AF96FEC37DDD26886189"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\es_ES\\default.qm",
+          "bytes": 2822,
+          "sha256": "B3C49247AD093A4C169FC62552713E739E902135F9E80E798E5D5D17E0064303"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\fr_FR\\default.qm",
+          "bytes": 3048,
+          "sha256": "313F0F46A7CB590E383262DFAB213B37974D79D80A86CE5DEB3D706D876A7D1C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\id_ID\\default.qm",
+          "bytes": 2497,
+          "sha256": "260085FA9E39BF791FCC4CE8AC6BF9EE1FF507A737F2C018D753557A540FDAF1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\ja_JP\\default.qm",
+          "bytes": 1605,
+          "sha256": "DA0FD71A6CFA127FA0C2A1E4C999DCCC502A47B21D4E9CBCFC49073190D3A3F7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\pl_PL\\default.qm",
+          "bytes": 2720,
+          "sha256": "4D410A5FE8DAF7038AB708D6F559C1E199F27F7C1E546090B2FF8645D1EBA139"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\pt_BR\\default.qm",
+          "bytes": 2758,
+          "sha256": "A0DC3589C9B6D221B268DAFB9E4893AB37240829F02E6B642F90C4C87EB064F2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\pt_PT\\default.qm",
+          "bytes": 2870,
+          "sha256": "2EDCC7185E85AB63CF86CF403D36D48EBC15D950AF575245FDFE67D5E7686B58"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\ru_RU\\default.qm",
+          "bytes": 2925,
+          "sha256": "82A962A9DD6554E19D1349ABAB6C754ED6124F913A673C40BD1830AF1D60F2DF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\th_TH\\default.qm",
+          "bytes": 2439,
+          "sha256": "2CE7D2B1EC2840C53DA0AE553CAA2B008DA88E37013058283C4B71565911BC08"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\tr_TR\\default.qm",
+          "bytes": 2503,
+          "sha256": "431CEE2845E91979CDEEBA815A758FF73699ACDD12CE0C64317839AA99950D3B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\zh_CN\\default.qm",
+          "bytes": 1287,
+          "sha256": "11F4284CFF2307EEA65F33536205CC6F014FA95BCEF880C9E171C40C56BD5DC5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\zh_HK\\default.qm",
+          "bytes": 1255,
+          "sha256": "12AE7556C5CF36E24ABFBADCBE91EC2E90A7D50E92208682A37975D77D190F35"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\mui\\zh_TW\\default.qm",
+          "bytes": 327,
+          "sha256": "257E81E6819F72B7A38099365E27A76FAF9B2B5081290730F4784045ECC2DF40"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaifeaturesmanager\\kaifeaturesmanager.dll",
+          "bytes": 314872,
+          "sha256": "6AD2C0254B58F95B075A6DAB351E2E5E0B057B18929AE8DE1C2711DCEA4170E5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\kuip\\kaiwpp.kuip",
+          "bytes": 11758,
+          "sha256": "FFBCFBEC05FBEE8920FAFE2D4DAB9091060229594CDC3F476136EE24B890BF07"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\kuip\\QuickHelpBar.kuip",
+          "bytes": 5796,
+          "sha256": "3846AC2DC13C7836EC6C7D80498CFFAAC6B51BF6ADBC44809BE5E7980D891E54"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\kuip\\themeoneclick.kuip",
+          "bytes": 307,
+          "sha256": "65CB5F1F023E624FDD6F360858B4D7EAEB7774D66A51A4927E769666FBC9D120"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\mui\\default\\icons.data",
+          "bytes": 1392270,
+          "sha256": "DD96B9B74596EEF563544E22059988BA9DE0F0ECFC0CDC051F5AC9E9D9747B13"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\mui\\default\\icons_svg.data",
+          "bytes": 460339,
+          "sha256": "C56F207843E61A4D64B104BF092D78DAD6263E57A2D68C5A0B63A6690641552F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\mui\\default\\icons_svg_xa.data",
+          "bytes": 3710,
+          "sha256": "364AF3A80BB61F2C4942103859DC77D6F93464246D48543813FF1A1D03777B11"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\mui\\default\\scenebeautify.data",
+          "bytes": 681,
+          "sha256": "148292218562F518BD8838B10835CC82D875C00B6B623DC808297A275720CC41"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\mui\\default\\waitingwidgets.data",
+          "bytes": 54523,
+          "sha256": "2C441E288792D1D7EA38251FA86092AF24D01AF03309F3CFBE76EA1C20C35925"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\mui\\default\\web_beautifywpp.data",
+          "bytes": 43774,
+          "sha256": "C39A9808446D9B30B1F42B102C9471C7F44A1C3AAFEB99FA70674AD5402CA842"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\mui\\en_US\\kaiwpp.qm",
+          "bytes": 21828,
+          "sha256": "5B2AE6969ACD61762BBD9C0E6B04EDF49DC45CC6F89F281D316F39F7BC9E262C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\css\\app.css",
+          "bytes": 8082,
+          "sha256": "DA26A02769748F13D1F05577906A7E538E343EDA69B35FD427A0DF04262ABD48"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\images\\img-error.png",
+          "bytes": 1141,
+          "sha256": "510F293CECAADC106198E029530D76702B6A13511452106E3A98AFC1C47E5053"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\images\\loading-24.gif",
+          "bytes": 3547,
+          "sha256": "D2554EBD9993C1226475756B888EE6B48BD85607940ECAA7D4407E965B8E1E79"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\js\\0.js",
+          "bytes": 26458,
+          "sha256": "3D3160BEA5F2BB7837AAE6A3AAF217184AD600CCB212A09B44A9F7360579330D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\js\\1.js",
+          "bytes": 1507,
+          "sha256": "9B0E2357AB2322B72FEF32A479E3CCA9C7E6F6882788F8B172AFBB9F78A5EE13"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\js\\app.js",
+          "bytes": 52431,
+          "sha256": "F2E22040E22740F852759D61C3DA16F5D73B6F660477B5D5AE3A08459FBEA543"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\js\\manifest.js",
+          "bytes": 1345,
+          "sha256": "C6F2C5E574D9CF0732ADC79384CE97614569A0BF72C73B2F3BCD26C3AA3DA2C8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\js\\vendor.js",
+          "bytes": 251403,
+          "sha256": "DF7FCFA16A650DE1003CBEBA0473787998005122C5B783692902A4C14AAE2A0C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\changetheme\\index.html",
+          "bytes": 487,
+          "sha256": "F701A3C5949B695F5A21C18A5E1598A604010D6DE51ADE31872B60038BA126C3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\img\\error-net-72.png",
+          "bytes": 1791,
+          "sha256": "3D2B5A80659755770D46BD5B5C1F81173959D3EE7ED59A8A80EE775CEB48F89B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\img\\failed.png",
+          "bytes": 1423,
+          "sha256": "DE9AA362C52B3441F3B058C5F3DA2DB2E5661B27A0D9968ECC2215666641554B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\img\\template_download_close.png",
+          "bytes": 246,
+          "sha256": "5A9CA1522A2B2D242695A1BC54D4C8DC6C467A23402075D2A148F687CC958E83"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\img\\theme_template_download_close.png",
+          "bytes": 1043,
+          "sha256": "16A8F8609355A2ECE290608C88B6275A9177A941A72BA614AD3E61D8B47DDBE6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\img\\waiting-64.gif",
+          "bytes": 5711,
+          "sha256": "B5D98D8529D9BE1DFF580E45E18B83FCCEFB0D740204E585F7149C4948B3EA73"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\img\\warn-48.png",
+          "bytes": 847,
+          "sha256": "3AFF1ADE4323084E97F9005DD3046C715554653F246D9215A520318FE1177647"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\libraries\\avalon\\avalon.min.js",
+          "bytes": 56640,
+          "sha256": "3F8B0DEE7BB7188E8368F0E05D8691337A5520DE2FCD7B3403E8480C28DFD514"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\libraries\\jquery\\jquery.min.js",
+          "bytes": 97403,
+          "sha256": "2359D383BF2D4AB65EBF7923BDF74CE40E4093F6E58251B395A64034B3C39772"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\libraries\\jqueryEasing\\jqueryEasing.min.js",
+          "bytes": 3338,
+          "sha256": "ADEE86FABC505C7F022E2D87FC57E1AA81A1538CEF8C1348B262B826C0F2731F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\libraries\\lodash\\lodash.min.js",
+          "bytes": 62890,
+          "sha256": "6271CB07569E7A58E861B144D4E8DA9E81ACD4C90A48423034FE1979BAB58499"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\error-404.html",
+          "bytes": 1185,
+          "sha256": "F6958EA6C12B185766CBE55E9A95F186D2F1770F205874577EEEC2A0C5F95EC5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\error-net.html",
+          "bytes": 8459,
+          "sha256": "207DC574DB4BBE58D75EE04C25239FF736F6779133C31D7224D72D4FD6D2DF71"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\magic_wand.html",
+          "bytes": 483,
+          "sha256": "B830D7CD7004EDAA4E6E58FEE00EF2E60858CC6344E28E2D5E590FF42E71D8B3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\template_download.html",
+          "bytes": 25901,
+          "sha256": "A5748A35ACFE0318EA8945913200E934A9BD26ACE0B4999FEDBDD95DFC15F57F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\theme_replace_template_download.html",
+          "bytes": 21505,
+          "sha256": "F8BED69EA56F33FF076342C66977C506C26676B6AFA59AEB4E958625AE4E2134"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\common\\theme_template_download.html",
+          "bytes": 29523,
+          "sha256": "1CD6D1BC3B481A874F1F2BF08BC15DF73169C0356D59909C49A929AFD9C594C4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\css\\app.css",
+          "bytes": 27047,
+          "sha256": "B2E4E4E361048FEA9936ACF3CBD38EDC651EB60A63377499994122A84B16451E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\css\\chunk-vendors.css",
+          "bytes": 56850,
+          "sha256": "93E35BB8ED8E3AF1C116F199FB4C3C3899D6C23A8A4449E194529F220B27F6C1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\css\\DialogPreview.css",
+          "bytes": 4915,
+          "sha256": "BE439954A72ACD8E95729686765CAED950427A4567947E952A85DEBCE45C3E54"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\css\\docer-npm.css",
+          "bytes": 66151,
+          "sha256": "5CB6861482FBECE4A572D164B45978236A3F87ACB7F0E75BA8AFBF3913A02B54"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\js\\app.js",
+          "bytes": 283862,
+          "sha256": "7ADE431230E5B334C4811E3423E0B649D855DF3B1F4995B6BE594A0AD94F1F38"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\js\\chunk-vendors.js",
+          "bytes": 397391,
+          "sha256": "F22B5D22013CC5919B46355518B1C76B490D4F19039E5D2A077CAA1997211CEB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\js\\DialogPreview.js",
+          "bytes": 14589,
+          "sha256": "85D8B9C522DB4F26D090550C8B3EFFF41ACD3A8556D9B8F610C53F2FA6B42CE6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\js\\docer-npm.js",
+          "bytes": 773963,
+          "sha256": "2DA97C6E9E07814316FC7961A26FC407AB2EF26DA786F9A4C3D5435CCB1B0EE7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\js\\svg-util.js",
+          "bytes": 53221,
+          "sha256": "A4BE0432A4C06EC7CEFFFF02D2ADB9E2E9E0C324E20614D122D884E32E1EEEBF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\index.html",
+          "bytes": 5439,
+          "sha256": "1DE49BE449EC9DCF444CFAD3045FCA94008D2A01418000EDABA60CA8392D8F86"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\newslide\\version",
+          "bytes": 36,
+          "sha256": "862BBE4E8F48BBCDFFF3AB791DABF00F0B328262301FBE30328C3C4DF4B2255B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\css\\change-diagram.css",
+          "bytes": 789,
+          "sha256": "39084C749A7C88FEA18BF0C325879AA6ED09C07046BF4EE006A7D2012191F8E8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\css\\chunk-vendors.css",
+          "bytes": 207016,
+          "sha256": "11719EE0FAB1D97DF57D0E096DBBE2436EB3670A04220E147350F6592FA41C0E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\css\\color.css",
+          "bytes": 176,
+          "sha256": "E2CE262F7B0C239FD6E7FA6582D7CC59FA41FBE66118FAAE522A6F9C73A31AE4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\css\\feature.css",
+          "bytes": 8256,
+          "sha256": "9B62FF06BB9FBFB146A563B0F00022FD336D63A3436F8AB1D0F763F4A968C17E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\css\\index.css",
+          "bytes": 38179,
+          "sha256": "2EBB892C4F098FDFDBD117D757A5451501DFFE45340441B704A8D599C668A9CA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\css\\pocketShape.css",
+          "bytes": 95,
+          "sha256": "4F13B715FB0B79847A76A68AEA3C1010C70D6009A6A29C6E8C657A07B9380210"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\css\\shortcut.css",
+          "bytes": 68,
+          "sha256": "BCA2C87408734670DB326173551575438F0B1A5C5F77DFA0136A5CD1FBFE20DC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\css\\wps-shortcut.css",
+          "bytes": 1952,
+          "sha256": "2EBA3A110585257D3E2B444E2A0A6EBFF4BEA82D8536C56DEA8A85438521B148"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\img\\img-loading.gif",
+          "bytes": 16688,
+          "sha256": "419DC1CFDA17D796EDDB9EC08221BA69C8BF992C40C2E74F957962500663DBF4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\img\\itemcount-b.png",
+          "bytes": 155000,
+          "sha256": "03FD0136B4875B3A77A7E906754630FF5DC481453CE394154371D1C13FA4A894"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\img\\itemcount-w.png",
+          "bytes": 54343,
+          "sha256": "9D0B312B73C8B194478FE2B2A5B34671DEF24512380B5CABDDE5F48B58EAC22E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\img\\render-loading.gif",
+          "bytes": 20966,
+          "sha256": "1A799B7B0AE1F423D0E7A6CCFD03EAB10B63F8A5204EC7B3ED7FACAB780F752D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\img\\render-loading.webp",
+          "bytes": 21240,
+          "sha256": "DEE8F576B7CFB7E76E22B26DC49F4D66DA0E044B6627DEBFC0CA7B92B8762C5D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\279.js",
+          "bytes": 55162,
+          "sha256": "11BDDE9EFDB6375A62991879C9D725E7B8941169D99C2E6D663DAEE78A92FF4F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\607.js",
+          "bytes": 55104,
+          "sha256": "AA261C259A1A8C46346D0B7B20C726ACD99860D672F3634961D04BFB2B43DAF6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\832.js",
+          "bytes": 55040,
+          "sha256": "7A3F951755B6D40F83AE9DFC30568E25B2FC5BDCA9F6D15A05A200FFF23CEFB5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\879.js",
+          "bytes": 54966,
+          "sha256": "2F4CB3E6083D603B7E345CFFA4CB11367122E210253827685BDC6C695EFC1137"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\change-diagram.js",
+          "bytes": 13337,
+          "sha256": "23D1B66DB281B65318AE039AE4A67D248A6D1D9476E4B83C0E91EEF4AB26ADA9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\chunk-vendors.js",
+          "bytes": 1812674,
+          "sha256": "88183D2C1115D2D2A725D58E84180B4F17332EE804C5D9DDECD4261BE4A63DBA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\color.js",
+          "bytes": 2777,
+          "sha256": "2A802C10307DE9D742C504E8273BB36DA20CB4F27E8BE597C14B1011F7F05A39"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\feature.js",
+          "bytes": 100468,
+          "sha256": "C77AD1543FF978E8F933F6927DAEC96B8CB744704E9F560A8F7F835CA4E877BD"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\index.js",
+          "bytes": 767569,
+          "sha256": "530369141FA08D46EBF18BBD53DB261B89ED0FA373CAF4323BB7EF3F18E63B3F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\pocketShape.js",
+          "bytes": 1582,
+          "sha256": "533FDD61B78E8FF4D1918D8E0B052C3B4CA5ADE2041A8FF40DC06CA50540CFC1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\shortcut.js",
+          "bytes": 2463,
+          "sha256": "FF2AA51A7600228C5ABA76BD31B8833F39576D7B2761B72E5F03DEA54038579E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\js\\wps-shortcut.js",
+          "bytes": 18929,
+          "sha256": "B8EB0B0989E2513DDBC61EE0F56850BBBF934E1E405A153F349E62F8916BCA1E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\index.html",
+          "bytes": 3783,
+          "sha256": "72562A553F1035242FADD78ADB7185087F426143D8517A25E5057C51D6AEAC5B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\skin.kuip",
+          "bytes": 278,
+          "sha256": "F72DD436D62065BCF0563FF6AF16973F81FDCC3292491441FDA4626145373308"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\smartdiagram\\version",
+          "bytes": 36,
+          "sha256": "FCAD1DCA7A384995AC0850FA7761B2D40FAE4FA3370E7A7F135DA915143A7126"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\res\\cfg.ini",
+          "bytes": 200,
+          "sha256": "C26E3CD9E00341E68C8ADF96C889DCEF38735C123E400CE48372E6DB03DC267C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kaiwpp\\kaiwpp.dll",
+          "bytes": 9587704,
+          "sha256": "CC7FFDA9EDB3AD88E1B8945225E338B9B0245AEAD68AE930788A537DC9BC34C9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\default\\theme\\karticlewebcloudsummary.kuip",
+          "bytes": 3117,
+          "sha256": "2CB4E0B9A14E2CC08A504A902DFA918234B72174CC0010451665D267FB2FB88A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\de_DE\\karticlewebcloudsummary.qm",
+          "bytes": 2722,
+          "sha256": "BE6A8A8990160AB195399D978078E82D4C8732E6165786C4A8C0335DDDD32EDA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\de-de\\index.js",
+          "bytes": 2257,
+          "sha256": "B63EE1FC0F67B035B290D619C44AD2506307E4988CFBC4F6C0A28D3599ACEC8A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\en-us\\index.js",
+          "bytes": 1827,
+          "sha256": "6D96256D8D7A52F360B4240007894355B4842D12EC093AB102A768669BD54F3D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\es-es\\index.js",
+          "bytes": 2086,
+          "sha256": "6F255F5160DED3C791EB10C8D920659991CCC15632036AB973A8D8CB8C7BA39C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\fr-fr\\index.js",
+          "bytes": 2146,
+          "sha256": "F7CADA1E8BF4D2DB4A9A876C127D4EE2627A53CDF019147248FAC8D5E78BBFB8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\id-id\\index.js",
+          "bytes": 1848,
+          "sha256": "B91A964455D9B75D50558E45C61CA9F20B12CED5712DAA248771C4B1C15D50FB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\ja-jp\\index.js",
+          "bytes": 2401,
+          "sha256": "EC61D4457A70AD50E531CA03CA0BE224DB6175E397D3DD60D089E0BB297C154E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\pl-br\\index.js",
+          "bytes": 1963,
+          "sha256": "5A9DBECC8D30D9BD5AECD512D3F8F606448A3DA71CAAC0FE27F5B0D8526BB371"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\pt-pt\\index.js",
+          "bytes": 2016,
+          "sha256": "5C1D0B1B449B5646B75A2FE2EB4DBC232B4E90D54D58BC5A93420B86EAA89FEF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\ru-ru\\index.js",
+          "bytes": 3110,
+          "sha256": "1D341199E71173285E9F53A0D890A72D98F565B5268708F8580DD91CF1229036"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\th-th\\index.js",
+          "bytes": 3638,
+          "sha256": "CA1A33833DDF8811DC3986F8859682D6C4F804FE81A0130D3E13FC26E28276F9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\zh-cn\\index.js",
+          "bytes": 1634,
+          "sha256": "752BD1691F087BB32B5DD038904AD79E11E041C7EB41881D9BCA1D7C01CCA877"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\wps-i18n\\zh-tw\\index.js",
+          "bytes": 1662,
+          "sha256": "87B377105815063D66006083C454740D4CC261260868761A3E4D2DC0A20E61A1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\entry.html",
+          "bytes": 712,
+          "sha256": "8E79F107E640AD796A8D560CEB91AA80DC34FE89267DF0E670A990D99573895C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\entry.js",
+          "bytes": 1196476,
+          "sha256": "C67159B8844071ACBBA3C3EA0F211C318F4C481F615B41CFB8FCE6C0C464DC6C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\dist\\run.ini",
+          "bytes": 171,
+          "sha256": "3AB7BB6175885FC6ACBF5EED0062B0D00C059CB4C68BD2EF90149B2C8763E658"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\en_US\\karticlewebcloudsummary.qm",
+          "bytes": 2198,
+          "sha256": "063EEEED08D0BEF2F9B39954E5BC83131213B5ADC802A719C2B02783111195CB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\es_ES\\karticlewebcloudsummary.qm",
+          "bytes": 2482,
+          "sha256": "38596941A27338B1E17EE71CEDCAA65C84E1AFD92811934580F76AE3E689D8C2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\fr_FR\\karticlewebcloudsummary.qm",
+          "bytes": 2596,
+          "sha256": "09F20FFE4396BB9AA75D296DD91DD715BB195269AAE9615895B6C66FACEA8CC9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\id_ID\\karticlewebcloudsummary.qm",
+          "bytes": 2259,
+          "sha256": "4D2E3C4F75780FFB2F5A508D87B05D3665D8C8C4DEBB38040557A373E83F25CC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\ja_JP\\karticlewebcloudsummary.qm",
+          "bytes": 1573,
+          "sha256": "3DAB7315C2D229F82EAD4C6298C4993C5FE21DAC80E7DE000F3FFF93F671F9DF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\pl_PL\\karticlewebcloudsummary.qm",
+          "bytes": 2322,
+          "sha256": "EFFFEEFB6616395815241713C8029ECDCBECC4335DA453591C6D532096799455"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\pt_BR\\karticlewebcloudsummary.qm",
+          "bytes": 2446,
+          "sha256": "727A283AC3BEB4EF06ABCE33F0D0490477CF6A9D6A12DF6BC9A99CBB3E765CD7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\pt_PT\\karticlewebcloudsummary.qm",
+          "bytes": 2448,
+          "sha256": "8330D7587C3F89F2A93A9F69FC0CAE5204D0661AEE483F2DD3B87E5377B9AC6A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\ru_RU\\karticlewebcloudsummary.qm",
+          "bytes": 2467,
+          "sha256": "981045F472439E8B80C681DD5B15E1FC316925E1786A040236FA7EC195729735"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\th_TH\\karticlewebcloudsummary.qm",
+          "bytes": 2017,
+          "sha256": "D6B807890A855970A709BDA6E0A1252D17E03A31C2206EF48E8A68D2CB9FFFC2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\tr_TR\\karticlewebcloudsummary.qm",
+          "bytes": 2891,
+          "sha256": "9A791903A9691340A8654FFED483D7EB1D67DCE142A466E33F8291CA8CBCFB04"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\mui\\zh_HK\\karticlewebcloudsummary.qm",
+          "bytes": 1177,
+          "sha256": "F1A570F02D57EC9C1289E2887BEDD86B3437CE2A7479B6A7AB0790757EF4F55D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\karticlewebcloudsummary.dll",
+          "bytes": 342008,
+          "sha256": "571201B39A92B14D0480289BDE6147DC8954073C040D98E9C8D0E0374E780FBB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\karticlewebcloudsummary\\runinfo.json",
+          "bytes": 642,
+          "sha256": "181661539A51BB3A6231082257EB972BEC890C05B5DBB415C747C73C650099F3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\cfgs\\cfgs_xa.data",
+          "bytes": 2908,
+          "sha256": "E305CE2200DAE450FE88310201C26A79761BE884096DA9F8F7CFC1383DFBADE4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\default\\theme\\kcopilotentry.kuip",
+          "bytes": 19512,
+          "sha256": "DAADA66E4CFF49B170D8449860B1906A2FCB0A27B4C69EE9351DCB379999B43D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\default\\icons.data",
+          "bytes": 440551,
+          "sha256": "712AED9E184939B0BF400C7D7AE41BC5B3C398D33B0E76C789A3A31F28A07C06"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\de_DE\\kcopilotentry.qm",
+          "bytes": 5778,
+          "sha256": "CCD4E70F7BC24402D421E7BEA0CE4D23F4D435E7E503876E07A7E081215F107E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\en_US\\kcopilotentry.qm",
+          "bytes": 5234,
+          "sha256": "57E61FB2ABF55D7A323E1B7FE8211D850B37F41A3E6E2D9F2843888C3F5955B5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\es_ES\\kcopilotentry.qm",
+          "bytes": 5556,
+          "sha256": "4E7EE683FE5846181B6F5FEE4EB369666EBC759C53A781C44D13AE342F979D04"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\fr_FR\\kcopilotentry.qm",
+          "bytes": 5970,
+          "sha256": "1B2AB6D9071FCFA156A10DFAEC75C251F8D1301EE8B7A02B8BE5C6507AA07F33"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\id_ID\\kcopilotentry.qm",
+          "bytes": 643,
+          "sha256": "A1A9832C566C88DFC699E8CD87C1B8EB606C3579EF6709B2D9630B9A79D18879"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\ja_JP\\kcopilotentry.qm",
+          "bytes": 3179,
+          "sha256": "9D1E384C8E8FF2E60A7BD0AA79B1474D0B49026AB70FDF4D1952C7519843C2CE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\pl_PL\\kcopilotentry.qm",
+          "bytes": 5066,
+          "sha256": "92DA2D59D7509F3F196ED5CA0EFC73666B74B39ADA8FC315DF3CFE79BFCB7514"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\pt_BR\\kcopilotentry.qm",
+          "bytes": 584,
+          "sha256": "560CD02B685623295D032E097FF95B6DCA19DE3A4538FD7C19BCF88F60EC00A4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\pt_PT\\kcopilotentry.qm",
+          "bytes": 674,
+          "sha256": "907C1326ADA8A4CA447F9234B97C1E681C0DD60DD6B27EA85BA619572BE67546"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\ru_RU\\kcopilotentry.qm",
+          "bytes": 5353,
+          "sha256": "61905DCA6D8597D446097D1D6DFA4134D4616C1A9423612249A19EDA487C5F5C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\th_TH\\kcopilotentry.qm",
+          "bytes": 605,
+          "sha256": "2EA1FC6D2A092AC490296C00BA036DFE2409B998C5A1FC4CDFE8BD6FA7DE0867"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\tr_TR\\kcopilotentry.qm",
+          "bytes": 5617,
+          "sha256": "0018E5C6831970F75CA368C279F6DC7BD2875BCDC737FF9EDB8D17A4884432E1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\zh_CN\\kcopilotentry.qm",
+          "bytes": 2605,
+          "sha256": "058355D98157B94D395FAE5F3CE7142FC2F5C2F6D946D89217424DBEA2957BD6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\zh_HK\\kcopilotentry.qm",
+          "bytes": 2615,
+          "sha256": "B4A6DE4F13431D801A4186C107320864C2299E6ACF6264159B33865E2922022F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\mui\\zh_TW\\kcopilotentry.qm",
+          "bytes": 2659,
+          "sha256": "46F0DA82B0D8160C906A3FFFDC2295AE107FE3144009CECCF1001053ED7D0DA7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentry\\kcopilotentry.dll",
+          "bytes": 496120,
+          "sha256": "A04EB95ADB9E019EA2F8C2BA8EACFB7745FCD33427601E0F3B32E4F8315891E3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentrylite\\mui\\default\\theme\\kcopilotentrylite.kuip",
+          "bytes": 16364,
+          "sha256": "2E0814A17CE0E19ED78800BB226D21989705BF5548BEBDE8DFEBDDD3E777B202"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotentrylite\\kcopilotentrylite.dll",
+          "bytes": 1036280,
+          "sha256": "82BE1BCA9148DC1C55E2CB36CC57AABFCB872C9F163BDAEE8EBD6DF80CA17C66"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotjsapi\\kcopilotjsapi.dll",
+          "bytes": 646136,
+          "sha256": "3F9CD2F1EC9A509609F354F714E053AC9002ADB5434CE33D8FFDCC4BE5CC5396"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kcopilotsdk\\kcopilotclient.dll",
+          "bytes": 409080,
+          "sha256": "3ABCAE7AAC69D1A222985C16307325B6D1C945B5A79569B5E1CEC8463E7F1847"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kjsaicommonwebapixa\\kjsaicommonwebapixa.dll",
+          "bytes": 387576,
+          "sha256": "A00FB31B51AFDCD7ACEC6520197C8782F1175F9CBB8D0B55878E6D618BFD4BDF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\de_DE\\kpdfaigcbox.qm",
+          "bytes": 1360,
+          "sha256": "BF1E9219A628006659A6631E2E127FEC840458793F42F83CCFE09CEC6C50C84B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\en_US\\kpdfaigcbox.qm",
+          "bytes": 1722,
+          "sha256": "98159E57145442F15D01B196AADEB81E633324CFF16BED6B7D2BFA4FCCE761BD"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\es_ES\\kpdfaigcbox.qm",
+          "bytes": 1284,
+          "sha256": "636DA68D4E1DAFECCC4A042B246DE133F9DD004959B89EBB2A9469DAAE0C93E8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\fr_FR\\kpdfaigcbox.qm",
+          "bytes": 1448,
+          "sha256": "4CBE01620A90ACE14AC80611F483BD2421A4BFA2982C189A558AFA79DA20200F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\id_ID\\kpdfaigcbox.qm",
+          "bytes": 1225,
+          "sha256": "1658F7C04D8AACFA96662A4A757CAFAA231FDC4E69D02B68FF9BEF8DB456AFD1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\ja_JP\\kpdfaigcbox.qm",
+          "bytes": 1211,
+          "sha256": "F4178E53B5C7C2EE4CE0304205FA7CC13DCE80649324BF38E7FD090DA367297C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\pl_PL\\kpdfaigcbox.qm",
+          "bytes": 1208,
+          "sha256": "8D00BBE07E9DF662B2F37453F57EBCF8E2BBA415763A21CE52FDA369DE0E4C66"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\pt_BR\\kpdfaigcbox.qm",
+          "bytes": 1252,
+          "sha256": "98E68346511F50E2975B9416DA86A56EA04B8E2154D20F75C372930CE7290010"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\pt_PT\\kpdfaigcbox.qm",
+          "bytes": 1268,
+          "sha256": "BFF0B3040E4D93D78AE9D4835B0DA3F067457089067633F9C3BA9C57C730DD25"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\ru_RU\\kpdfaigcbox.qm",
+          "bytes": 1349,
+          "sha256": "4DA85257A181637A67325945E6A5D32523730A6D3DE631D589EAEA6A61FED525"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\th_TH\\kpdfaigcbox.qm",
+          "bytes": 1185,
+          "sha256": "EF21B2DAD675B4258066F49B0012D939B366263BC15D137741C3E21826D9AB40"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\tr_TR\\kpdfaigcbox.qm",
+          "bytes": 1825,
+          "sha256": "3E5BC7A1ACBECC140A2A9E11945105289626EF0759C4130ACC8D3BE91015654A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\mui\\zh_HK\\kpdfaigcbox.qm",
+          "bytes": 753,
+          "sha256": "EF60B422D11FAAAA769D6016D5AE1FF1C17CED5DC4283EB148746F72F68F9E6C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfaigcbox\\kpdfaigcbox.dll",
+          "bytes": 614904,
+          "sha256": "E822993859482CA5A0E4FE620280F78478CDD291A4B43B202A47D59F1EF24E05"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfcopilot\\kpdfcopilot.dll",
+          "bytes": 1523192,
+          "sha256": "C12618CCD3E329313CA387351ACB02C0A2FCE00969718893724BF6F60931A205"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpdfcopilot\\runinfo.json",
+          "bytes": 270,
+          "sha256": "A0FDAD597E647C1EDF2FBE59175B98173C020323BC4581A43489F2EFBBAFE9F0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\de_DE\\cfgsxa.qm",
+          "bytes": 1244,
+          "sha256": "1050018A20D98A6036A7036F0CE95C28ABBB1153F1B0CC72D83E78AF4BE85F19"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\de_DE\\kpubaigcbox.qm",
+          "bytes": 3264,
+          "sha256": "276107E0EB65DA23415B1D9F17D62AAA9D2862D60C5266DDB7B31605427E8FA5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\en_US\\cfgsxa.qm",
+          "bytes": 1130,
+          "sha256": "A5B3399E3D154EE445D52D458CEB744D3A8EF8DA5EBB58CB972DA3F4449AC55F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\en_US\\kpubaigcbox.qm",
+          "bytes": 4566,
+          "sha256": "E20AAAEEC34E9E5C2B2CF216D256AEDDEB308452AED41E39F38235E8BEB8EA48"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\es_ES\\cfgsxa.qm",
+          "bytes": 1154,
+          "sha256": "BDAC6173C33D376694368FAD41F49C0477A9122E62844E5DC6239410002A2F59"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\es_ES\\kpubaigcbox.qm",
+          "bytes": 3208,
+          "sha256": "023EC45FFB293267369D590127B5FC49E6E3BC771A7B74F8151E1E505C8D54A7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\fr_FR\\cfgsxa.qm",
+          "bytes": 1244,
+          "sha256": "F9E498006194221B96FBF5881A36336DAD8D485BFD9E1EC4C7220396723B8CFE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\fr_FR\\kpubaigcbox.qm",
+          "bytes": 3116,
+          "sha256": "2AF0444B9BFEC14B063E73EEA5BD1B9A6D9890E393E19B686ABA8D97F7332268"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\id_ID\\cfgsxa.qm",
+          "bytes": 1137,
+          "sha256": "4F223135373A90BFCB8F72D4F83A8CD15F335385A3AFF0D4AF46854E74EED3D1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\id_ID\\kpubaigcbox.qm",
+          "bytes": 2941,
+          "sha256": "8C3F422572642EB83A64892941ED2391C3A4B2867722A95A2EF09CE864DFA2D8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\ja_JP\\cfgsxa.qm",
+          "bytes": 865,
+          "sha256": "3C10EF03439B06340ABDB17C8FC92B43E7F0043B0C16409CD827BCBA4CF415C5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\ja_JP\\kpubaigcbox.qm",
+          "bytes": 3909,
+          "sha256": "679350CCD7CD13F9AAE8CDEDA2617A41A4D5542288CE2EC2EB561E701C6B7D67"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\pl_PL\\cfgsxa.qm",
+          "bytes": 1196,
+          "sha256": "CFCFB44B75172D66A155B2D722630E237705B1DF04175E99F2C1B48DD7DB1DAC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\pl_PL\\kpubaigcbox.qm",
+          "bytes": 2974,
+          "sha256": "6C1D40F8A8DBCB02DDCA4EE5E5963390F2957B20343DDF2E9D5E690C848E724B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\pt_BR\\cfgsxa.qm",
+          "bytes": 1132,
+          "sha256": "098E54158CDC0A69BCECA58E1FAA97EC7AF4798FA7B7710224496B9A6EED9B36"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\pt_BR\\kpubaigcbox.qm",
+          "bytes": 3104,
+          "sha256": "211C159C2E2C85BBD0BFA024914583908219C50B412D9594276AFA59B253D199"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\pt_PT\\cfgsxa.qm",
+          "bytes": 1188,
+          "sha256": "9C71090A74DF63CC5E0766056F948B6C47ECF3219E1567D0F4B066F6983177B9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\pt_PT\\kpubaigcbox.qm",
+          "bytes": 3038,
+          "sha256": "3D2803207D95D6A4E1928B3596BD48AAE3B3D789E0BAFCB7208AF0AE768A8F76"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\ru_RU\\cfgsxa.qm",
+          "bytes": 1241,
+          "sha256": "98AB8007BF712EFE8638BAFF2BC489FDA421CB5D3D8B89DB767A082C17EA7DDB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\ru_RU\\kpubaigcbox.qm",
+          "bytes": 3133,
+          "sha256": "37D694578750481CEEE9692AAF8796B63B15BAFBC971E3EEAFD162DA49F91BF9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\th_TH\\cfgsxa.qm",
+          "bytes": 1089,
+          "sha256": "4A3C4CC292A38977685C724F3F5F3E1DF9B7334F9BE7BCC7AA4E2F7B6EF4A9D5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\th_TH\\kpubaigcbox.qm",
+          "bytes": 2871,
+          "sha256": "ECC4AE297E1A9E2EAABEE8DE9996C4C1970CEEBE950224986CD87F9683ADC2C5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\tr_TR\\cfgsxa.qm",
+          "bytes": 1097,
+          "sha256": "27ED90853669E73C9AB10AFA315A8464D555F1513C3762E1B183AA3B2E6F0103"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\tr_TR\\kpubaigcbox.qm",
+          "bytes": 8337,
+          "sha256": "EFA15E9D7C30EBCC246E15B0CA84D0128C72940F49E4DA93C7A603F9F8D858F6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\zh_HK\\cfgsxa.qm",
+          "bytes": 767,
+          "sha256": "4517B619DA285F2710BA0E7634411EED26A6D605F5308511636E8D9AD7307E30"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\mui\\zh_HK\\kpubaigcbox.qm",
+          "bytes": 2349,
+          "sha256": "82534232AD993D9BE39274B991B3EEFF1B101B11F8C4507B5A00732B503D07E9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\res\\icons.data",
+          "bytes": 401495,
+          "sha256": "2E8F9F9A16DC5ADFB9A8CAF791AB4C0E8E3A470A64D4080599A1519EB1D02792"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\resxa\\cfgsxa.data",
+          "bytes": 2311,
+          "sha256": "5C5427CF41C5E3DBA8BB0AA34F415D9D48CA8DEE9410034A986BA00234B54121"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\theme\\kpubaigcbox.kuip",
+          "bytes": 18015,
+          "sha256": "3B471C84494EE67AB61FD71A7F454DCBBD32FCDC2D43E3FCDA1672987D0D5F9B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kpubaigcbox\\kpubaigcbox.dll",
+          "bytes": 1775096,
+          "sha256": "4452EC7355D2E0AAC1DA5A05DFF8E1DF79B7057733C6FC390401ED58648CF21C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\common_data.chunk.js",
+          "bytes": 13641,
+          "sha256": "0F7854E33142084358B5E6A0267B63E20B4E9C35B8C57E7F5F72D416AED2CCD1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\full_beauty.chunk.js",
+          "bytes": 47636,
+          "sha256": "708DF8A4B45CBE8D2A96B5C234EB94C9D3885F1C0B50745C81C486CC6A8F6BE5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\index.html",
+          "bytes": 803,
+          "sha256": "3ACCD238BD2D14773F5004D3CB5A3168267BFDD5B3F0BE3FBB45873CE37FFACD"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\index.js",
+          "bytes": 878786,
+          "sha256": "6660B46C9ED9C5DF5E2815B93E855525A0558684401C8F4992955D50F8CD5997"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\loading.chunk.js",
+          "bytes": 169852,
+          "sha256": "79074247F46418EADC2B1840B7419858E5451EF8AFAA18606288F7C4A7431457"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\outline.chunk.js",
+          "bytes": 106437,
+          "sha256": "54E49D96EB7D671CC941B944EF29AF6467569C934B7B11F4EF19FD2B41E41C3E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\single_beauty.chunk.js",
+          "bytes": 40255,
+          "sha256": "12313956E7A3DD85B7527769C7CBA75F97395950F55B30E93FD374BE44AE406E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\text_generate.chunk.js",
+          "bytes": 17047,
+          "sha256": "DF291DCDA115B373E3D814C6FA24A8A1399E4FE7A7097070C68545E25CEDAC0A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\generateppt\\entry\\vendors.js",
+          "bytes": 718871,
+          "sha256": "F9A22D6CEE2542A79569311C871224F90DFBD4447AB554A4298A5D4C6BEB82C2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\kuip\\KaiWppCommands.kuip",
+          "bytes": 579,
+          "sha256": "505E2513634DD81AA3DA4AC5250F0B183338EC8B6D4DAC4A64F645EACA561C0D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\kuip\\PopupMenu.kuip",
+          "bytes": 1016,
+          "sha256": "7586882101F031ECEB994F4AF5BBDD5EBD6AA739C771856C2B16DFCE108ECB53"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\mui\\en_US\\kwppcopilot.qm",
+          "bytes": 27464,
+          "sha256": "C56C3A5ED135344CE5852E701E6BA6D9D1A661E3BEBF630E5951D04E586F766D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\res\\newlayoutres\\catgory.json",
+          "bytes": 487,
+          "sha256": "E86D9F1D9185FEE99098ADE75EE7E8BADF8D40A9F02AE0F4E9C976120603EB6D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\res\\newlayoutres\\iteminfo.json",
+          "bytes": 10991,
+          "sha256": "DE7395806C4E7F9893053D33EE86705C43EB8A5CC6C41453ACE527C5D55A62BF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\res\\newlayoutres\\itemlist.json",
+          "bytes": 2174,
+          "sha256": "59EF30073A2C40DF3CCA3DDD63146EB1812870546DB28230BB0BAE7F28324144"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\res\\newlayoutres\\layoutbase.zip",
+          "bytes": 35635,
+          "sha256": "490167D7F5C1191E7BC3533BDC9D1A4D382F612EC9537F4F5532F017822B0831"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\res\\icons.data",
+          "bytes": 263987,
+          "sha256": "3096A4E1D60110CB971E585E4B342E4ADD7C1A387BCEC0DE6B093785192A4188"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\res\\kwppcopilotcfg.data",
+          "bytes": 5612,
+          "sha256": "F71C2C1920EEE4C272F7E196F581B249F5E6B28E83DFA1A4D7DDAD7D4378C9B0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\res\\newlayout.data",
+          "bytes": 237628,
+          "sha256": "001EE2F07BC8D530EC2EA169A18AEEC026D0F3E7F7F569FFB125F2C9EBB48DEC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\resxa\\kwppcopilot_xa.data",
+          "bytes": 40725,
+          "sha256": "6C82B7B7D813540D31DF4FA62C28A75D19AD522778B062DD7821F012AC33AB87"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\theme\\kwppaigcbox.kuip",
+          "bytes": 35151,
+          "sha256": "F25F7709C6396F4D32BDC7837568CB12615F799E75554D2B39C14B878C07A762"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\theme\\kwppaigcbox_dark.kuip",
+          "bytes": 21060,
+          "sha256": "8D27282EAD8D60B4B8E42AB9D1F55A6680ECBB39C102F8DD63A9D827320943FE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\theme\\kwppaigcbox_greeny.kuip",
+          "bytes": 6585,
+          "sha256": "21BBADC316B37CD1352CE832B6476E7395D250ECDCBD029A3C2A7231BBD4153D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\theme\\kwppaigcbox_grey.kuip",
+          "bytes": 7340,
+          "sha256": "A7B58C299D368C16E026EC7F53CC154CF0E32633954BC928A511683804870BB5"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilot\\kwppcopilot.dll",
+          "bytes": 5103096,
+          "sha256": "8CCF98344D8F962E8DA79BFD857BEAB14143156E29C5CAD0044654C2BDEA10D3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\de_DE\\kwppcopilotentry.qm",
+          "bytes": 2072,
+          "sha256": "B1688519102204D1B7012AC4158E031C9CC70C7FD06202EC6D3241587662C1FC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\en_US\\kwppcopilotentry.qm",
+          "bytes": 2160,
+          "sha256": "AA860EE626B9DB7A915BE20855D0ED645A3ADDC2B660B744B652AA38F9F7BF01"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\es_ES\\kwppcopilotentry.qm",
+          "bytes": 2004,
+          "sha256": "99C8E2261ECCE495EF39D7208656944FF6D3B5A933B8D2A940CC307CD66EAD06"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\fr_FR\\kwppcopilotentry.qm",
+          "bytes": 2104,
+          "sha256": "6791EA47934DBBD522AFAA6A83EA29B554ADD10A5830A0B981FADA0B6FEEB178"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\id_ID\\kwppcopilotentry.qm",
+          "bytes": 423,
+          "sha256": "E1A7A3FC8364F0AF4327939A079CB61624F5530435F6E275613C785129511622"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\ja_JP\\kwppcopilotentry.qm",
+          "bytes": 1559,
+          "sha256": "F269B7958E361ED3DB43030796F97EA03996AC91590EFFD8E034E7098B3F821D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\pl_PL\\kwppcopilotentry.qm",
+          "bytes": 1960,
+          "sha256": "2EBE8C90D4023F2F740DC2C08B7369EA81BEEF1E12725CCA089D7ACF8C5EB038"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\pt_BR\\kwppcopilotentry.qm",
+          "bytes": 334,
+          "sha256": "984EBEEF80F6F50907AFB92E5B5AE72DF49FCE045552C118A77A8887CC98E19B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\pt_PT\\kwppcopilotentry.qm",
+          "bytes": 436,
+          "sha256": "39FEDAD7A923FDAFA7668C8B5C7924BFECBAC89010AB743EF8AC4C61F16EC74F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\ru_RU\\kwppcopilotentry.qm",
+          "bytes": 2087,
+          "sha256": "53236B00CC89A3DBF7BF26C1AF88C3E87987E1F80CA755CF0DB87BB1443D0B6E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\th_TH\\kwppcopilotentry.qm",
+          "bytes": 417,
+          "sha256": "D9D2154F39D5BCD508CA8DB15678EDB64B1586E70C48B8621E7B5A75E42384F3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\tr_TR\\kwppcopilotentry.qm",
+          "bytes": 2283,
+          "sha256": "F3D1BE04CD16D47F4C0C73E5A8853CEA0FC47EF8A323FDC18E9DFBAB08DF90CE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\mui\\zh_HK\\kwppcopilotentry.qm",
+          "bytes": 1225,
+          "sha256": "4421CF1339AF41DF4232ADEA1510BEAFC8980A0FDF63BB20137FA5BF74C81677"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\res\\icons.data",
+          "bytes": 68316,
+          "sha256": "77BD3AA916CCBFA349AFB71890DD3DBB627E229558597E1F8DDE5D58D7A6E2B8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\res\\kwppcopilotcfg.data",
+          "bytes": 5197,
+          "sha256": "18C135B00219A67152CDA09695AF50E4CF25318A941E83C785E3642813BC6654"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwppcopilotentry\\kwppcopilotentry.dll",
+          "bytes": 538104,
+          "sha256": "C7C083A10203C8F12C8876FB3899413C8F19CBFD4AB98B8999F984775A736E40"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\default\\distv2\\wps-i18n\\en-us\\index.js",
+          "bytes": 13632,
+          "sha256": "A393C0161656CA47D07B65D008F17D04D5D46916D7603035D5D830B1B8D4E640"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\default\\distv2\\index.html",
+          "bytes": 644,
+          "sha256": "E8F05A4A2CDEFDCDD30576ECEEC7BB86C9C3670D82D2797BFDEAD412B98F98F6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\default\\distv2\\index.js",
+          "bytes": 2412327,
+          "sha256": "8E22A1DA174849386A8FFCD6E2C2801B10A899D50596C7C585A939F6C4FCBE4B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\default\\distv2\\run.ini",
+          "bytes": 171,
+          "sha256": "3AB7BB6175885FC6ACBF5EED0062B0D00C059CB4C68BD2EF90149B2C8763E658"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\default\\html\\assets\\chat-waitting-3410bd9c.gif",
+          "bytes": 19558,
+          "sha256": "3410BD9C66B17EE4DD8D08599BF78703CF6929D2D692C6B5D957869B25C00EBF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\default\\html\\assets\\index-0cf762f6.css",
+          "bytes": 29774,
+          "sha256": "0CF762F6FCB77BC2AE0D7DC8297D7FF53F82FE4AF6D2DFFF328D8DDBA313213B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\default\\html\\assets\\index-f94cc499.js",
+          "bytes": 310849,
+          "sha256": "07EE4480641892CE429CD9BDA517C8CB9FBC540CE17EFA05147A5673A77AF6BF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\default\\html\\index.html",
+          "bytes": 644,
+          "sha256": "97A6A02370FB8183C0E564700549E6BD120F0E3F2CD78FB4DACC1500101BA89E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\de_DE\\kwpsaigc.qm",
+          "bytes": 1046,
+          "sha256": "58DFC23FF43FD7BE94A729683CF6143F209FA985368AD698B5DDB941FBB991B4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\en_US\\kwpsaigc.qm",
+          "bytes": 19109,
+          "sha256": "2474CA1D4D2F3A10CBBF0CF378A6D2F72EEF405EB8457FF14798DA354D73CC68"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\es_ES\\kwpsaigc.qm",
+          "bytes": 1196,
+          "sha256": "6F74085876D8CABA29EFB38673131484A3F1AEB40D7362F9F1C5B73F07146BA2"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\fr_FR\\kwpsaigc.qm",
+          "bytes": 1136,
+          "sha256": "98198837D86EB4191156F259CAFF7EE9090EEB6411F749ECF69158669B8D98EF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\id_ID\\kwpsaigc.qm",
+          "bytes": 1073,
+          "sha256": "8AE57B1EF6AC5B0C7E29EE312C622FF4A27752913F31AF1BABA4BE3710E0EBD0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\ja_JP\\kwpsaigc.qm",
+          "bytes": 12030,
+          "sha256": "174EA0FA94D915526F702567CE45802844AEC31FFF2E1D2EB1BB74157CFB3958"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\pl_PL\\kwpsaigc.qm",
+          "bytes": 1080,
+          "sha256": "79F9759987535DF1D776B7CC4F5AD84D7EFCAB97353840FB680945F28133E9F0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\pt_BR\\kwpsaigc.qm",
+          "bytes": 1178,
+          "sha256": "099FB89B7DAB00153469684E15B01B8C1275A29982462D6A41F3CA3668AFD6CF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\pt_PT\\kwpsaigc.qm",
+          "bytes": 948,
+          "sha256": "B4E66A0EB6AC39F543AEDFA8C30A5C05531DE6EFDCEA23E87FB905E7F0E11585"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\ru_RU\\kwpsaigc.qm",
+          "bytes": 1147,
+          "sha256": "2D0FC3EF4DAC57231689A700CD97DBC3F537D70F33B2A35E78694DBB135FBC8C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\th_TH\\kwpsaigc.qm",
+          "bytes": 1111,
+          "sha256": "EEEEAEBFFFF25F59D1EC221631736B86ACF684DBB91C555A2C610624C09E2A43"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\mui\\tr_TR\\kwpsaigc.qm",
+          "bytes": 26628,
+          "sha256": "684BC1150DA1FEF0A0D39AB1E58A9147196D208DCAAEB9EA7F28576B7061161D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\res\\icons.data",
+          "bytes": 155687,
+          "sha256": "56FA6D8720B7EAF251164D72BA3030E88F0E716A73F1D2921F404944ACF275E7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\theme\\kwpsaigc.kuip",
+          "bytes": 33712,
+          "sha256": "859FC960AD0F2AC84618FFF53CC2742C3007F438578C3C56CE7FA9180162E007"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\theme\\kwpsaigc_dark.kuip",
+          "bytes": 28841,
+          "sha256": "0BBBE259556318471FE07A68D91B44ADB5E33C72DD4D7A621D44EF927BA55743"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpsaigc\\kwpsaigc.dll",
+          "bytes": 3426296,
+          "sha256": "F09CDF6820196FFE2A805421C3BAA959BD6F5E29C22EB55D7C7D6DA907A52964"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpscopilot\\mui\\en_US\\kwpscopilot.qm",
+          "bytes": 15606,
+          "sha256": "3251F2B9C4952C9A31FCD182B3341E8DD553A6A515B9456ACD6CCBE1DE52CD93"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpscopilot\\theme\\kwpscopilot.kuip",
+          "bytes": 3468,
+          "sha256": "FE8E597F88EE90CA601F026EAB8B605517DBFF05A4605A108A4C00102637DA0E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpscopilot\\theme\\kwpscopilot_dark.kuip",
+          "bytes": 1991,
+          "sha256": "9B490C9FABAB986C961DDA2EF675C778668F3094FE4AFFB92D5D6813394CF47D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kwpscopilot\\kwpscopilot.dll",
+          "bytes": 3592696,
+          "sha256": "4CEB2042C78E004FAB88CE21A9FBB36B4BB99E1AA41E62E70FC1B4A99C80FA8F"
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "reason": "Optional template page and network resource plugins",
+      "dependencies": "Keep knewdocs, kstartpage and local templates",
+      "coverage": "O01 W02 E01 P01 R01 R02 I01 S01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocerresnetwork\\mui\\zh_CN\\kdocerresnetwork.qm",
+          "bytes": 1129,
+          "sha256": "FDB502FAA4B56017E8E1CA037BF2EA8E19C341A8293DD211061FC532D6C1EE44"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocerresnetwork\\kdocerresnetwork.dll",
+          "bytes": 267768,
+          "sha256": "8ED7D00BB85D5D0B7E0A5397DBA02AB83273718A7E2419C70CA66229ED159C9A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\default\\errPage.html",
+          "bytes": 15703,
+          "sha256": "FE1AC942AEB39B8FB6DA2FDFC68360345C19DDA22B0B8FC4EE48ECED8629E435"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\de_DE\\errpage.html",
+          "bytes": 15739,
+          "sha256": "6409624FD126A73779E6949A305A74C5A7C4C157144E41322F73D57E61526F05"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\de_DE\\ktemplatepage.qm",
+          "bytes": 476,
+          "sha256": "6E12F7917565B4834B71FC723C103EA8BD839DCF26DA643CD0872D2DD521043D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\en_US\\ktemplatepage.qm",
+          "bytes": 436,
+          "sha256": "8FA54A705B23F364161130ED2F506C66F7500E3856391F0E088D4819EC15F0DE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\es_ES\\errpage.html",
+          "bytes": 15724,
+          "sha256": "1FC26292FCF5486B08008C5FE12913EE089927588667338371A2E686A318CEBA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\es_ES\\ktemplatepage.qm",
+          "bytes": 462,
+          "sha256": "3FF0F17F109DF0AC8F47A44CEDF4304FC56CB8EB4A2BDF458C42B282F04EE16C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\fr_FR\\errpage.html",
+          "bytes": 15711,
+          "sha256": "BFB9655454E478F0EBDFA5FD7ADE0C512201BC6B9527F779C8FE243B1BE5AF65"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\fr_FR\\ktemplatepage.qm",
+          "bytes": 460,
+          "sha256": "541E2AE4427CEDA971FCF7A9CA571D707E71A1FA812D17CE3F0F71F8CE25AFA9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\id_ID\\errpage.html",
+          "bytes": 15697,
+          "sha256": "D78B8CA133C4097149F9AC75538C987FD14E9AE43AF970B5BCC4B49D35F2E4F3"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\id_ID\\ktemplatepage.qm",
+          "bytes": 453,
+          "sha256": "413DAE3C8BE2C0393F95320712E44958F938E1D93151D2D77F4DCC7EA662DE53"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\ja_JP\\errpage.html",
+          "bytes": 15747,
+          "sha256": "BC5647C7B1CF9AA26CDBC8986C9BE282B75666E71DC721B4B5EE00974F17FD81"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\ja_JP\\ktemplatepage.qm",
+          "bytes": 435,
+          "sha256": "E3ACAF466EC79A70F5010FFED128905720C9292A36606808710E1B197E14A59B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\pl_PL\\errpage.html",
+          "bytes": 15720,
+          "sha256": "8DE5A7CD8652305023C72277A8BCA050CA9BB4AA29083C8C38B07DC6451A9AFA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\pl_PL\\ktemplatepage.qm",
+          "bytes": 468,
+          "sha256": "5677C9C881039E490F66C9E3E58C15B5B188155EE71AB756B46073750DCAEFA9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\pt_BR\\errpage.html",
+          "bytes": 15707,
+          "sha256": "6C025107D59BD2AE9E180F49DC1C7D99855020F54D8C7349BDFDC0B449BFD3D6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\pt_BR\\ktemplatepage.qm",
+          "bytes": 460,
+          "sha256": "CBC095E571D7A4F2349CCA9D7AD9E997AA978FB22EF393C1D8CD7C259739A58D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\pt_PT\\errpage.html",
+          "bytes": 15707,
+          "sha256": "6C025107D59BD2AE9E180F49DC1C7D99855020F54D8C7349BDFDC0B449BFD3D6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\pt_PT\\ktemplatepage.qm",
+          "bytes": 460,
+          "sha256": "3BC59E39003FD2AD04A50494C3728E761D8A29B72E2E8996D254BE33EDD7E49C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\ru_RU\\errpage.html",
+          "bytes": 15790,
+          "sha256": "E3AE0D7C03B721E46130A90E72059B7154703934B819D3B9B2854F06031120E0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\ru_RU\\ktemplatepage.qm",
+          "bytes": 467,
+          "sha256": "18FA9472BFC9C792FB72639B7AF9A65BA93B01859E7F5C37C9A2345F9A97ADAC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\th_TH\\ktemplatepage.qm",
+          "bytes": 453,
+          "sha256": "597CA2DCF59B16B975925CDBAAF7FCFA887467D06774982CC3E9B790969FC8BC"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\tr_TR\\ktemplatepage.qm",
+          "bytes": 457,
+          "sha256": "99D1905A003D68C1B260D77ADC36B7F642F79F237F2A97CEE3C5176C9FEB741E"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\mui\\zh_HK\\ktemplatepage.qm",
+          "bytes": 387,
+          "sha256": "E5DC9E7458CDC6FE2A18D66F7A29F61F3F77E87A499E67B129759E3827D5E310"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ktemplatepage\\ktemplatepage.dll",
+          "bytes": 162808,
+          "sha256": "2686BE1266626C6DC2272E725A776A9C5A0A321D3B33C8C34AD868533D3D31C1"
+        }
+      ]
+    }
+  ]
+}

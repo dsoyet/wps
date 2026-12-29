@@ -26,7 +26,18 @@ while ((Get-Date) -lt $until) {
             $op,$value=$step -split ' ',2
             switch ($op) {
                 expect {
-                    if (!$title.ToString().Contains($value)) {throw "Expected foreground window: $value"}
+                    $deadline=[DateTime]::UtcNow.AddSeconds(12)
+                    while (!$title.ToString().Contains($value)) {
+                        if ([DateTime]::UtcNow -ge $deadline) {throw "Expected foreground window: $value, got '$title'"}
+                        Start-Sleep -Milliseconds 200
+                        [void]$title.Clear()
+                        [void][LabInput]::GetWindowText([LabInput]::GetForegroundWindow(),$title,512)
+                    }
+                    "matched $title" | Add-Content gui.log -Encoding UTF8
+                }
+                printed {
+                    if ($value -notin 'writer.pdf','sheet.pdf','slides.pdf') {throw 'Unexpected print target'}
+                    if (!(Test-Path $value -PathType Leaf) -or !(Get-Item $value).Length) {throw "Missing output $value"}
                 }
                 wait {Start-Sleep -Milliseconds ([int]$value)}
                 key {[Windows.Forms.SendKeys]::SendWait($value)}

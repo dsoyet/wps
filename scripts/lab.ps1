@@ -80,7 +80,7 @@ switch ($Action) {
  'get' {scp @options -P $Port "$($target):/Lab/$File" "$d/"}
  'run' {
     $code='[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ProgressPreference="SilentlyContinue"; $ErrorActionPreference="Stop"; if($env:COMPUTERNAME -ne "WPS-LAB"){throw "Wrong guest"}; Set-Location "$env:SystemDrive\Lab"; '+$Command
-    ssh @options -p $Port $target powershell.exe -NoProfile -OutputFormat Text -EncodedCommand ([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($code)))
+    ssh @options -p $Port $target powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -OutputFormat Text -EncodedCommand ([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($code)))
  }
  'stop' {
     ssh @options -p $Port $target 'if /I "%COMPUTERNAME%"=="WPS-LAB" (shutdown /s /t 0) else (exit /b 1)'

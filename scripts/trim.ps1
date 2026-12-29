@@ -21,7 +21,19 @@ $deepHash='61D247FEAD46CDB6369B76CB42F0E9FC1640D3221E01052DEE36CB2AB0B4DA34'
 $compact=$null
 $compactHash='1AD2B3DCEF5E4F0A1513716E4E397D8B6BF25E45F16DE9D5398FBAF58BB6D978'
 $minimalLocal=$null
-if ($profileHash -eq '93A6B1E0594E5EF1020F6AC775AED041AF8D67B842F235132C51E7D6B061B994') {
+$minimalHash='93A6B1E0594E5EF1020F6AC775AED041AF8D67B842F235132C51E7D6B061B994'
+$increments=@()
+if ($profileHash -eq 'E9D92237C33B6A4962414576A75732E2B9F12BFA0D8CD68B1E44626C34BD8062') {
+    $v2=Get-Content -LiteralPath $Profile -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($component in $v2.components) {
+        $file=Join-Path $parentDir $component.file
+        if ((Get-FileHash -LiteralPath $file).Hash -ne $component.sha256) {throw "Unexpected component: $file"}
+        $increments+=Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
+    }
+    $baseFile=Join-Path $parentDir $v2.extends
+    if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $minimalHash) {throw 'Unexpected minimal-local profile'}
+}
+if ($increments.Count -or $profileHash -eq $minimalHash) {
     $minimalLocal=Get-Content -LiteralPath $baseFile -Raw -Encoding UTF8 | ConvertFrom-Json
     $baseFile=Join-Path $parentDir $minimalLocal.extends
     if ((Get-FileHash -LiteralPath $baseFile).Hash -ne $compactHash) {throw 'Unexpected compact profile'}
@@ -76,6 +88,7 @@ if ($minimalLocal) {
         if ($group.id -eq 'dictionaries') {$group.dependencies='English spelling retained'}
     }
     $rules.groups+=$homeRules.groups+$appRules.groups+$minimalLocal.groups
+    foreach ($part in $increments) {$rules.groups+=$part.groups}
 }
 if ($rules.baseline -ne $baseline -or $rules.version -ne $version -or (Get-FileHash -LiteralPath $Manifest).Hash -ne $baseline) {throw 'Unrecognized profile or manifest'}
 $root=Join-Path $env:LOCALAPPDATA Kingsoft
@@ -164,6 +177,22 @@ if (Test-Path -LiteralPath $box) {
 }
 $all=@{}
 foreach ($file in Import-Csv -LiteralPath $Manifest -Encoding UTF8) {$all[$file.path]=$file}
+if ($increments.Count) {
+    # Same signed installer, localized display label in setup.cfg. This file
+    # stays in the tree and is verified on every action, never transformed.
+    $os=Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+    if ($os.CurrentBuild -eq '26300' -and $os.UBR -eq 9457 -and $os.EditionID -eq 'Enterprise' -and
+        (Get-WinSystemLocale).Name -eq 'en-US') {
+        $setup=$all["WPS Office\$version\office6\cfgs\setup.cfg"]
+        $setup.sha256='E9B005AC8661283D55083E38B97508937F74C9F7CA4FBCA05F14396D05EAC8FE'
+        $setup.bytes='783'
+        # These additional HKCU registrations were present on both Win11 installs.
+        foreach ($photo in $appRules.photos) {
+            if ($photo.ext -in 'emf','ico','wdp') {$photo.associated=$true}
+        }
+    } elseif ($os.EditionID -ne 'ServerStandard' -or $os.CurrentBuild -ne '26100' -or $os.UBR -ne 32995 -or
+              (Get-WinSystemLocale).Name -ne 'zh-CN') {throw 'Unverified operating system for minimal-local-v2'}
+}
 $selected=@{}
 foreach ($group in $rules.groups) {
     foreach ($file in $group.files) {
@@ -181,9 +210,11 @@ foreach ($tab in $compact.tabs) {$tabs[$tab.path]=$tab}
 if ($minimalLocal) {
     foreach ($tab in $homeRules.tabs) {$tabs[$tab.path]=$tab}
     foreach ($tab in $appRules.tabs) {$tabs[$tab.path]=$tab}
-    foreach ($tab in $minimalLocal.tabs) {
+    $localTabs=@($minimalLocal.tabs)
+    foreach ($part in $increments) {$localTabs+=$part.tabs}
+    foreach ($tab in $localTabs) {
         # Apply the local edits after any inherited edits, validating one final digest.
-        if ($tabs[$tab.path]) {$tab.edits=@($tabs[$tab.path].edits)+$tab.edits}
+        if ($tabs[$tab.path].edits) {$tab.edits=@($tabs[$tab.path].edits)+$tab.edits}
         $tabs[$tab.path]=$tab
     }
     foreach ($rel in $selected.Keys) {$tabs.Remove($rel)}
@@ -263,6 +294,15 @@ if ($write) {
     $running=Get-Process | Where-Object {$_.Path -like "$office\*"}
     if ($running) {throw "Close WPS normally first: $($running.Name)"}
 }
+function Test-StartupSetting {
+    $key=Get-Item -LiteralPath $common
+    $name=$v2.startup.name
+    if ($name -notin $key.GetValueNames()) {return $false}
+    if ($key.GetValueKind($name) -ne 'String' -or $key.GetValue($name) -cne $v2.startup.after) {
+        throw 'Unexpected startup collection setting'
+    }
+    return $true
+}
 function Get-CollectionValue {
     $key=Get-Item -LiteralPath $common
     $name=$minimalLocal.collection.name
@@ -280,6 +320,7 @@ function Set-CollectionValue([string]$value) {
 if ($minimalLocal) {
     $appState=Invoke-AppRules inspect
     $homeState=Invoke-HomeRules inspect
+    if ($increments.Count -and (Test-StartupSetting) -and !$backed) {throw 'Expected absent modopsend before apply'}
     $collection=Get-CollectionValue
     if (!$backed -and ($appState -ne 'original' -or $homeState -ne 'original' -or $collection -ne $minimalLocal.collection.before)) {
         throw 'Expected original local entry points and settings'
@@ -290,6 +331,7 @@ if ($Action -eq 'plan') {
     if ($minimalLocal) {
         $plan.collection=$minimalLocal.collection
         $plan.components=$minimalLocal.components
+        if ($increments.Count) {$plan.startup=$v2.startup}
         $plan.home=$homeState
         $plan.apps=$appState
     }
@@ -338,6 +380,10 @@ if ($backed) {
                 Invoke-HomeRules apply
                 Invoke-AppRules apply
                 Set-CollectionValue $minimalLocal.collection.after
+                if ($increments.Count -and !(Test-StartupSetting)) {
+                    New-ItemProperty -LiteralPath $common -Name $v2.startup.name -PropertyType String -Value $v2.startup.after | Out-Null
+                    Record "$common\modopsend" configure
+                }
             }
             if ($restore -and $edited.Count) {
                 foreach ($path in $caches) {
@@ -413,6 +459,10 @@ if ($backed) {
                 Invoke-AppRules restore
                 Invoke-HomeRules restore
                 Set-CollectionValue $minimalLocal.collection.before
+                if ($increments.Count -and (Test-StartupSetting)) {
+                    Remove-ItemProperty -LiteralPath $common -Name $v2.startup.name
+                    Record "$common\modopsend" restore
+                }
             }
         }
     } finally {$zip.Dispose()}
@@ -444,6 +494,10 @@ if ($policy) {
     if ($result.policyApplied -ne ($status -eq 'trimmed')) {$status=$result.state='partial'}
 }
 if ($minimalLocal) {
+    if ($increments.Count) {
+        $result.startupCollectionDisabled=Test-StartupSetting
+        if ($result.startupCollectionDisabled -ne ($status -eq 'trimmed')) {$status=$result.state='partial'}
+    }
     $result.home=Invoke-HomeRules inspect
     $result.apps=Invoke-AppRules inspect
     $result.disableGlobalInfoCollect=Get-CollectionValue

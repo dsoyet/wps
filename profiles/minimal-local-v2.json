@@ -1,0 +1,20 @@
+{
+  "extends": "minimal-local.json",
+  "components": [
+    {
+      "file": "m17.json",
+      "sha256": "ACF4990E8BE6C46E2B80FAC52CD60E09859E41C1EC5C3E1AFCDC4B6B47541B82"
+    },
+    {
+      "file": "m18.json",
+      "sha256": "13B28D4A1797C6708D83D8DFB835365FFCB6950CAB8D21F613E28750DD563950"
+    }
+  ],
+  "startup": {
+    "key": "HKCU:\\Software\\Kingsoft\\Office\\6.0\\Common",
+    "name": "modopsend",
+    "type": "REG_SZ",
+    "before": null,
+    "after": "false"
+  }
+}

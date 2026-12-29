@@ -11,6 +11,11 @@ public class LabInput {
  [DllImport("user32.dll")] public static extern int GetWindowText(System.IntPtr hwnd,System.Text.StringBuilder text,int count);
 }
 "@
+# Keep one writer open so Windows PowerShell readers can tail the log
+# without racing Add-Content for an exclusive handle on each GUI step.
+$log=[IO.StreamWriter]::new("$PSScriptRoot\gui.log",$true,[Text.Encoding]::UTF8)
+$log.AutoFlush=$true
+try {
 $until=(Get-Date).AddMinutes(30)
 while ((Get-Date) -lt $until) {
     if (!(Test-Path steps.json)) {Start-Sleep -Milliseconds 200; continue}
@@ -22,7 +27,7 @@ while ((Get-Date) -lt $until) {
             $i++
             $title=New-Object Text.StringBuilder 512
             [void][LabInput]::GetWindowText([LabInput]::GetForegroundWindow(),$title,512)
-            "$(Get-Date -Format o) $($request.id) $i $title $step" | Add-Content gui.log -Encoding UTF8
+            $log.WriteLine("$(Get-Date -Format o) $($request.id) $i $title $step")
             $op,$value=$step -split ' ',2
             switch ($op) {
                 expect {
@@ -33,7 +38,7 @@ while ((Get-Date) -lt $until) {
                         [void]$title.Clear()
                         [void][LabInput]::GetWindowText([LabInput]::GetForegroundWindow(),$title,512)
                     }
-                    "matched $title" | Add-Content gui.log -Encoding UTF8
+                    $log.WriteLine("matched $title")
                 }
                 printed {
                     if ($value -notin 'writer.pdf','sheet.pdf','slides.pdf') {throw 'Unexpected print target'}
@@ -78,6 +83,7 @@ while ((Get-Date) -lt $until) {
             }
             Start-Sleep -Milliseconds 350
         }
-        "$($request.id) done" | Add-Content gui.log -Encoding UTF8
-    } catch {"$($request.id) $i $_" | Add-Content gui.log -Encoding UTF8}
+        $log.WriteLine("$($request.id) done")
+    } catch {$log.WriteLine("$($request.id) $i $_")}
 }
+} finally {$log.Dispose()}

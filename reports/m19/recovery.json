@@ -1,0 +1,54 @@
+[
+  {
+    "mode": "verify",
+    "state": "trimmed",
+    "changes": 0,
+    "removed": 1868,
+    "tasksDisabled": 4,
+    "policyApplied": true,
+    "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+    "startupCollectionDisabled": true,
+    "home": "trimmed",
+    "apps": "trimmed",
+    "disableGlobalInfoCollect": "1"
+  },
+  {
+    "mode": "restore",
+    "state": "restored",
+    "changes": 2128,
+    "removed": 0,
+    "tasksDisabled": 0,
+    "policyApplied": false,
+    "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+    "startupCollectionDisabled": false,
+    "home": "original",
+    "apps": "original",
+    "disableGlobalInfoCollect": "0"
+  },
+  {
+    "mode": "restore",
+    "state": "restored",
+    "changes": 0,
+    "removed": 0,
+    "tasksDisabled": 0,
+    "policyApplied": false,
+    "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+    "startupCollectionDisabled": false,
+    "home": "original",
+    "apps": "original",
+    "disableGlobalInfoCollect": "0"
+  },
+  {
+    "mode": "verify",
+    "state": "restored",
+    "changes": 0,
+    "removed": 0,
+    "tasksDisabled": 0,
+    "policyApplied": false,
+    "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+    "startupCollectionDisabled": false,
+    "home": "original",
+    "apps": "original",
+    "disableGlobalInfoCollect": "0"
+  }
+]

@@ -1,0 +1,288 @@
+{
+  "Win11": {
+    "verify": {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1868,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "startupCollectionDisabled": true,
+      "home": "trimmed",
+      "apps": "trimmed",
+      "disableGlobalInfoCollect": "1",
+      "version": "12.2.0.23196",
+      "profile": "E9D92237C33B6A4962414576A75732E2B9F12BFA0D8CD68B1E44626C34BD8062"
+    },
+    "changes": [
+      2128,
+      0
+    ],
+    "files": 2126,
+    "bytes": 492724243,
+    "checks": {
+      "W02": {
+        "status": "PASS",
+        "evidence": [
+          "入库单 Item list第二页 ApprovalSigned by: 验收 Sample 23196",
+          "724f8108e2eb783b572b224f715521a764f614cf5ac4773ea5b8344415b7f196"
+        ]
+      },
+      "E01": {
+        "status": "PASS",
+        "evidence": "FF77BBEE"
+      },
+      "E02": {
+        "status": "PASS",
+        "evidence": [
+          "A2:C4",
+          "B3:B4",
+          63
+        ]
+      },
+      "P01-pptx": {
+        "status": "PASS",
+        "evidence": [
+          "Local review 测试 23196",
+          "汇总 Total"
+        ]
+      },
+      "W01": {
+        "status": "PASS",
+        "evidence": "legacy.log"
+      },
+      "W03": {
+        "status": "PASS",
+        "evidence": "legacy.log"
+      },
+      "E03": {
+        "status": "PASS",
+        "evidence": "legacy.log"
+      },
+      "P01": {
+        "status": "PASS",
+        "evidence": "legacy.log"
+      },
+      "R01-writer": {
+        "status": "PASS",
+        "evidence": [
+          [
+            [
+              595,
+              842
+            ],
+            "Inventory 23196\nLocal review\n入库单Item list\nName\nCount\n蓝色\n17",
+            "5417a83572a47678668fa07b59ff615a55427cc08c4dc95ef8aaf4af33dd92a3"
+          ],
+          [
+            [
+              595,
+              842
+            ],
+            "Inventory 23196\nLocal review\n第二页Approval\nSigned by: 验收Sample 23196",
+            "9decb73cbadded7270e846d2cc1233b5928095e2643fa4da63e860035f74477c"
+          ]
+        ]
+      },
+      "R01-sheet": {
+        "status": "PASS",
+        "evidence": [
+          [
+            [
+              595,
+              842
+            ],
+            "库存 Stock\nItem\nCount\nCost\nBlue\n5\n35\nRed\n4\n28",
+            "916f9cc575c65b672dc1b7ce102d9a8e25606d5d29ee5ccafe43e3b3b73e17da"
+          ]
+        ]
+      },
+      "R01-slides": {
+        "status": "PASS",
+        "evidence": [
+          [
+            [
+              842,
+              595
+            ],
+            "Local review 测试 23196",
+            "9de4394976f2cd96d40ba5d0aee0cf4f94bd19789acd302bdac366996a5af3d7"
+          ],
+          [
+            [
+              842,
+              595
+            ],
+            "汇总 Total",
+            "11f0c071426777cf932f6499b2533f3696a92cd4461c36fa05b0f3e157e7ee22"
+          ]
+        ]
+      },
+      "R02": {
+        "status": "PASS",
+        "evidence": [
+          [
+            [
+              595,
+              842
+            ],
+            "Inventory 23196\nLocal review\n入库单Item list\nName\nCount\n蓝色\n17",
+            "a31369c83faea0b18dc1a712692e176b5289cbeece42aef904d7a7dfaf5dd7e0"
+          ],
+          [
+            [
+              595,
+              842
+            ],
+            "Inventory 23196\nLocal review\n第二页Approval\nSigned by: 验收Sample 23196",
+            "f968622dec4d384777d9f55b2ce2fdbd048b8a0da0f11588f8ef1570aef8b0ff"
+          ]
+        ]
+      }
+    }
+  },
+  "Server": {
+    "verify": {
+      "mode": "verify",
+      "state": "trimmed",
+      "changes": 0,
+      "removed": 1868,
+      "tasksDisabled": 4,
+      "policyApplied": true,
+      "policyHash": "10CAB91B569F7DB003A634B1B07AA2CEB3FE5DA6E8C4ABD8CF7A2D36F8C376D9",
+      "startupCollectionDisabled": true,
+      "home": "trimmed",
+      "apps": "trimmed",
+      "disableGlobalInfoCollect": "1",
+      "version": "12.2.0.23196",
+      "profile": "E9D92237C33B6A4962414576A75732E2B9F12BFA0D8CD68B1E44626C34BD8062"
+    },
+    "changes": [
+      2095,
+      0
+    ],
+    "files": 2126,
+    "bytes": 492724242,
+    "checks": {
+      "W02": {
+        "status": "PASS",
+        "evidence": [
+          "入库单 Item list第二页 ApprovalSigned by: 验收 Sample 23196",
+          "724f8108e2eb783b572b224f715521a764f614cf5ac4773ea5b8344415b7f196"
+        ]
+      },
+      "E01": {
+        "status": "PASS",
+        "evidence": "FF77BBEE"
+      },
+      "E02": {
+        "status": "PASS",
+        "evidence": [
+          "A2:C4",
+          "B3:B4",
+          63
+        ]
+      },
+      "P01-pptx": {
+        "status": "PASS",
+        "evidence": [
+          "Local review 测试 23196",
+          "汇总 Total"
+        ]
+      },
+      "W01": {
+        "status": "PASS",
+        "evidence": "legacy.log"
+      },
+      "W03": {
+        "status": "PASS",
+        "evidence": "legacy.log"
+      },
+      "E03": {
+        "status": "PASS",
+        "evidence": "legacy.log"
+      },
+      "P01": {
+        "status": "PASS",
+        "evidence": "legacy.log"
+      },
+      "R01-writer": {
+        "status": "PASS",
+        "evidence": [
+          [
+            [
+              595,
+              842
+            ],
+            "Inventory 23196\nLocal review\n入库单Item list\nName\nCount\n蓝色\n17",
+            "bdb322ed977a0853760ad799651f3753bf0e01317a4c0274b641ab18894e2d0b"
+          ],
+          [
+            [
+              595,
+              842
+            ],
+            "Inventory 23196\nLocal review\n第二页Approval\nSigned by: 验收Sample 23196",
+            "c545f297cc311f783999a3dffaccef80b875bbca8ee240b56ccc1c5a9bb29f48"
+          ]
+        ]
+      },
+      "R01-sheet": {
+        "status": "PASS",
+        "evidence": [
+          [
+            [
+              595,
+              842
+            ],
+            "库存 Stock\nItem\nCount\nCost\nBlue\n5\n35\nRed\n4\n28",
+            "916f9cc575c65b672dc1b7ce102d9a8e25606d5d29ee5ccafe43e3b3b73e17da"
+          ]
+        ]
+      },
+      "R01-slides": {
+        "status": "PASS",
+        "evidence": [
+          [
+            [
+              842,
+              595
+            ],
+            "Local review 测试 23196",
+            "9de4394976f2cd96d40ba5d0aee0cf4f94bd19789acd302bdac366996a5af3d7"
+          ],
+          [
+            [
+              842,
+              595
+            ],
+            "汇总 Total",
+            "11f0c071426777cf932f6499b2533f3696a92cd4461c36fa05b0f3e157e7ee22"
+          ]
+        ]
+      },
+      "R02": {
+        "status": "PASS",
+        "evidence": [
+          [
+            [
+              595,
+              842
+            ],
+            "Inventory 23196\nLocal review\n入库单Item list\nName\nCount\n蓝色\n17",
+            "263e8f77b11c62b1503fa638de967132b1ec3c165e7bc4b617460a6b3801e5b9"
+          ],
+          [
+            [
+              595,
+              842
+            ],
+            "Inventory 23196\nLocal review\n第二页Approval\nSigned by: 验收Sample 23196",
+            "eb41737c2d69e09215b57a8d00f48b97d066ec4131cd641dabbb750099a5d3e5"
+          ]
+        ]
+      }
+    }
+  }
+}

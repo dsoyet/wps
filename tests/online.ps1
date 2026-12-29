@@ -45,8 +45,24 @@ function Get-State {
 }
 function Send-Key($keys) {
     $title=New-Object Text.StringBuilder 512
-    [void][Foreground]::GetWindowText([Foreground]::GetForegroundWindow(),$title,512)
-    if ($title.ToString() -notlike '*cycle.docx*') {throw "Unexpected window: $title"}
+    # Shell activation can leave the document behind the desktop on Win11.
+    # Never send input until both the document and owning process match.
+    $deadline=[DateTime]::UtcNow.AddSeconds(30)
+    do {
+        [void]$title.Clear()
+        $window=[Foreground]::GetForegroundWindow()
+        [void][Foreground]::GetWindowText($window,$title,512)
+        if ($title.ToString() -like '*cycle.docx*') {
+            $owner=0
+            [void][Foreground]::GetWindowThreadProcessId($window,[ref]$owner)
+            $bin="$env:LOCALAPPDATA\Kingsoft\WPS Office\12.2.0.23196\office6\wps.exe"
+            if ((Get-Process -Id $owner).Path -ne $bin) {throw 'Unexpected Writer process'}
+            if ([Foreground]::GetForegroundWindow() -eq $window) {break}
+        }
+        if ([DateTime]::UtcNow -ge $deadline) {throw "Unexpected window: $title"}
+        [void](New-Object -ComObject WScript.Shell).AppActivate('cycle.docx - WPS Office')
+        Start-Sleep -Milliseconds 500
+    } while ($true)
     [Windows.Forms.SendKeys]::SendWait($keys)
     Start-Sleep -Milliseconds 400
 }
@@ -92,11 +108,12 @@ try {
         Add-Type @"
 using System.Runtime.InteropServices;
 public class Foreground {
+ [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(System.IntPtr hwnd, out int owner);
  [DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
  [DllImport("user32.dll")] public static extern int GetWindowText(System.IntPtr hwnd,System.Text.StringBuilder text,int count);
 }
 "@
-        $profileFile=if (Test-Path minimal-local.json) {'minimal-local.json'} elseif (Test-Path compact.json) {'compact.json'} elseif (Test-Path deep.json) {'deep.json'} elseif (Test-Path local.json) {'local.json'} else {'minimal.json'}
+        $profileFile=if (Test-Path minimal-local-v2.json) {'minimal-local-v2.json'} elseif (Test-Path minimal-local.json) {'minimal-local.json'} elseif (Test-Path compact.json) {'compact.json'} elseif (Test-Path deep.json) {'deep.json'} elseif (Test-Path local.json) {'local.json'} else {'minimal.json'}
         $report=[ordered]@{phase=$phase;profile=$profileFile;complete=$false}
         $report.before=Get-State
         if ($Offline) {

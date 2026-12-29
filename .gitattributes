@@ -9,3 +9,4 @@ profiles/apps.json -text
 profiles/minimal-local.json -text
 profiles/m17.json -text whitespace=cr-at-eol
 profiles/m18.json -text
+profiles/minimal-local-v2.json -text

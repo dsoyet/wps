@@ -1,0 +1,403 @@
+{
+  "hashes": {
+    "inventory18.json": "67734BB404DF70EE351130A003F13F3F7FDE1F5E1C18A98BA0EBDB1CE0BA3DE5",
+    "openpre18.png": "ACA25832581E4F03E98E205B3E55A2CCC5808245D0E562BDD33F55DD903D338F",
+    "postopen18.png": "50BD1C3F67870E467366A5B5158040918A3438F32EEC96FEB0804D868ACA7FF1",
+    "postsave18.png": "76E6E7ABD786B316AF80AC51ADBE60D2EFC9E42B003D38AA49A78A6913F60193",
+    "sheet18.png": "820EF08136CB2965CA721B9E3D377DEFCE2C4EF89E67B4F4D68C92420369791C",
+    "ppt18.png": "7F2EB15AFA2E11FA5C6C63A62F67032B90F3AB2306A88A2B5D7A2E9AAFC2C51C",
+    "legacy.log": "B7C6E453FAFE0781EB540C4F3CE875FAEE30ED6B2351A4701C7355E86D64B728",
+    "layout.log": "6270E2E33D1836189E7455A4ECC2F84B7A1E9974EEEB9E6D9A140231790B2C71"
+  },
+  "post18": {
+    "legacy": [
+      "W01 reopened",
+      "W03 reopened",
+      "KWPS success",
+      "E03 reopened",
+      "KET success",
+      "P01 reopened",
+      "KWPP success"
+    ],
+    "layout": [
+      "18 pt, two pages",
+      "Chart with one series",
+      "Spreadsheet picture reopened"
+    ]
+  },
+  "xml": [
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\et\\ongmani\\ProxyCommands.kuip",
+      "m16Sha256": "FF2C058F0384EC77D30437F865F176BCA597AEC1BDA3653289FA8C31F0EB1C56",
+      "m16Bytes": 40058,
+      "m18Sha256": "B78C45BDA3942981948E7E771029D8AB1D638795FAA0A1A5EFE5833C3E651E97",
+      "m18Bytes": 39472
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\ongmani\\CT_Design.kuip",
+      "m16Sha256": "D743922F288F95A2322A890CD59ABB25512B9D0C1B771372BD75B1C047DC44BA",
+      "m16Bytes": 13215,
+      "m18Sha256": "185E1C7C6610AB4F1ED7DC3B5DE4A7DD2FD9C6A501F89A502C0CE62013E42B1A",
+      "m18Bytes": 12659
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\ongmani\\ProxyCommands.kuip",
+      "m16Sha256": "124C062FCE74F64E0E69858687C13597825EA08A7BF0C2C422892AE8161C616E",
+      "m16Bytes": 64491,
+      "m18Sha256": "4C360C27A2BD6F59BFC0B89E6877A525C977D0CF276605FDA6ACAB6FE46AFA90",
+      "m18Bytes": 62397
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\PopupMenu.kuip",
+      "m16Sha256": "B32D2FE0B5B370F88604659AA159EB193038ACF35A71030CFAC6966946918520",
+      "m16Bytes": 269629,
+      "m18Sha256": "21555ABBBD26938F681FEB84A828B66EE5E4DD7FEF40237C1473769A29E0D1CD",
+      "m18Bytes": 267026
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\ongmani\\ProxyCommands.kuip",
+      "m16Sha256": "797897214E6915D3386FA1ED8102EAFFA49DB407113632CEA893E948A43F1204",
+      "m16Bytes": 61931,
+      "m18Sha256": "1F125DA83551483C1AB1959A94B230B6D88C284ABCBBCBF5238D265C102F757D",
+      "m18Bytes": 61345
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\etcommon.kuip",
+      "m16Sha256": "D89104953958956A69D9E0CBB63E3F97E25DD4E22C5AEA9E91B6BAF233C49C9A",
+      "m16Bytes": 155185,
+      "m18Sha256": "97DC064E7AA19AA1B1D96F5CE8328E9CA51865EADAE4BEC3455877820C9F7394",
+      "m18Bytes": 153782
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wppcommon.kuip",
+      "m16Sha256": "FDB2BEF70ADA346E2D8DF6CDFB3DE4053D154E00F3669F6A3E6CA3FD5532CAF4",
+      "m16Bytes": 158606,
+      "m18Sha256": "E1257C5B75407E8CF5806370ABB1E2B2E4E516049C5763DFFCC538610DD7A8E0",
+      "m18Bytes": 157199
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wppentries.kuip",
+      "m16Sha256": "C52C99B63E567CC7E4A052BED1D3953B0359B8FBF16C3D0E29F9159D47A90C27",
+      "m16Bytes": 273848,
+      "m18Sha256": "FF2CF3396777FA343E1A54AE680D762BCEA97FA2825086C30E76B7FD67B9C556",
+      "m18Bytes": 273747
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wpscommon.kuip",
+      "m16Sha256": "0EAC755D5E8890A3B69489FECE4ACBD850B22C87C53B2E31E1D4939FD0CBA242",
+      "m16Bytes": 165350,
+      "m18Sha256": "F44AC960118750AC4055E2C18D280A35AE7F9C3D4066A0DB7C46CCAC5BEE67E9",
+      "m18Bytes": 163951
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\setupplugincfg\\setupplugin.plg",
+      "m16Sha256": "4EF7846307D5CF378675E47717C5DBA42D408A55E820491EAC643BDD2E9F64AF",
+      "m16Bytes": 3494,
+      "m18Sha256": "70FD615AD122A9CEE38F8803A22721796F6E324A0D3239D974C30F7791EDD0FC",
+      "m18Bytes": 3095
+    }
+  ],
+  "modopsend": {
+    "scope": "HKCU/Software/Kingsoft/Office/6.0/Common",
+    "before": null,
+    "after": "false",
+    "type": "REG_SZ",
+    "registryQueryValue": [
+      {
+        "pid": 6212,
+        "opcode": 16,
+        "status": "0x80000005"
+      },
+      {
+        "pid": 6212,
+        "opcode": 16,
+        "status": "0x0"
+      }
+    ]
+  },
+  "dns": {
+    "calls18Reopen": {
+      "pid": 968,
+      "queryThread": 7064,
+      "domain": "dyn.kingsoftstore.com",
+      "dnsQPC": "1103125939",
+      "dnsFrames": [
+        "knetwork.dll+0x15c44",
+        "knetwork.dll+0x15ec2",
+        "knetwork.dll+0x156ff",
+        "libcurl.dll+0xed34",
+        "libcurl.dll+0x25bd"
+      ],
+      "threadCreation": [
+        {
+          "child": 7064,
+          "parent": 2116,
+          "qpc": "1103118675",
+          "selectedFrames": [
+            "libcurl.dll+0x11387",
+            "libcurl.dll+0x2153",
+            "libcurl.dll+0x210dc",
+            "libcurl.dll+0x21795",
+            "libcurl.dll+0x53840",
+            "libcurl.dll+0x5090b",
+            "libcurl.dll+0x3625a",
+            "libcurl.dll+0x3514d",
+            "libcurl.dll+0x15568",
+            "libcurl.dll+0x1504d",
+            "kso.dll+0xaabcf",
+            "kso.dll+0xac5da",
+            "kso.dll+0xabc17",
+            "kso.dll+0xabe63",
+            "kso.dll+0xabeb6",
+            "kbase.dll+0x9078"
+          ]
+        },
+        {
+          "child": 2116,
+          "parent": 664,
+          "qpc": "1102977889",
+          "selectedFrames": [
+            "kbase.dll+0x29a33",
+            "kbase.dll+0x2aebf",
+            "kbase.dll+0xef1c",
+            "kbase.dll+0x10630",
+            "kbase.dll+0x11a5b",
+            "kso.dll+0xad636",
+            "kso.dll+0xa696b",
+            "kso.dll+0xaf455",
+            "kshell.dll+0x5ae3e7",
+            "kshell.dll+0x5bacd4",
+            "wpsmain.dll+0x1d4a13",
+            "kshell.dll+0x5b467d",
+            "wpsmain.dll+0x1d2a6e",
+            "Qt5WidgetsKso.dll+0x13694",
+            "Qt5WidgetsKso.dll+0x12625",
+            "ksolite.dll+0x3f178",
+            "kprometheus.dll+0x6935d",
+            "kshell.dll+0x16263f",
+            "kshell.dll+0x4ddb88",
+            "wpsmain.dll+0xd2e79",
+            "Qt5CoreKso.dll+0x176db5",
+            "Qt5CoreKso.dll+0x178aef",
+            "Qt5CoreKso.dll+0x1b7fdf",
+            "Qt5CoreKso.dll+0x1b6d8f",
+            "Qt5CoreKso.dll+0x173aea",
+            "Qt5CoreKso.dll+0x175fa4",
+            "Qt5WidgetsKso.dll+0xf357",
+            "wps.exe+0x5067c",
+            "wps.exe+0x4c384",
+            "wps.exe+0x49039",
+            "wps.exe+0x5d7e7",
+            "wps.exe+0x9d68d"
+          ]
+        }
+      ]
+    },
+    "single18Outer": {
+      "pid": 7184,
+      "queryThread": 7432,
+      "domain": "cloud.wpscdn.com",
+      "dnsQPC": "305455858",
+      "dnsFrames": [
+        "libcurl.dll+0xed34",
+        "libcurl.dll+0x25bd"
+      ],
+      "threadCreation": [
+        {
+          "child": 7432,
+          "parent": 7500,
+          "qpc": "305444602",
+          "selectedFrames": [
+            "libcurl.dll+0x11387",
+            "libcurl.dll+0x2153",
+            "libcurl.dll+0x210dc",
+            "libcurl.dll+0x21795",
+            "libcurl.dll+0x53840",
+            "libcurl.dll+0x5090b",
+            "libcurl.dll+0x3625a",
+            "libcurl.dll+0x3514d",
+            "kdownload.dll+0xa67a",
+            "kdownload.dll+0xb346",
+            "Qt5CoreKso.dll+0x290d4"
+          ]
+        },
+        {
+          "child": 7500,
+          "parent": 7916,
+          "qpc": "304448462",
+          "selectedFrames": [
+            "Qt5CoreKso.dll+0x28d63",
+            "kdownload.dll+0xb654",
+            "kdownload.dll+0xb217",
+            "ksolite.dll+0x2902c4",
+            "ksolite.dll+0x28fb50",
+            "ksolite.dll+0x28fa2a",
+            "ksolite.dll+0x2876df",
+            "ksolite.dll+0x288507",
+            "ksolite.dll+0x2883f1",
+            "ksolite.dll+0x1f15ce",
+            "ksolite.dll+0x1efff4",
+            "ksolite.dll+0x1f1d05",
+            "ksolite.dll+0x1ed067",
+            "ksolite.dll+0x1ecba5",
+            "ksolite.dll+0x1abff8",
+            "ksolite.dll+0x1ab6f9",
+            "ksolite.dll+0x19ccc6",
+            "ksolite.dll+0x19ef09",
+            "ksolite.dll+0x19f1bb",
+            "ksolite.dll+0x3aa3d",
+            "kprometheus.dll+0x552b5",
+            "kprometheus.dll+0x4c6c4",
+            "wps.exe+0x4eaa6",
+            "wps.exe+0x4c6ce",
+            "wps.exe+0x49039",
+            "wps.exe+0x5d7e7",
+            "wps.exe+0x9d68d"
+          ]
+        }
+      ]
+    },
+    "single18Editor": {
+      "pid": 7504,
+      "queryThread": 4724,
+      "domain": "cloud.wpscdn.com",
+      "dnsQPC": "305810745",
+      "dnsFrames": [
+        "libcurl.dll+0xed34",
+        "libcurl.dll+0x25bd"
+      ],
+      "threadCreation": [
+        {
+          "child": 4724,
+          "parent": 7428,
+          "qpc": "305796369",
+          "selectedFrames": [
+            "libcurl.dll+0x11387",
+            "libcurl.dll+0x2153",
+            "libcurl.dll+0x210dc",
+            "libcurl.dll+0x21795",
+            "libcurl.dll+0x53840",
+            "libcurl.dll+0x5090b",
+            "libcurl.dll+0x3625a",
+            "libcurl.dll+0x3514d",
+            "kdownload.dll+0xa67a",
+            "kdownload.dll+0xb346",
+            "Qt5CoreKso.dll+0x290d4"
+          ]
+        },
+        {
+          "child": 7428,
+          "parent": 7564,
+          "qpc": "305629420",
+          "selectedFrames": [
+            "Qt5CoreKso.dll+0x28d63",
+            "kdownload.dll+0xb654",
+            "kdownload.dll+0xb217",
+            "ksolite.dll+0x2902c4",
+            "ksolite.dll+0x28fb50",
+            "ksolite.dll+0x28fa2a",
+            "ksolite.dll+0x2876df",
+            "ksolite.dll+0x288507",
+            "ksolite.dll+0x2883f1",
+            "ksolite.dll+0x1f15ce",
+            "ksolite.dll+0x1efff4",
+            "ksolite.dll+0x1f1d05",
+            "ksolite.dll+0x1ed067",
+            "ksolite.dll+0x1ecba5",
+            "ksolite.dll+0x1abff8",
+            "ksolite.dll+0x1ab6f9",
+            "ksolite.dll+0x19ccc6",
+            "ksolite.dll+0x19ef09",
+            "ksolite.dll+0x19f1bb",
+            "ksolite.dll+0x3aa3d",
+            "kprometheus.dll+0x552b5",
+            "kshell.dll+0x15ebb7",
+            "kshell.dll+0x4b6cd5",
+            "wpsmain.dll+0xbd032",
+            "wpsmain.dll+0x274624",
+            "wps.exe+0x5067c",
+            "wps.exe+0x4c384",
+            "wps.exe+0x49039",
+            "wps.exe+0x5d7e7",
+            "wps.exe+0x9d68d"
+          ]
+        }
+      ]
+    }
+  },
+  "tlsColumns": [
+    "SNI",
+    "address",
+    "serverHello"
+  ],
+  "tlsByGuestPort": {
+    "net18": {
+      "49723": [
+        "cloud.wpscdn.com",
+        "156.227.14.33",
+        true
+      ],
+      "49724": [
+        "cloud.wpscdn.com",
+        "156.227.14.33",
+        true
+      ],
+      "49726": [
+        "dyn.kingsoftstore.com",
+        "35.160.185.180",
+        true
+      ]
+    },
+    "trace18": {
+      "49725": [
+        "cloud.wpscdn.com",
+        "156.227.14.33",
+        true
+      ],
+      "49724": [
+        "cloud.wpscdn.com",
+        "156.227.14.33",
+        true
+      ],
+      "49728": [
+        "dyn.kingsoftstore.com",
+        "35.160.185.180",
+        true
+      ]
+    },
+    "calls18": {
+      "49731": [
+        "cloud.wpscdn.com",
+        "156.227.14.33",
+        true
+      ],
+      "49732": [
+        "cloud.wpscdn.com",
+        "156.227.14.33",
+        true
+      ],
+      "49735": [
+        "dyn.kingsoftstore.com",
+        "35.160.185.180",
+        true
+      ],
+      "49832": [
+        "dyn.kingsoftstore.com",
+        "35.160.185.180",
+        true
+      ]
+    },
+    "single18": {
+      "49723": [
+        "cloud.wpscdn.com",
+        "156.227.14.33",
+        true
+      ],
+      "49724": [
+        "cloud.wpscdn.com",
+        "156.227.14.33",
+        true
+      ]
+    }
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "version": "12.2.0.23196",
+  "baseline": "B34F9B2D35E3FF6280335ECD51A0705D0AE06873B18D123A088BC5D16EC4884A",
+  "extends": "minimal-local.json",
+  "evidence": "research/m18.md",
+  "groups": [
+    {
+      "id": "home-file-panel",
+      "reason": "Integrated Home file information, preview and recommendation panel",
+      "dependencies": "Keep native Open, recent-file provider, workspace and local PDF export",
+      "coverage": "W01 E01 P01 Ctrl+O F12 PDF",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\khyperion.dll",
+          "bytes": 11854328,
+          "sha256": "6A320F9291B2C1BC7DE7D507EFAC3B30F0D7326B795A9C585F7FF9E2AD1F84EA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\mui\\default\\khyperion.data",
+          "bytes": 1668850,
+          "sha256": "6B204A34BD83AAFA6061531C5550C092685DCCF61007B3D934345E42C81E7F97"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\mui\\default\\subtheme\\khyperion_subtheme.kuip",
+          "bytes": 11717,
+          "sha256": "840B5986436FC82946A450730B14BF43F95DBB7C537440088CE7CD26E28B6BA6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\mui\\default\\subtheme\\res\\2018white_dark\\2018white_dark.data",
+          "bytes": 71128,
+          "sha256": "24D31D51F7A3193A5ACC105B365C8F1DF4BFBC31885F3F2FD7616B01441F69F6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\mui\\default\\subtheme\\res\\2020platinum\\2020platinum.data",
+          "bytes": 687,
+          "sha256": "F15C914B2DC9FFA9DDA0D469CA9F321FEE43E5833E0BD0F192B55A2D9CEEB25D"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\mui\\default\\theme\\khyperion.kuip",
+          "bytes": 155625,
+          "sha256": "4AFBD77673AB023CE390767B8E820E31D9E68DA3FFE61A0A7B6C534ACEBDB301"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\mui\\en_US\\khyperion.qm",
+          "bytes": 99405,
+          "sha256": "EC758C749D9744C449BFBB0339AB49F12B5227B95551CE7B9E2E0D8B929F7562"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\mui\\zh_HK\\khyperion.qm",
+          "bytes": 52752,
+          "sha256": "CCE1C82A4F906413E5384624E2B1D686B7D405D5AC55D1ADFDBBFEFF11FA58F7"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\res\\apprecommend.json",
+          "bytes": 741,
+          "sha256": "0F2EA58A89A0712CC86E0FC09F0E14C1C8BC2A3951A13545EC1C15B0D081CB99"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\khyperion\\version.tag",
+          "bytes": 15,
+          "sha256": "AF5D932360229E02EDEBB47FD69BE6D22846040D5AE5F57A3D38ACA01E0663CD"
+        }
+      ]
+    },
+    {
+      "id": "editor-js",
+      "reason": "Script automation and browser API adapters for three editors",
+      "dependencies": "Keep native API libraries, x86 COM LocalServer32 and shared runtime",
+      "coverage": "W01 E01 P01 COM",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\jsetapiex\\jsetapiex.dll",
+          "bytes": 245240,
+          "sha256": "D011E71F57F9BB35C536C2FA854FDEC876A958B48F25D87B43416F7B9E965354"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\jswppapiex\\jswppapiex.dll",
+          "bytes": 196088,
+          "sha256": "9E17DFF049B1E5FB6911A526C66174628E94C60D90B3EDF171466D05EBD0244F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\jswpsapiex\\jswpsapiex.dll",
+          "bytes": 193016,
+          "sha256": "17952E996DA92577F4D0BCB41F5350B331C53756CAD01023C1C204D62C3702C9"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\jsapiservice.dll",
+          "bytes": 1203192,
+          "sha256": "47CAA38CBD69DB83C09F44A81D83CA783D4D412B104EC8DA11DA69C87763AB8B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\jsetapi.dll",
+          "bytes": 4439544,
+          "sha256": "B85ED354B5A438DFFC88DB812FB6CB7CA1E906DAE449BDB7CC90800FC8A5FD36"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\jswppapi.dll",
+          "bytes": 2331128,
+          "sha256": "20531726E5842D88182296C98CA4840B8C6C6658AE563F9931A812FFE62EC515"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\jswpsapi.dll",
+          "bytes": 3767800,
+          "sha256": "268E337964E969F09C15B7A650A122B8EBB772230D42BC46539262D3A519E81C"
+        }
+      ]
+    },
+    {
+      "id": "web-api",
+      "reason": "Browser page and webview JS plugins",
+      "dependencies": "Keep native services, privacy, accounts, integrity and event SDKs",
+      "coverage": "W01 E01 P01",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kbasewebapi\\kbasewebapi.dll",
+          "bytes": 1387512,
+          "sha256": "8E16F4A5FA2B9F1D45ECB269AE96BE16AD14EA2021D7091F11AB78CD5DF026A8"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kjsapipage\\kjsapipage.dll",
+          "bytes": 70136,
+          "sha256": "8C4347F0BD6209E45946C3F245475BAFD7E87DD48E3BA5CA5842A241BD018C1A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\ksolitejsapi\\ksolitejsapi.dll",
+          "bytes": 1062904,
+          "sha256": "AA728AC0E5800D1576DF47768DD7906E421B51B98F59E3CA43566292806A21E8"
+        }
+      ]
+    },
+    {
+      "id": "docer",
+      "reason": "Online resource pane, collections, gradient gallery and Docer bridges",
+      "dependencies": "Keep local themes, charts, pictures, templates and formatting",
+      "coverage": "W01 E01 P01 layout",
+      "files": [
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocerbase\\kdocerbase.dll",
+          "bytes": 877048,
+          "sha256": "80ABED093CD55CD2460218755D047C4ECFE14B55ED32F671DAA3A5A94E8A6752"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\kdocercore.dll",
+          "bytes": 3443704,
+          "sha256": "24FC0E1AA4AC4720B0B11A3BD6B78E94CEF78EF85E578179F8AAA5A3625A8C10"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\kuip\\adaptivesize.kui",
+          "bytes": 2002,
+          "sha256": "016B9C1D1378A6CD258D4E760DD50C6362357165C7068B5B5456D771152228CF"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\kuip\\docerresourcecmds.kuip",
+          "bytes": 18644,
+          "sha256": "CAD689C000CBF038A7DA64EADFCFEB466C5E4873CF3464703D4CE0C122A0CA1C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\kuip\\docerresourceproxycmds.kuip",
+          "bytes": 8809,
+          "sha256": "6F9FDBEEDA591D712278EA88651F9405DC61C903E18384EBEC83D6D69DB7FBE0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\kuip\\kdocercore.kuip",
+          "bytes": 37514,
+          "sha256": "6D67AABB2FCCC860D0F47D4595F312D987C27A71585D41D3E6B86CB900A93FF1"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\kuip\\officialtool\\CT_OfficialTools.kuip",
+          "bytes": 44099,
+          "sha256": "9924F162F302398E14F9C0A88603953617123492A5DD24E315EDBF62CBC76A0C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\kuip\\resumeassist\\CT_ResumeAssist.kuip",
+          "bytes": 3935,
+          "sha256": "B689B2CFF1587FA396317A2FCB772CBAD11CAC883E1BCF7FF6A5D504F4CDDEBA"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\kuip\\skeletoncfg.kui",
+          "bytes": 73825,
+          "sha256": "FF6664BAC6F3585CAD158A9462CBD32F07956E5428CF97A67E37F4F3EB44177C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\default\\chartdialog.rcc",
+          "bytes": 123946,
+          "sha256": "A7AEF3D88843BA1F1EEFF9C78D03FEAF411C478C1B54AB7A54F8D3C95B452F2A"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\default\\icons.rcc",
+          "bytes": 411496,
+          "sha256": "D392A8CFB7C492EE84BC4A528C35C5461C4BBB5FAC5FB02D328B2A8C49FEACDB"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\default\\icons_svg.rcc",
+          "bytes": 94306,
+          "sha256": "67061B5F524E4853D56B73B3FD0C5E3108B81272F9A743C0D31E24EC91DE58B4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\default\\res\\web\\common\\error-net.html",
+          "bytes": 8459,
+          "sha256": "207DC574DB4BBE58D75EE04C25239FF736F6779133C31D7224D72D4FD6D2DF71"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\default\\res\\web\\common\\img\\error-net-72.png",
+          "bytes": 1791,
+          "sha256": "3D2B5A80659755770D46BD5B5C1F81173959D3EE7ED59A8A80EE775CEB48F89B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\default\\res\\web\\common\\img\\theme_template_download_close.png",
+          "bytes": 1043,
+          "sha256": "16A8F8609355A2ECE290608C88B6275A9177A941A72BA614AD3E61D8B47DDBE6"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\default\\theme\\kdocercoretheme.kuip",
+          "bytes": 36904,
+          "sha256": "D48C2F4316FCE9E01C5F0E328FC7B43F68DF37FBA34AA11AD25F19DA953FDC28"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\zh_CN\\custom.qm",
+          "bytes": 6907,
+          "sha256": "2AA8732B78D58A529370C23DF86A4D4938178BC879C56E54FD5D84E099391F9C"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\zh_CN\\kdocercore.qm",
+          "bytes": 9187,
+          "sha256": "480A66BDD44F264A40BCA84EB9DC4E2A935A2DBD0AD0F3C4AB72B87C277FC911"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercore\\mui\\zh_CN\\tips.qm",
+          "bytes": 3401,
+          "sha256": "EC109ABF8B1C0EC6D7ADA7AE009D5241E4D0375BB6CE267EE01929BD0C95579F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocercorelite\\kdocercorelite.dll",
+          "bytes": 901624,
+          "sha256": "89B90F29EB3DDBD03231C9FE62195A5EB60EE10C864777EF634A0C132FAF4356"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocerresapply\\kdocerresapply.dll",
+          "bytes": 583160,
+          "sha256": "715F7F9ECEFF69FC6F55AD8DDC61D14F704C5264AA14AFFDE50005948AAC840F"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\kdocerresapply\\mui\\zh_CN\\kdocerresapply.qm",
+          "bytes": 1035,
+          "sha256": "323A3C2CD749569FDA1D9C029B984CE4091D0D7E9F8802610C6E117671D39757"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\konlinegradient\\konlinegradient.dll",
+          "bytes": 396792,
+          "sha256": "085CC379BE1C73CD401BD410A484286C0ECFC793B66666A13D044E50F815B12B"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\konlinegradient\\meta.json",
+          "bytes": 460,
+          "sha256": "06923D06BD43E5DBAE3FE32EC8EA880B79F1AB709E4C28E9853F4D08474C0FA0"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\konlinegradient\\mui\\en_US\\konlinegradient.qm",
+          "bytes": 632,
+          "sha256": "D69CE7D577AD427E68A291D9CCDECB419493BF1D4CA01A29303178C8CB5F90E4"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\konlinegradient\\mui\\zh_CN\\konlinegradient.qm",
+          "bytes": 533,
+          "sha256": "73B8178FB92011D3FAAE0CA70345E000F4A362B5F983735C414B8E375A01E671"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\konlinegradient\\mui\\zh_HK\\konlinegradient.qm",
+          "bytes": 533,
+          "sha256": "9D29CC49E663C45ED415167DE5A7EC8145693ECC7EAE4AB6C2C2AE12A6F11FCE"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\addons\\konlinegradient\\mui\\zh_TW\\konlinegradient.qm",
+          "bytes": 533,
+          "sha256": "B512C4533DBCDB8FADB0E01D2FE56D2350E30BB7FA39B352CCA6F0928E4C0E84"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\kdocerjsapi.dll",
+          "bytes": 520696,
+          "sha256": "3CA42E1AB0BE54166E60CF33A5F6250502B29A80665BA685D54EDE3326003758"
+        },
+        {
+          "path": "WPS Office\\12.2.0.23196\\office6\\kdocerjsapilite.dll",
+          "bytes": 1048056,
+          "sha256": "D5B2C69D0C3DD24A71DEC32486A84C27F37407386C0D720541ED6BB7355280E7"
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\et\\ongmani\\ProxyCommands.kuip",
+      "edits": [
+        {
+          "before": "\t\t<module name=\"konlinegradient\">\n\t\t\t<KxOnlineGradientCommand customTip=\"OnlineGradient\" icon=\"OnlineGradient\" id=\"OnlineGradient\" ksoCmd=\"Background\" ksoTriggerCmd=\"Background\" text=\"@Online Gradient\"/>\n\t\t\t<KxOnlineGradientMoreCommand customTip=\"OnlineGradient\" icon=\"OnlineGradientMore\" id=\"OnlineGradientMore\" ksoCmd=\"Background\" ksoTriggerCmd=\"Background\" text=\"@Online Gradient\"/>\n\t\t</module>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<module name=\"kdocercore\">\n\t\t\t<KDocerTpFeatureCommand alias=\"DocerTpFeature\" icon=\"docertpfeature\" id=\"DocerTpFeature\" shortHint=\"@DocerTpFeature\" text=\"@Docer Tp Feature\"/>\n\t\t</module>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "B78C45BDA3942981948E7E771029D8AB1D638795FAA0A1A5EFE5833C3E651E97",
+      "bytes": 39472
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\ongmani\\CT_Design.kuip",
+      "edits": [
+        {
+          "before": "\t\t<KProxyCommand delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" height=\"210\" id=\"OnlineGradientPopup\" idKey=\"OnlineGradientPopup\" needIcon=\"0\" targetId=\"OnlineGradientPopup\" targetModule=\"konlinegradient\" text=\"@Online Gradient\" waitingType=\"bg\" width=\"444\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<KProxyCommand customTip=\"OnlineGradient\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" icon=\"OnlineGradient\" id=\"OnlineGradientPopup\" idKey=\"WPPOnlineGradientPopup\" spaceHint=\"suitable\" targetId=\"OnlineGradientPopup\" targetModule=\"konlinegradient\" text=\"@Online Gradient\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "185E1C7C6610AB4F1ED7DC3B5DE4A7DD2FD9C6A501F89A502C0CE62013E42B1A",
+      "bytes": 12659
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\ongmani\\ProxyCommands.kuip",
+      "edits": [
+        {
+          "before": "\t\t<module name=\"konlinegradient\">\n\t\t\t<KxOnlineGradientCommand customTip=\"OnlineGradient\" icon=\"OnlineGradient\" id=\"OnlineGradient\" ksoCmd=\"Background\" ksoTriggerCmd=\"Background\" text=\"@Online Gradient\"/>\n\t\t\t<KxOnlineGradientCommand customTip=\"OnlineGradient\" icon=\"OnlineGradient\" id=\"OnlineGradientPopup\" idKey=\"WPPOnlineGradient\" isHideSeprator=\"true\" ksoCmd=\"Background\" ksoTriggerCmd=\"Background\" text=\"@Online Gradient\"/>\n\t\t\t<KxOnlineGradientCommand customTip=\"OnlineGradient\" icon=\"OnlineGradient\" id=\"OnlineGradientPopup\" idKey=\"WPPOnlineGradientPopup\" ksoCmd=\"Background\" ksoTriggerCmd=\"Background\" text=\"@Online Gradient\"/>\n\t\t\t<KxOnlineGradientMoreCommand customTip=\"OnlineGradient\" icon=\"OnlineGradientMore\" id=\"OnlineGradientMore\" ksoCmd=\"Background\" ksoTriggerCmd=\"Background\" text=\"@Online Gradient\"/>\n\t\t</module>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<module name=\"kdocercore\">\n\t\t\t<KDocerTpFeatureCommand alias=\"DocerTpFeature\" icon=\"docertpfeature\" id=\"DocerTpFeature\" shortHint=\"@DocerTpFeature\" text=\"@Docer Tp Feature\"/>\n\t\t\t<KxDocerResourceCollectEntryCommand hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Picture_Popup\" idKey=\"NewDocerResourceTaskpane_Picture_Popup\" isNewUpload=\"true\" text=\"@Upload to my resource\"/>\n\t\t\t<KxDocerResourceCollectEntryCommand hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Chart_Popup\" idKey=\"NewDocerResourceTaskpane_Chart_Popup\" isNewUpload=\"false\" text=\"@collectDocerresource\"/>\n\t\t\t<KxDocerResourceCollectEntryCommand hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Shape_Popup\" idKey=\"NewDocerResourceTaskpane_Shape_Popup\" isNewUpload=\"false\" text=\"@collectDocerresource\"/>\n\t\t\t<KxDocerResourceCollectEntryCommand hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Table_Popup\" idKey=\"NewDocerResourceTaskpane_Table_Popup\" isNewUpload=\"false\" text=\"@collectDocerresource\"/>\n\t\t\t<KxDocerResourceCollectEntryCommand hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Slide_Popup\" idKey=\"NewDocerResourceTaskpane_Slide_Popup\" isNewUpload=\"false\" text=\"@collectDocerresource\"/>\n\t\t</module>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "4C360C27A2BD6F59BFC0B89E6877A525C977D0CF276605FDA6ACAB6FE46AFA90",
+      "bytes": 62397
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wpp\\PopupMenu.kuip",
+      "edits": [
+        {
+          "before": "\t\t<KDocerProxyCommand defaultShowEntry=\"false\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" dependOnKic=\"false\" dependPlugins=\"kdocerjsapi20\" entryPos=\"popupmenu-picture\" feature=\"collect\" hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Picture_Popup\" idKey=\"WppDocerResourcePictureUpload\" pluginName=\"kdocercore\" targetId=\"NewDocerResourceTaskpane_Picture_Popup\" targetModule=\"kdocercore\" text=\"@Upload to my resource\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<KDocerProxyCommand defaultShowEntry=\"false\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" dependOnKic=\"false\" dependPlugins=\"kdocerjsapi20\" entryPos=\"popupmenu-chart\" feature=\"collect\" hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Chart_Popup\" idKey=\"WppDocerResourceUpload\" pluginName=\"kdocercore\" targetId=\"NewDocerResourceTaskpane_Chart_Popup\" targetModule=\"kdocercore\" text=\"@collectDocerresource\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<KDocerProxyCommand defaultShowEntry=\"false\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" dependOnKic=\"false\" dependPlugins=\"kdocerjsapi20\" entryPos=\"popupmenu-shape\" feature=\"collect\" hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Shape_Popup\" idKey=\"WppDocerResourceUpload\" pluginName=\"kdocercore\" targetId=\"NewDocerResourceTaskpane_Shape_Popup\" targetModule=\"kdocercore\" text=\"@collectDocerresource\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<KDocerProxyCommand defaultShowEntry=\"false\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" dependOnKic=\"false\" dependPlugins=\"kdocerjsapi20\" entryPos=\"popupmenu-table\" feature=\"collect\" hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Table_Popup\" idKey=\"WppDocerResourceUpload\" pluginName=\"kdocercore\" targetId=\"NewDocerResourceTaskpane_Table_Popup\" targetModule=\"kdocercore\" text=\"@collectDocerresource\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<KDocerProxyCommand defaultShowEntry=\"false\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" dependOnKic=\"false\" dependPlugins=\"kdocerjsapi20\" entryPos=\"popupmenu-slide\" feature=\"collect\" hotKey=\"Q\" icon=\"docerresourceupload\" id=\"NewDocerResourceTaskpane_Slide_Popup\" idKey=\"WppDocerResourceUpload\" pluginName=\"kdocercore\" targetId=\"NewDocerResourceTaskpane_Slide_Popup\" targetModule=\"kdocercore\" text=\"@collectDocerresource\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idKey=\"WPPNewDocerResourceTaskpaneShapePopup\" idQ=\"NewDocerResourceTaskpane_Shape_Popup\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idKey=\"WPPNewDocerResourceTaskpaneTablePopup\" idQ=\"NewDocerResourceTaskpane_Table_Popup\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idKey=\"WPPNewDocerResourceTaskpaneSlidePopup\" idQ=\"NewDocerResourceTaskpane_Slide_Popup\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<command idKey=\"NewDocerResourceTaskpane\" idQ=\"NewDocerResourceTaskpane_Chart_Popup\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "21555ABBBD26938F681FEB84A828B66EE5E4DD7FEF40237C1473769A29E0D1CD",
+      "bytes": 267026
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\commands\\wps\\ongmani\\ProxyCommands.kuip",
+      "edits": [
+        {
+          "before": "\t\t<module name=\"konlinegradient\">\n\t\t\t<KxOnlineGradientCommand customTip=\"OnlineGradient\" icon=\"OnlineGradient\" id=\"OnlineGradient\" ksoCmd=\"Background\" ksoTriggerCmd=\"Background\" text=\"@Online Gradient\"/>\n\t\t\t<KxOnlineGradientMoreCommand customTip=\"OnlineGradient\" icon=\"OnlineGradientMore\" id=\"OnlineGradientMore\" ksoCmd=\"Background\" ksoTriggerCmd=\"Background\" text=\"@Online Gradient\"/>\n\t\t</module>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t<module name=\"kdocercore\">\n\t\t\t<KDocerTpFeatureCommand alias=\"DocerTpFeature\" icon=\"docertpfeature\" id=\"DocerTpFeature\" shortHint=\"@DocerTpFeature\" text=\"@Docer Tp Feature\"/>\n\t\t</module>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "1F125DA83551483C1AB1959A94B230B6D88C284ABCBBCBF5238D265C102F757D",
+      "bytes": 61345
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\etcommon.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t\t<KxTaskPanePluginCommand alias=\"DocerTpFeature\" defaultVisible=\"true\" icon=\"docertpfeature\" id=\"DocerTpFeature\" idKey=\"EtDocerFeature\" pluginName=\"kdocercore\" shortHint=\"@DocerTpFeature\" targetCmd=\"KDocerTpFeatureCommand\" targetId=\"DocerTpFeature\" text=\"@Docer Tp Feature\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradient\" delayloadPath=\"commands/et/ongmani/ProxyCommands.kuip\" height=\"188\" icon=\"OnlineGradient\" id=\"OnlineGradient\" idKey=\"EtOnlineGradientWithSize\" spaceHint=\"suitable\" targetId=\"OnlineGradient\" targetModule=\"konlinegradient\" text=\"@Online Gradient\" width=\"189\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradient\" delayloadPath=\"commands/et/ongmani/ProxyCommands.kuip\" icon=\"OnlineGradient\" id=\"OnlineGradient\" idKey=\"EtOnlineGradient\" spaceHint=\"suitable\" targetId=\"OnlineGradient\" targetModule=\"konlinegradient\" text=\"@Online Gradient\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradientMore\" delayloadPath=\"commands/et/ongmani/ProxyCommands.kuip\" icon=\"OnlineGradientMore\" id=\"OnlineGradientMore\" idKey=\"EtOnlineGradientMore\" spaceHint=\"suitable\" targetId=\"OnlineGradientMore\" targetModule=\"konlinegradient\" text=\"@Online Gradient More\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxOnlineGalleryCommand icon=\"OnlineGradientMore\" id=\"OnlineGradientGallery\" idKey=\"EtOnlineGradientGallery\" isOnlyOnline=\"true\" isOverseaRequired=\"true\" onlineCmd=\"OnlineGradientMore\" qtspyName=\"OnlineGradientGallery\" text=\"@Online Gradient More\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "97DC064E7AA19AA1B1D96F5CE8328E9CA51865EADAE4BEC3455877820C9F7394",
+      "bytes": 153782
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wppcommon.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t\t<KxTaskPanePluginCommand alias=\"DocerTpFeature\" defaultVisible=\"true\" icon=\"docertpfeature\" id=\"DocerTpFeature\" idKey=\"DocerTaskPanePlugin\" pluginName=\"kdocercore\" shortHint=\"@DocerTpFeature\" targetCmd=\"KDocerTpFeatureCommand\" targetId=\"DocerTpFeature\" text=\"@Docer Tp Feature\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradient\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" height=\"188\" icon=\"OnlineGradient\" id=\"OnlineGradient\" idKey=\"WpsOnlineGradientPer\" spaceHint=\"suitable\" targetId=\"OnlineGradient\" targetModule=\"konlinegradient\" text=\"@Online Gradient\" width=\"189\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradient\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" icon=\"OnlineGradient\" id=\"OnlineGradient\" idKey=\"WpsOnlineGradient\" spaceHint=\"suitable\" targetId=\"OnlineGradient\" targetModule=\"konlinegradient\" text=\"@Online Gradient\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradientMore\" delayloadPath=\"commands/wpp/ongmani/ProxyCommands.kuip\" icon=\"OnlineGradientMore\" id=\"OnlineGradientMore\" idKey=\"WppOnlineGradientMore\" spaceHint=\"suitable\" targetId=\"OnlineGradientMore\" targetModule=\"konlinegradient\" text=\"@Online Gradient More\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxOnlineGalleryCommand icon=\"OnlineGradientMore\" id=\"OnlineGradientGallery\" idKey=\"OnlineGradientGallery\" isOnlyOnline=\"true\" isOverseaRequired=\"true\" onlineCmd=\"OnlineGradientMore\" qtspyName=\"OnlineGradientGallery\" text=\"@Online Gradient More\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "E1257C5B75407E8CF5806370ABB1E2B2E4E516049C5763DFFCC538610DD7A8E0",
+      "bytes": 157199
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wppentries.kuip",
+      "edits": [
+        {
+          "before": "\t\t<entry idPath=\"TaskpaneCommandPackage.DocerTpFeature\" name=\"TaskPaneDocerFeature\" tag=\"taskPane\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "FF2CF3396777FA343E1A54AE680D762BCEA97FA2825086C30E76B7FD67B9C556",
+      "bytes": 273747
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\res\\wpscommon.kuip",
+      "edits": [
+        {
+          "before": "\t\t\t\t<KxTaskPanePluginCommand alias=\"DocerTpFeature\" defaultVisible=\"true\" icon=\"docertpfeature\" id=\"DocerTpFeature\" idKey=\"CommonDocerTpFeature\" pluginName=\"kdocercore\" shortHint=\"@DocerTpFeature\" targetCmd=\"KDocerTpFeatureCommand\" targetId=\"DocerTpFeature\" text=\"@Docer Tp Feature\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradient\" delayloadPath=\"commands/wps/ongmani/ProxyCommands.kuip\" height=\"188\" icon=\"OnlineGradient\" id=\"OnlineGradient\" idKey=\"OnlineGradient\" spaceHint=\"suitable\" targetId=\"OnlineGradient\" targetModule=\"konlinegradient\" text=\"@Online Gradient\" width=\"189\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradient\" delayloadPath=\"commands/wps/ongmani/ProxyCommands.kuip\" icon=\"OnlineGradient\" id=\"OnlineGradient\" idKey=\"OnlineGradientPro\" spaceHint=\"suitable\" targetId=\"OnlineGradient\" targetModule=\"konlinegradient\" text=\"@Online Gradient\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KProxyCommand customTip=\"OnlineGradientMore\" delayloadPath=\"commands/wps/ongmani/ProxyCommands.kuip\" icon=\"OnlineGradientMore\" id=\"OnlineGradientMore\" idKey=\"OnlineGradientMore\" spaceHint=\"suitable\" targetId=\"OnlineGradientMore\" targetModule=\"konlinegradient\" text=\"@Online Gradient More\"/>\n",
+          "after": ""
+        },
+        {
+          "before": "\t\t\t<KxOnlineGalleryCommand icon=\"OnlineGradientMore\" id=\"OnlineGradientGallery\" idKey=\"OnlineGradientGallery\" isOnlyOnline=\"true\" isOverseaRequired=\"true\" onlineCmd=\"OnlineGradientMore\" qtspyName=\"OnlineGradientGallery\" text=\"@Online Gradient More\"/>\n",
+          "after": ""
+        }
+      ],
+      "sha256": "F44AC960118750AC4055E2C18D280A35AE7F9C3D4066A0DB7C46CCAC5BEE67E9",
+      "bytes": 163951
+    },
+    {
+      "path": "WPS Office\\12.2.0.23196\\office6\\setupplugincfg\\setupplugin.plg",
+      "edits": [
+        {
+          "before": "\t<plugin  host=\"et;wpp;wps;pdf\" mode=\"manual\" name=\"ksolitejsapi\" type=\"dll\" api_namespace_list=\"Honeycomb;FileSystem;ConfigCenter;KDcSdk;Log;NimbusConfig;Wpsoffice;PluginManager;Webview;WebviewMgr\"/>\r\n",
+          "after": ""
+        },
+        {
+          "before": "\t<plugin  host=\"wpsoffice\" mode=\"manual\" name=\"ksolitejsapi\" type=\"dll\" api_namespace_list=\"Honeycomb;FileSystem;ConfigCenter;KDcSdk;Log;NimbusConfig;Wpsoffice;PluginManager;Webview;WebviewMgr\"/>\r\n",
+          "after": ""
+        }
+      ],
+      "sha256": "70FD615AD122A9CEE38F8803A22721796F6E324A0D3239D974C30F7791EDD0FC",
+      "bytes": 3095
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "phase": "offline",
+  "profile": "minimal.json",
+  "complete": true,
+  "before": {
+    "background": [],
+    "poolFiles": 532,
+    "poolBytes": 171946884,
+    "tasks": 4,
+    "disabled": 4,
+    "sha256": {
+      "kdcsdk.dll": "BA28E2B46D1B2B0AE7164D4CBF2E56B5B8F3D72B872AC40795FA2C674065D99D",
+      "setup.cfg": "BC0AA673EA16046092E8FF9F25F767A92CD38E9CFB7DC37C06B5B77D2DC6ECC4",
+      "installfilelist.dat": "FCB9FDB17BA7DA2DAC09117E2B7139016D09A234FF9EF7C71696D00DA77D961E"
+    },
+    "verify": "pool rejected"
+  },
+  "reboot": {
+    "loads": [
+      "promecefpluginhost WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "wps WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wps wps\\addons\\pool\\win-i386\\kinsertlatex_1.1.2022.325\\kinsertlatex.dll",
+      "wps wps\\addons\\pool\\win-i386\\koperationstrategy_1.0.2026.1\\koperationstrategy.dll",
+      "wps wps\\addons\\pool\\win-i386\\kqingaccountsdk_1.1.2026.1\\kaccountsdk.dll",
+      "wps wps\\addons\\pool\\win-i386\\kqingdlg_1.1.2026.0\\kqingdlg.dll",
+      "wps wps\\addons\\pool\\win-i386\\ksmartspellcheck_1.1.2025.51\\ksmartspellcheck.dll",
+      "wps wps\\addons\\pool\\win-i386\\officespace_1.1.2026.0\\officespace.DLL",
+      "wps WPSOFF~1\\1220~1.231\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\addons\\kdcsdk\\kdcsdk.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\addons\\kpluginconfigcenter\\kpluginconfigcenter.dll",
+      "wpscenter WPS Office\\12.2.0.23196\\office6\\kaccountsdk.dll",
+      "wpscenter wps\\addons\\pool\\win-i386\\kdocreminder_1.1.2025.36\\kdocreminder.dll"
+    ],
+    "readBack": true,
+    "exit": {
+      "background": [
+        "wpscenter"
+      ],
+      "poolFiles": 528,
+      "poolBytes": 169516560,
+      "tasks": 4,
+      "disabled": 4,
+      "sha256": {
+        "kdcsdk.dll": "BA28E2B46D1B2B0AE7164D4CBF2E56B5B8F3D72B872AC40795FA2C674065D99D",
+        "setup.cfg": "BC0AA673EA16046092E8FF9F25F767A92CD38E9CFB7DC37C06B5B77D2DC6ECC4",
+        "installfilelist.dat": "FCB9FDB17BA7DA2DAC09117E2B7139016D09A234FF9EF7C71696D00DA77D961E"
+      },
+      "verify": "pool rejected"
+    }
+  }
+}

@@ -50,19 +50,27 @@ function Record($object,$operation) {
 $dir=[IO.DirectoryInfo]$env:LOCALAPPDATA
 while ($dir) {Assert-Plain $dir.FullName; $dir=$dir.Parent}
 Assert-Plain $root
-# The offline baseline has no external plugin pool. Never clean user data on restore.
+# The offline baseline has neither a downloaded index nor a plugin pool.
 if ($Action -ne 'restore') {
     $dir=[IO.DirectoryInfo]$env:APPDATA
     while ($dir) {Assert-Plain $dir.FullName; $dir=$dir.Parent}
-    $pool=$env:APPDATA
-    foreach ($part in 'Kingsoft','wps','addons','pool') {
-        $pool=Join-Path $pool $part
-        if (!(Test-Path -LiteralPath $pool)) {break}
-        Assert-Plain $pool
-        if (![IO.Directory]::Exists($pool)) {throw 'Unexpected plugin path'}
-        if ($part -eq 'pool' -and [IO.Directory]::GetFileSystemEntries($pool).Length) {
+    $addons=Join-Path $env:APPDATA 'Kingsoft\wps\addons'
+    foreach ($p in 'Kingsoft','Kingsoft\wps','Kingsoft\wps\addons') {
+        $path=Join-Path $env:APPDATA $p
+        if (!(Test-Path -LiteralPath $path)) {break}
+        Assert-Plain $path
+        if (![IO.Directory]::Exists($path)) {throw 'Unexpected plugin path'}
+    }
+    foreach ($part in 'pool','list') {
+        $path=Join-Path $addons $part
+        if (!(Test-Path -LiteralPath $path)) {continue}
+        Assert-Plain $path
+        if ([IO.Directory]::GetFileSystemEntries($path).Length) {
             throw 'Unverified external WPS plugins. Restore remains available. Use a clean offline snapshot.'
         }
+    }
+    if (Test-Path 'HKCU:\Software\Kingsoft\Office\6.0\plugins\plgindex') {
+        throw 'Unverified external WPS plugins. Online index present. Use a clean offline snapshot.'
     }
 }
 if (Test-Path -LiteralPath $box) {

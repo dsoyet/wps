@@ -56,3 +56,7 @@ tasks:
     desc: Build the private pinned v3 archive and the separate public tools
     cmds:
       - uv run --no-project python scripts/release.py {{.CLI_ARGS}}
+  standalone:
+    desc: Verify pinned.4 and build a private single-ZIP Scoop payload after task release
+    cmds:
+      - uv run --no-project python -B scripts/standalone.py

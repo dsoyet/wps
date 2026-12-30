@@ -1,5 +1,21 @@
 # WPS International 12.2.0.23196 离线实验
 
+## M32　固定版本归档与独立 Scoop 分发
+
+**完整 ZIP 只在本地保留。** [WPS EULA](https://www.wps.com/eula/) 第 2 节限制复制、修改、拆分和再分发。未确认本版本具备相应书面授权，不公开上传原厂文件，不改历史 Release。[公开清单](https://github.com/dsoyet/dev/blob/main/bucket/wps.json) 依然需要官方 EXE、项目工具和 7zip。仅在适用许可或另行授权允许的范围内归档、安装和使用，个人备份或全局部署本身不会扩大许可。
+
+持有合法本地归档时，按 [dev 个人清单说明](https://github.com/dsoyet/dev#从个人归档安装) 从可信目录生成本地清单。Scoop 用内置下载器读取一个 ZIP，验证摘要、解压并创建命令及快捷方式。无需官方链接、解包工具或本地裁剪。普通与全局安装任选其一，全局版由管理员部署，启动编辑器仍用普通账户。请勿将归档或含本机路径的清单放入公开 bucket。
+
+| 固定输入或输出 | 字节 | SHA-256 |
+| --- | ---: | --- |
+| WPSOffice_23196.exe | 267308336 | `12417429e8a02e43cb089ab4a2cb449a9f15ad428af69f1f2f5277571046ddbd` |
+| wps-tools-12.2.0.23196-pinned.4.zip | 162472 | `49c5eb7c246b8388e2bcebe84815ad283ba1d21aa62d42dcc0cf237e3cc5e029` |
+| wps-12.2.0.23196-pinned.4.zip | 221793654 | `7f84212d41d5a949da2b33b54560a8803ae63825cb16a86c78b57b82c9008ed3` |
+
+**恢复与重建。** 长期备份含官方签名 EXE、工具包、固定源码与规则、清单生成器、完整 ZIP、摘要和 SHA256SUMS。恢复时先对照上表校验。需要从原包重建时将源码解压到新的本地目录，执行下文的 `task release -- --installer <备份的 EXE 路径>`，再执行 `task standalone`。构建使用 Windows x64、CPython 3.15.3 和 zlib 1.3.1.zlib-ng。压缩器版本可能影响字节结果。脚本固定工具和最终包摘要，差异会终止生成。输出位于 dist，附带 .sha256。完整包保留 Guard、三入口、说明和预建的空 office6/startup 目录，不带安装器和裁剪脚本。
+
+**最小验收。** CS64 两个独立的 Windows 11 x64 QEMU 客体分别从本机 personal bucket 执行 `scoop install wps` 和管理员 `scoop install wps -g`。两端均通过单 ZIP 校验和解压。普通用户检查了三个菜单目标并用 wps、et、wpp 打开文档，每次守卫均验证 2,035 个程序文件，清单 SHA-256 为 `dc93e689b57ca043e47044fe5aff9d8738009e5b32c8fefc716757387a0ed1e0`。两端均在正常退出后从 DOCX、XLSX 和 PPTX 的 XML 读回新增文本，程序树内无残留进程。普通及全局卸载均移除了安装目录、命令和快捷方式，保留文档、每用户的三项偏好和 AppData。原生控制和守卫的适用边界仍见下文。此次未用公开清单复测双源安装。
+
 ## 第十轮　固定版本 12.2.0.23196-pinned.4
 
 **非官方项目，限有权采用本地组件选择和界面配置的用户。** 安装前阅读 [WPS EULA](https://www.wps.com/eula/)，尤其是第 1、2 节的区域、用途、修改及分发限制。涉及修改时须取得适用的书面许可。仓库和 [GitHub Release](https://github.com/dsoyet/wps/releases/tag/v12.2.0.23196-pinned.4) 只提供项目工具、规则和校验材料，不授予 WPS 使用、修改或分发权。请勿上传本地完整归档。

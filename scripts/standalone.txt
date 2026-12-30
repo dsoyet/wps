@@ -1,0 +1,16 @@
+Unofficial WPS International x86 12.2.0.23196-pinned.4 local archive
+Contains proprietary WPS files. Do not redistribute. Review https://www.wps.com/eula/
+and obtain all required permissions for this copy, component selection, interface
+changes, installation and use. Global installation grants no additional user rights.
+
+Use a clean, licensed standard profile without another WPS or external plugins.
+Launch wps, et or wpp via Scoop, the start menu or the corresponding .cmd here.
+Pass at most one quoted local document. Complete the vendor prompts. Do not start
+Suite executables directly. Launch checks validate the fixed files and settings.
+Network activity and update requests remain possible. No automatic security fixes.
+
+If launch is refused, check console output and preserve documents and backups.
+Investigate conflicting paths, plugins, hashes and settings. Close all editors.
+Verify the archive against a trusted digest before reinstalling at the same path.
+Use scoop uninstall wps (add -g as administrator for global installations).
+This retains HKCU and AppData. Never delete shared Kingsoft directories.

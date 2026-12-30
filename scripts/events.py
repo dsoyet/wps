@@ -31,6 +31,7 @@ proc, network, dns, afd, files, registry, scm, tasks = (
 )
 tracked = {}
 file_names = {}
+pending_open = {}
 counts = Counter()
 errors = Counter()
 rpc = 0x6AD52B32
@@ -41,7 +42,8 @@ interfaces = {
 }
 vendor = re.compile(
     re.escape(fragment)
-    + r"|\\kingsoft\\|\\(wpsupdate|wpscenter|wpscloudsvr|ksomisc|kversionswitchdaemon|ksolaunch)\.exe$",
+    + r"|\\kingsoft\\|\\(wpsupdate|updateself|wpscenter|wpscloudsvr|ksomisc|kversionswitchdaemon|ksolaunch|"
+    r"wpsoffice|kwinappinstaller)\.exe$",
     re.IGNORECASE,
 )
 pattern = re.compile(
@@ -92,6 +94,9 @@ def decode(r):
             if vendor.search(image) or parent in tracked:
                 tracked[pid] = PureWindowsPath(image).name
             emit("start", image, parent)
+            if pid in tracked or image.lower().endswith(r"\consent.exe"):
+                # Version 4: token elevation type, followed by ProcessTokenIsElevated.
+                emit("token", image, number(44))
         elif i == 2:
             pid = number()
             emit("stop")
@@ -131,7 +136,16 @@ def decode(r):
             if i == 30:
                 emit("create", name)
             else:
-                emit("lookup", name)  # No completion status in this trace.
+                emit("lookup", name)
+                key = pid, d[:8]
+                pending_open.pop(key, None)
+                if pid in tracked and vendor.search(name):
+                    pending_open[key] = h.TimeStamp, name
+        elif i == 24 and v == 0:
+            # Optional OP_END. Report only close-in-time matches in the same process.
+            opened = pending_open.pop((pid, d[:8]), None)
+            if opened and 0 <= h.TimeStamp - opened[0] <= 20_000_000:
+                emit("openResult", opened[1], hex(number(16)))
         elif i in (26, 27, 28) and v == 1:
             name = wide(d, 40)
             if pid in tracked or vendor.search(name):

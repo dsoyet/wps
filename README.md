@@ -1,5 +1,31 @@
 # WPS International 12.2.0.23196 离线实验
 
+## 第九轮　portable-pinned-v2
+
+**固定 23196，适用独立、未装 WPS 的 Win11 普通用户环境。仍有自动更新检查和联网请求。** [验收与限制](reports/m28.md) · [固定版本专项](reports/version-lock.md) · [实际触发链](research/m26.md) · [裁剪矩阵](research/m27.md) · [可选只读保护](research/m28.md)
+
+在 M25 基础上移出 81 个安装、更新、修复和差分备份文件，保留 2,035 个原厂文件。WPS 退出时仍会查找 wpsupdate.exe 和 updateself.exe，也会写入下一次启动检查标记。没有找到安全、独立且能切断这条路径的原生用户开关。保持原有三项 HKCU 设置，不修改授权、隐私、产品和安全检查。允许正常用户数据、缓存和文档备份。
+
+在可信构建环境准备与 M25 相同的正版原包和经过验证的 M19 Win11 版本目录。只使用本地生成的文件，不分发原厂程序。
+
+```powershell
+$src = Join-Path $env:LOCALAPPDATA 'Kingsoft\WPS Office\12.2.0.23196'
+task portable-pinned-v2 -- -Installer C:\Lab\WPSOffice_23196.exe -Source "$src"
+```
+
+默认方式不要求管理员。把 `dist/portable-pinned-v2.zip` 解压到新的可写目录，例如 `C:\Suite`。另将 `dist/guard-v2` 四件套放到独立可信目录，例如 `C:\Guard`。用 [v2 profile](profiles/portable-pinned-v2.json) 的 entrySha256 核对 start-pinned.ps1，勿与上一版工具混用。首次显式初始化，照常完成厂商的隐私和授权流程。以下命令使用 64 位 PowerShell。
+
+```powershell
+& C:\Guard\start-pinned.ps1 -Candidate C:\Suite -Editor wps -LocalSettings
+& C:\Guard\start-pinned.ps1 -Candidate C:\Suite -Editor et -Document C:\Run\items.xlsx
+& C:\Guard\start-pinned.ps1 -Candidate C:\Suite -Editor wpp
+& C:\Guard\start-pinned.ps1 -Candidate C:\Suite
+```
+
+最后一行仅检查。可信仓库中可用 `task verify-portable-v2 -- -Candidate C:\Suite`，参数相同。报告 requested 表示发现原生更新请求，守卫不清空它。沿用 [M24 的严格校验](research/m24.md)，另拒绝维护程序或编辑器 App Paths 共存注册及已知保护路径的 VirtualStore 覆盖。遇到拒绝时先停用该副本、保留异常记录并备份个人文档，在干净系统从可信原包重新生成并复验。不要修改摘要、清空用户目录或双击 EXE 绕开守卫。
+
+可选只读部署限专用 WPS-LAB 客体，由管理员一次性创建独立新目录，见 [部署步骤](research/m28.md)。编辑器始终以普通用户运行。该权限层限制程序树及守卫被改写，无法阻止管理员、外部高权限服务、写入用户目录或运行中加载其他代码。预检仅覆盖启动时刻，不常驻。旧版构建、检测和恢复仍按下文独立使用。
+
 ## 第八轮　portable-pinned 固定版本候选
 
 **仅供独立干净的 Win11 x64 环境。仍有外联和更新检查。** [固定版本专项报告](reports/version-lock.md) · [更新和修复入口](research/m23.md) · [预检覆盖范围](research/m24.md)

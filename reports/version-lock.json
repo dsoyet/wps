@@ -1286,5 +1286,1154 @@
         "et.exe"
       ]
     }
+  },
+  "M28": {
+    "profile": "portable-pinned-v2",
+    "version": "12.2.0.23196",
+    "installerSha256": "12417429E8A02E43CB089AB4A2CB449A9F15AD428AF69F1F2F5277571046DDBD",
+    "manifestSha256": "0099045CD6CAACB0ECB2E7223DE6BD31D07879400CBD5C7061A5F14F4A780E7A",
+    "testedArchiveSha256": "2F5BFBB942F41AFA7B1FB65BEB7EF78303BB2AA2EC705396DF0A37C6A4F9D33F",
+    "removedFiles": 81,
+    "removedBytes": 22447145,
+    "grades": {
+      "U01": "partial",
+      "U02": "partial",
+      "U03": "pass-window",
+      "U04": "pass-window",
+      "U05": "documented",
+      "V01": "pass-window",
+      "V02": "partial",
+      "V03": "partial",
+      "V04": "pass-window",
+      "V05": "partial",
+      "V06": "pass-window",
+      "V07": "observed-P01-fail"
+    },
+    "protectedResults": "protected28.json",
+    "checks": {
+      "W02": "PASS",
+      "E01": "PASS",
+      "E02": "PASS",
+      "P01-pptx": "PASS",
+      "W01": "PASS",
+      "W03": "PASS",
+      "P01": "PASS",
+      "E03": "PASS",
+      "new-sheet": "PASS",
+      "new-slide": "PASS",
+      "R01-writer": "PASS",
+      "R01-sheet": "PASS",
+      "R01-slides": "PASS",
+      "R02": "PASS"
+    },
+    "negativeGuest": {
+      "guest": "negative28",
+      "startUtc": "2026-12-30T08:04:05Z",
+      "endUtc": "2026-12-30T08:06:51Z",
+      "etlSha256": "389E05C0608F456E4B8573550FC8788E4882ED82E99BBBA1146952A416C55E55",
+      "starts": 138,
+      "wpsStarts": 0,
+      "cases": [
+        {
+          "case": "initial",
+          "expected": "",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "case": "launcher",
+          "expected": "expected SHA256",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "startup",
+          "expected": "Unexpected file",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "requested",
+          "expected": "",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "case": "registered",
+          "expected": "wpsupdate.exe",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "force",
+          "expected": "ForceUpdateOnStart",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "reparse",
+          "expected": "Reparse point",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "maintenance",
+          "expected": "ksomisc.exe",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "restored",
+          "expected": "Unexpected file",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "sdk",
+          "expected": "kdcsdk.dll",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "traversal",
+          "expected": "absolute local path",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "missing",
+          "expected": "Missing:",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "sameSize",
+          "expected": "SHA256",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "extra",
+          "expected": "Unexpected file",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "pool",
+          "expected": "plugin directory",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "index",
+          "expected": "plgindex",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "hosts",
+          "expected": "forBiddenHost",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "type",
+          "expected": "DWord",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "deleted",
+          "expected": "missing",
+          "exitCode": 1,
+          "passed": true
+        },
+        {
+          "case": "preference",
+          "expected": "",
+          "exitCode": 0,
+          "passed": true
+        }
+      ]
+    },
+    "windows": {
+      "run28": {
+        "etlSha256": "CAB6D5A2F95FC49F0976855EE4CACABA8BD244AF2A24A1429270A7049DAB11D5",
+        "pcapSha256": "D98C2391689CF9381F0DF61C7496B563DEBDE92687A454FC7314B2F8ACD136E5",
+        "probesMatched": true,
+        "eventsLost": 0,
+        "buffersLost": 0,
+        "checkpoints": {
+          "run-begin": {
+            "utc": "2026-12-30T08:00:51.1939592Z",
+            "tcp443": true,
+            "version": null,
+            "files": 0,
+            "treeBytes": 0,
+            "modopsend": null,
+            "disableGlobalInfoCollect": null,
+            "forBiddenHost": null,
+            "index": false,
+            "pool": 0,
+            "vendorFiles": 0,
+            "vendorBytes": 0,
+            "mismatches": null
+          },
+          "copy-snapshot": {
+            "utc": "2026-12-30T08:01:02.9393699Z",
+            "tcp443": null,
+            "version": "12,2,0,23196",
+            "files": 2035,
+            "treeBytes": 465585169,
+            "modopsend": null,
+            "disableGlobalInfoCollect": null,
+            "forBiddenHost": null,
+            "index": false,
+            "pool": 0,
+            "vendorFiles": 0,
+            "vendorBytes": 0,
+            "mismatches": 0
+          },
+          "live-snapshot": {
+            "utc": "2026-12-30T08:03:34.1337892Z",
+            "tcp443": null,
+            "version": "12,2,0,23196",
+            "files": 2035,
+            "treeBytes": 465585169,
+            "modopsend": "false",
+            "disableGlobalInfoCollect": "1",
+            "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+            "index": false,
+            "pool": 0,
+            "vendorFiles": 26,
+            "vendorBytes": 41342676,
+            "mismatches": 0
+          },
+          "closed-snapshot": {
+            "utc": "2026-12-30T08:08:01.7373435Z",
+            "tcp443": null,
+            "version": "12,2,0,23196",
+            "files": 2035,
+            "treeBytes": 465585169,
+            "modopsend": "false",
+            "disableGlobalInfoCollect": "1",
+            "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+            "forceUpdateOnStart": "true",
+            "index": false,
+            "pool": 0,
+            "vendorFiles": 45,
+            "vendorBytes": 82902410,
+            "mismatches": 0
+          },
+          "run-end": {
+            "utc": "2026-12-30T08:08:39.1686772Z",
+            "tcp443": true,
+            "version": "12,2,0,23196",
+            "files": 2035,
+            "treeBytes": 465585169,
+            "modopsend": "false",
+            "disableGlobalInfoCollect": "1",
+            "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+            "forceUpdateOnStart": "true",
+            "index": false,
+            "pool": 0,
+            "vendorFiles": 45,
+            "vendorBytes": 82902410,
+            "mismatches": 0
+          }
+        },
+        "images": {
+          "external": 3,
+          "candidate": 91,
+          "windowsPath": 210,
+          "printPath": 8
+        },
+        "tokens": {
+          "wps.exe/elevated=0": 15,
+          "splwow64.exe/elevated=0": 1,
+          "et.exe/elevated=0": 9,
+          "wpp.exe/elevated=0": 9
+        },
+        "consentStarts": 0,
+        "serviceRootDenials": 22,
+        "subjectSCMRorTaskCalls": {
+          "wps.exe/SCMR/64": 15,
+          "wps.exe/SCMR/16": 15,
+          "wps.exe/SCMR/6": 1,
+          "wps.exe/SCMR/0": 30,
+          "wps.exe/SCMR/55": 14,
+          "et.exe/SCMR/64": 17,
+          "et.exe/SCMR/16": 17,
+          "et.exe/SCMR/55": 16,
+          "et.exe/SCMR/0": 34,
+          "et.exe/SCMR/6": 1,
+          "wpp.exe/SCMR/64": 9,
+          "wpp.exe/SCMR/16": 9,
+          "wpp.exe/SCMR/55": 8,
+          "wpp.exe/SCMR/0": 18,
+          "wpp.exe/SCMR/6": 1
+        },
+        "unresolvedWrites": 320,
+        "wireUnattributed": 0,
+        "connections": [
+          {
+            "utc": "2026-12-30T08:01:43.230+00:00",
+            "pid": 5000,
+            "sni": "cloud.wpscdn.com",
+            "serverHello": 1
+          },
+          {
+            "utc": "2026-12-30T08:03:06.935+00:00",
+            "pid": 7724,
+            "sni": "api-academy.wps.com",
+            "serverHello": 1
+          }
+        ],
+        "updaterEvents": [
+          {
+            "utc": "2026-12-30T08:07:52.646+00:00",
+            "pid": 5000,
+            "kind": "lookup",
+            "id": 12,
+            "name": "wpsupdate.exe",
+            "status": null
+          },
+          {
+            "utc": "2026-12-30T08:07:52.646+00:00",
+            "pid": 5000,
+            "kind": "lookup",
+            "id": 12,
+            "name": "updateself.exe",
+            "status": null
+          },
+          {
+            "utc": "2026-12-30T08:07:52.646+00:00",
+            "pid": 5000,
+            "kind": "registry",
+            "id": 5,
+            "name": "ForceUpdateOnStart",
+            "status": "0x0"
+          }
+        ],
+        "modulesByM25Digest": {
+          "office6/addons/kappmgr/kappmgr.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kccsdk/kccsdk.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kcloudfiledialog/kcloudfiledialog.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kdcsdk/kdcsdk.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kgdpragreement/kgdpragreement.dll": [
+            "wps.exe"
+          ],
+          "office6/addons/knetwork/knetwork.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kpluginconfigcenter/kpluginconfigcenter.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kprivilegeresource/kprivilegeresource.dll": [
+            "wps.exe"
+          ],
+          "office6/addons/kpromeworkarea/kpromeworkarea.dll": [
+            "wps.exe"
+          ],
+          "office6/addons/kqingdlg/kqingdlg.dll": [
+            "wps.exe"
+          ],
+          "office6/addons/krecentfile/krecentfile.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/ksandbox/ksandbox.dll": [
+            "et.exe",
+            "wps.exe"
+          ],
+          "office6/addons/ktouchpad/ktouchpad.dll": [
+            "et.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kwpscloudskin/kwpscloudskin.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/aeocenter.dll": [
+            "wpp.exe"
+          ],
+          "office6/auth.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/et.exe": [
+            "et.exe"
+          ],
+          "office6/etapi.dll": [
+            "et.exe"
+          ],
+          "office6/etcore.dll": [
+            "et.exe"
+          ],
+          "office6/etmain.dll": [
+            "et.exe"
+          ],
+          "office6/excelrw.dll": [
+            "et.exe"
+          ],
+          "office6/griddrawer.dll": [
+            "wps.exe"
+          ],
+          "office6/kaccountsdk.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kbase.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kbaseconfigcenter.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kccservice.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kdesign.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kdownload.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kimalloc.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kinfosdk.dll": [
+            "wps.exe"
+          ],
+          "office6/kprint.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kprometheus.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/krpt.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/krt.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kshell.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/ksoapi.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/ksolite.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/ksolog.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/ksouil.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/libcrypto-kso-1_1.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/libcurl.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/libssl-kso-1_1.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/mediaplayer.dll": [
+            "wpp.exe"
+          ],
+          "office6/msvcp140.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/msvcp140_codecvt_ids.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/player.dll": [
+            "wpp.exe"
+          ],
+          "office6/pptreader.dll": [
+            "wpp.exe"
+          ],
+          "office6/pptwriter.dll": [
+            "wpp.exe"
+          ],
+          "office6/pptxrw.dll": [
+            "wpp.exe"
+          ],
+          "office6/qingipc.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qpdfpaint.dll": [
+            "wps.exe"
+          ],
+          "office6/qt/plugins/iconengines/qsvgicon.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qgif.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qheif.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qicns.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qico.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qjpeg.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qsvg.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qtiff.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qwbmp.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qwdp.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qwebp.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/platforms/qdirect2d.dll": [
+            "wpp.exe"
+          ],
+          "office6/qt/plugins/platforms/qwindows.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/printsupport/windowsprintersupport.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/styles/qwindowsvistastyle.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5concurrentkso.dll": [
+            "wpp.exe"
+          ],
+          "office6/qt5corekso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5guikso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5networkkso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5printsupportkso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5svgkso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5widgetskso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5winextraskso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5xmlkso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/txtrw.dll": [
+            "wps.exe"
+          ],
+          "office6/vcruntime140.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/wordml12w.dll": [
+            "wps.exe"
+          ],
+          "office6/wpp.exe": [
+            "wpp.exe"
+          ],
+          "office6/wppapi.dll": [
+            "wpp.exe"
+          ],
+          "office6/wppcore.dll": [
+            "wpp.exe"
+          ],
+          "office6/wppmain.dll": [
+            "wpp.exe"
+          ],
+          "office6/wps.exe": [
+            "wps.exe"
+          ],
+          "office6/wpsapi.dll": [
+            "wps.exe"
+          ],
+          "office6/wpsapiex.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/wpscore.dll": [
+            "wps.exe"
+          ],
+          "office6/wpsio.dll": [
+            "wps.exe"
+          ],
+          "office6/wpsmain.dll": [
+            "wps.exe"
+          ],
+          "office6/wpsuil.dll": [
+            "wps.exe"
+          ],
+          "office6/xlsxrw.dll": [
+            "et.exe"
+          ]
+        }
+      },
+      "again28": {
+        "etlSha256": "7773DF2A21CEBCA55EE7B10751D114DBECA6695FA472E55F7FC2BC8F911ED52C",
+        "pcapSha256": "EF79D4C6E3178760A865230D19A3AA7F4EF5DBCD0D247E9E07D28E08BE8CC1F8",
+        "probesMatched": true,
+        "eventsLost": 0,
+        "buffersLost": 0,
+        "checkpoints": {
+          "run-begin": {
+            "utc": "2026-12-30T08:09:46.8661607Z",
+            "tcp443": true,
+            "version": "12,2,0,23196",
+            "files": 2035,
+            "treeBytes": 465585169,
+            "modopsend": "false",
+            "disableGlobalInfoCollect": "1",
+            "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+            "forceUpdateOnStart": "true",
+            "index": false,
+            "pool": 0,
+            "vendorFiles": 45,
+            "vendorBytes": 82902410,
+            "mismatches": 0
+          },
+          "closed-snapshot": {
+            "utc": "2026-12-30T08:10:40.6447564Z",
+            "tcp443": null,
+            "version": "12,2,0,23196",
+            "files": 2035,
+            "treeBytes": 465585169,
+            "modopsend": "false",
+            "disableGlobalInfoCollect": "1",
+            "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+            "forceUpdateOnStart": null,
+            "index": false,
+            "pool": 0,
+            "vendorFiles": 51,
+            "vendorBytes": 83215296,
+            "mismatches": 0
+          },
+          "run-end": {
+            "utc": "2026-12-30T08:11:14.8630526Z",
+            "tcp443": true,
+            "version": "12,2,0,23196",
+            "files": 2035,
+            "treeBytes": 465585169,
+            "modopsend": "false",
+            "disableGlobalInfoCollect": "1",
+            "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+            "forceUpdateOnStart": null,
+            "index": false,
+            "pool": 0,
+            "vendorFiles": 51,
+            "vendorBytes": 83215296,
+            "mismatches": 0
+          }
+        },
+        "images": {
+          "candidate": 66,
+          "windowsPath": 99
+        },
+        "tokens": {
+          "wps.exe/elevated=0": 4,
+          "et.exe/elevated=0": 2,
+          "wpp.exe/elevated=0": 2
+        },
+        "consentStarts": 0,
+        "serviceRootDenials": 8,
+        "subjectSCMRorTaskCalls": {},
+        "unresolvedWrites": 29,
+        "wireUnattributed": 0,
+        "connections": [],
+        "updaterEvents": [
+          {
+            "utc": "2026-12-30T08:10:14.528+00:00",
+            "pid": 8308,
+            "kind": "lookup",
+            "id": 12,
+            "name": "wpsupdate.exe",
+            "status": null
+          },
+          {
+            "utc": "2026-12-30T08:10:14.528+00:00",
+            "pid": 8308,
+            "kind": "openResult",
+            "id": 24,
+            "name": "wpsupdate.exe",
+            "status": "0xc0000034"
+          },
+          {
+            "utc": "2026-12-30T08:10:14.528+00:00",
+            "pid": 8308,
+            "kind": "lookup",
+            "id": 12,
+            "name": "updateself.exe",
+            "status": null
+          },
+          {
+            "utc": "2026-12-30T08:10:14.528+00:00",
+            "pid": 8308,
+            "kind": "openResult",
+            "id": 24,
+            "name": "updateself.exe",
+            "status": "0xc0000034"
+          },
+          {
+            "utc": "2026-12-30T08:10:14.528+00:00",
+            "pid": 8308,
+            "kind": "registry",
+            "id": 6,
+            "name": "ForceUpdateOnStart",
+            "status": "0x0"
+          },
+          {
+            "utc": "2026-12-30T08:10:30.783+00:00",
+            "pid": 8308,
+            "kind": "lookup",
+            "id": 12,
+            "name": "wpsupdate.exe",
+            "status": null
+          },
+          {
+            "utc": "2026-12-30T08:10:30.783+00:00",
+            "pid": 8308,
+            "kind": "openResult",
+            "id": 24,
+            "name": "wpsupdate.exe",
+            "status": "0xc0000034"
+          },
+          {
+            "utc": "2026-12-30T08:10:30.783+00:00",
+            "pid": 8308,
+            "kind": "lookup",
+            "id": 12,
+            "name": "updateself.exe",
+            "status": null
+          },
+          {
+            "utc": "2026-12-30T08:10:30.783+00:00",
+            "pid": 8308,
+            "kind": "openResult",
+            "id": 24,
+            "name": "updateself.exe",
+            "status": "0xc0000034"
+          }
+        ],
+        "modulesByM25Digest": {
+          "office6/addons/kappmgr/kappmgr.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kccsdk/kccsdk.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kdcsdk/kdcsdk.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kgdpragreement/kgdpragreement.dll": [
+            "wps.exe"
+          ],
+          "office6/addons/knetwork/knetwork.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kpluginconfigcenter/kpluginconfigcenter.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/addons/kprivilegeresource/kprivilegeresource.dll": [
+            "wps.exe"
+          ],
+          "office6/addons/kpromeworkarea/kpromeworkarea.dll": [
+            "wps.exe"
+          ],
+          "office6/addons/kqingdlg/kqingdlg.dll": [
+            "wps.exe"
+          ],
+          "office6/addons/ktouchpad/ktouchpad.dll": [
+            "et.exe",
+            "wps.exe"
+          ],
+          "office6/auth.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/et.exe": [
+            "et.exe"
+          ],
+          "office6/etapi.dll": [
+            "et.exe"
+          ],
+          "office6/etcore.dll": [
+            "et.exe"
+          ],
+          "office6/etmain.dll": [
+            "et.exe"
+          ],
+          "office6/griddrawer.dll": [
+            "wps.exe"
+          ],
+          "office6/kaccountsdk.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kbase.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kbaseconfigcenter.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kccservice.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kdesign.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kdownload.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kimalloc.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kprometheus.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/krpt.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/krt.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kshell.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/kso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/ksoapi.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/ksolite.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/ksolog.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/ksouil.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/libcrypto-kso-1_1.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/libcurl.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/libssl-kso-1_1.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/mediaplayer.dll": [
+            "wpp.exe"
+          ],
+          "office6/msvcp140.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/msvcp140_codecvt_ids.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/pptxrw.dll": [
+            "wpp.exe"
+          ],
+          "office6/qingipc.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/iconengines/qsvgicon.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qico.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/imageformats/qsvg.dll": [
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/platforms/qdirect2d.dll": [
+            "wpp.exe"
+          ],
+          "office6/qt/plugins/platforms/qwindows.dll": [
+            "et.exe",
+            "wps.exe"
+          ],
+          "office6/qt/plugins/styles/qwindowsvistastyle.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5corekso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5guikso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5networkkso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5svgkso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5widgetskso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5winextraskso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/qt5xmlkso.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/vcruntime140.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/wpp.exe": [
+            "wpp.exe"
+          ],
+          "office6/wppapi.dll": [
+            "wpp.exe"
+          ],
+          "office6/wppcore.dll": [
+            "wpp.exe"
+          ],
+          "office6/wppmain.dll": [
+            "wpp.exe"
+          ],
+          "office6/wps.exe": [
+            "wps.exe"
+          ],
+          "office6/wpsapi.dll": [
+            "wps.exe"
+          ],
+          "office6/wpsapiex.dll": [
+            "et.exe",
+            "wpp.exe",
+            "wps.exe"
+          ],
+          "office6/wpscore.dll": [
+            "wps.exe"
+          ],
+          "office6/wpsio.dll": [
+            "wps.exe"
+          ],
+          "office6/wpsmain.dll": [
+            "wps.exe"
+          ],
+          "office6/wpsuil.dll": [
+            "wps.exe"
+          ],
+          "office6/xlsxrw.dll": [
+            "et.exe"
+          ]
+        }
+      }
+    }
   }
 }

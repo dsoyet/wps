@@ -1,0 +1,148 @@
+{
+  "profile": "portable-pinned-v2",
+  "guest": "protect28",
+  "manifestSha256": "0099045CD6CAACB0ECB2E7223DE6BD31D07879400CBD5C7061A5F14F4A780E7A",
+  "etlSha256": "E41E82BF1491F8E669C3E552B7070A00E0B6AE2A6E7AD5405D0D8B1B365E3DC4",
+  "pcapSha256": "440B581F76FC16334279821DBB322058351AE7AB6AB0C5816C9BA6F5E159F60E",
+  "permissions": {
+    "allOwnedByAdministrators": 2402,
+    "folders": 361,
+    "files": 2041,
+    "reparsePoints": 0,
+    "reads": 14,
+    "deniedAccessRequests": 105,
+    "deniedParentDeleteChild": 2,
+    "deniedFixtureMutations": 7,
+    "virtualStoreRefusalExit": 1
+  },
+  "checks": {
+    "W02": "PASS",
+    "E01": "PASS",
+    "E02": "PASS",
+    "P01-pptx": "PASS",
+    "R01-writer": "PASS",
+    "R01-sheet": "PASS",
+    "R01-slides": "PASS",
+    "R02": "PASS",
+    "restore": "PASS"
+  },
+  "restoredPptxSha256": "1359593A2F2F5E096BFC5760C7E3AAFB34641CC01390724CAB4254F05C0D3381",
+  "snapshots": {
+    "run-begin": {
+      "utc": "2026-12-30T08:02:43.0565863Z",
+      "tcp443": true,
+      "files": 2035,
+      "treeBytes": 465585169,
+      "vendorFiles": 0,
+      "vendorBytes": 0,
+      "pool": 0,
+      "index": false,
+      "modopsend": null,
+      "disableGlobalInfoCollect": null,
+      "forBiddenHost": null,
+      "differences": 0,
+      "wpsProcesses": 0
+    },
+    "live-snapshot": {
+      "utc": "2026-12-30T08:06:08.8688044Z",
+      "tcp443": null,
+      "files": 2035,
+      "treeBytes": 465585169,
+      "vendorFiles": 26,
+      "vendorBytes": 41434252,
+      "pool": 0,
+      "index": false,
+      "modopsend": "false",
+      "disableGlobalInfoCollect": "1",
+      "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+      "differences": 0,
+      "wpsProcesses": 4
+    },
+    "closed-snapshot": {
+      "utc": "2026-12-30T08:07:16.5525040Z",
+      "tcp443": null,
+      "files": 2035,
+      "treeBytes": 465585169,
+      "vendorFiles": 32,
+      "vendorBytes": 82140033,
+      "pool": 0,
+      "index": false,
+      "modopsend": "false",
+      "disableGlobalInfoCollect": "1",
+      "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+      "differences": 0,
+      "wpsProcesses": 0
+    },
+    "run-end": {
+      "utc": "2026-12-30T08:09:19.6337616Z",
+      "tcp443": true,
+      "files": 2035,
+      "treeBytes": 465585169,
+      "vendorFiles": 38,
+      "vendorBytes": 82494902,
+      "pool": 0,
+      "index": false,
+      "modopsend": "false",
+      "disableGlobalInfoCollect": "1",
+      "forBiddenHost": "ksomisc;wps;et;wpp;wpsoffice;wpscenter;pdf;wpspdf",
+      "differences": 0,
+      "wpsProcesses": 0
+    }
+  },
+  "probesMatched": true,
+  "lost": [
+    0,
+    0
+  ],
+  "modules": {
+    "external": 3,
+    "candidate": 88,
+    "windowsPath": 210,
+    "printPath": 8
+  },
+  "tokens": {
+    "wps.exe/elevated=0": 12,
+    "splwow64.exe/elevated=0": 1,
+    "et.exe/elevated=0": 6,
+    "wpp.exe/elevated=0": 6
+  },
+  "consentStarts": 0,
+  "servicesRootDenied": 22,
+  "rpc": {
+    "wps.exe/SCMR/64": 15,
+    "wps.exe/SCMR/16": 15,
+    "wps.exe/SCMR/6": 1,
+    "wps.exe/SCMR/0": 30,
+    "wps.exe/SCMR/55": 14,
+    "et.exe/SCMR/64": 17,
+    "et.exe/SCMR/16": 17,
+    "et.exe/SCMR/55": 16,
+    "et.exe/SCMR/0": 34,
+    "et.exe/SCMR/6": 1,
+    "wpp.exe/SCMR/64": 9,
+    "wpp.exe/SCMR/16": 9,
+    "wpp.exe/SCMR/55": 8,
+    "wpp.exe/SCMR/0": 18,
+    "wpp.exe/SCMR/6": 1
+  },
+  "triggerOnExit": [
+    "requested",
+    "absent"
+  ],
+  "unresolvedWrites": 153,
+  "unmatchedFlows": 0,
+  "flows": [
+    {
+      "utc": "2026-12-30T08:03:14.337+00:00",
+      "pid": "1348",
+      "sni": "cloud.wpscdn.com",
+      "serverHello": 1
+    },
+    {
+      "utc": "2026-12-30T08:05:18.897+00:00",
+      "pid": "7412",
+      "sni": "api-academy.wps.com",
+      "serverHello": 1
+    }
+  ]
+}

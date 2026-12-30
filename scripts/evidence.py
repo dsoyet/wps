@@ -61,7 +61,8 @@ begin = read(next(root.glob("*-begin.json")))
 end = read(next(root.glob("*-end.json")))
 candidate = begin["candidate"].rstrip("\\") + "\\"
 vendor = re.compile(
-    re.escape(candidate) + r"|kingsoft|wpscloud|wpsexternal|wpswake|wpsupdate|wpscenter|\\(wps|et|wpp)\.exe",
+    re.escape(candidate) + r"|kingsoft|wpscloud|wpsexternal|wpswake|wpsupdate|wpscenter|"
+    r"\\(wps|et|wpp|updateself|ksomisc|kwinappinstaller|ksolaunch|kversionswitchdaemon|wpsoffice)\.exe",
     re.IGNORECASE,
 )
 actions = Counter()
@@ -77,13 +78,16 @@ service_events = []
 task_events = []
 rpc_calls = Counter()
 rpc_subjects = Counter()
+tokens = Counter()
+consent = []
 root_denials = []
 pending = defaultdict(list)
 mutations = []
 first_start = None
 lookups = Counter()
 watch = re.compile(
-    r"wpsupdate|forceupdateonstart|updatemode|versionswitch|ksolaunch|wpscenter|repair|plgindex|"
+    r"wpsupdate|updateself|forceupdateonstart|updatemode|versionswitch|ksolaunch|wpscenter|"
+    r"ksomisc|wpsoffice\.exe|kwinappinstaller|kuninstallui|repair|plgindex|"
     r"\\pool(\\|$)|\\update|\\diffbase|klearningtips",
     re.IGNORECASE,
 )
@@ -91,6 +95,11 @@ code = re.compile(r"\.(exe|dll|sys|ocx|com|cab|zip|msi|vbs|js|ps1|cmd|bat)$", re
 service = re.compile(r"\\services(\\|$)", re.IGNORECASE)
 for row in rows("events.csv"):
     kind, target = row["kind"], row["detail"]
+    if kind == "token":
+        if row["subject"]:
+            tokens[row["subject"] + "/elevated=" + row["status"]] += 1
+        if target.lower().endswith(r"\consent.exe"):
+            consent.append(row)
     when = float(row["utcSeconds"])
     if (
         kind == "tcp"
@@ -139,7 +148,7 @@ for row in rows("events.csv"):
             for denied in pending.pop(thread, []):
                 denied["nextServiceKey"] = target
                 denied["delayMs"] = round(1000 * (when - float(denied["utcSeconds"])), 3)
-    if kind in ("lookup", "registry") and watch.search(target):
+    if kind in ("lookup", "openResult", "registry") and watch.search(target):
         lookups[" ".join((kind, row["id"], row["status"], target))] += 1
     if kind == "module":
         modules[row["subject"]].add(target)
@@ -193,7 +202,9 @@ if args.pinned:
     digest = hashlib.sha256(data).hexdigest().upper()
     guard = Path(__file__).with_name("verify-portable.ps1").read_text()
     if not re.search(rf"^\s*manifest='{digest}'$", guard, re.MULTILINE):
-        raise ValueError("Expected the manifest pinned by verify-portable.ps1")
+        profile = read(Path(__file__).resolve().parents[1] / "profiles/portable-pinned-v2.json")
+        if digest != profile["runtimeSha256"]:
+            raise ValueError("Expected a trusted M25 or M28 manifest")
     for name, size, sha in csv.reader(data.decode().splitlines(), delimiter="\t"):
         manifest[candidate + name] = size, sha
 snapshots = {}
@@ -371,12 +382,15 @@ audit = {
     "tasks": task_events,
     "rpcCalls": rpc_calls,
     "subjectCalls": rpc_subjects,
+    "tokens": tokens,
+    "consent": consent,
 }
 (root / "audit.json").write_text(json.dumps(audit, indent=2))
 with (root / "audit.md").open("w", encoding="utf-8") as out:
     print("# Version and background observations\n", file=out)
     print(
-        f"Manifest SHA256 = {digest or 'not supplied'}. Distinct module paths = {dict(categories)}.\n",
+        f"Manifest SHA256 = {digest or 'not supplied'}. Distinct module paths = {dict(categories)}.\n"
+        f"Process tokens = {dict(tokens)}. System-wide consent.exe starts = {len(consent)}.\n",
         file=out,
     )
     for label, diff in differences.items():

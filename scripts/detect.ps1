@@ -5,12 +5,14 @@ param(
  [Parameter(Mandatory)][string]$Output,
  [Parameter(Mandatory)][string]$User,
  [ValidatePattern('^[a-z0-9-]+$')][string]$Label='run',
- [switch]$Attach
+ [switch]$Attach,
+ [switch]$FileStatus
 )
 $ErrorActionPreference='Stop'
 if ($env:COMPUTERNAME -ne 'WPS-LAB' -or !(Test-Path C:\Lab\lab.pub)) {throw 'Wrong guest'}
 if ($Candidate -notmatch '^[A-Za-z]:\\' -or $Output -notmatch '^[A-Za-z]:\\') {throw 'Expected absolute local paths'}
 if ($Attach -and $Phase -ne 'begin') {throw 'Attach is for a prestarted trace at begin'}
+if ($FileStatus -and ($Attach -or $Phase -ne 'begin')) {throw 'Use FileStatus when starting a new trace'}
 $sid=(Get-LocalUser -Name $User).SID.Value
 $hive="Registry::HKEY_USERS\$sid"
 if (!(Test-Path $hive)) {throw 'Sign in the test user first'}
@@ -34,7 +36,7 @@ if ($Phase -eq 'begin' -and $Attach) {
     New-Item -ItemType Directory $dir | Out-Null
     @(
         'Microsoft-Windows-Kernel-Process 0x50'
-        'Microsoft-Windows-Kernel-File 0x1e90'
+        $(if ($FileStatus) {'Microsoft-Windows-Kernel-File 0x1ed0'} else {'Microsoft-Windows-Kernel-File 0x1e90'})
         'Microsoft-Windows-Kernel-Registry 0x7300'
         'Microsoft-Windows-Kernel-Network'
         'Microsoft-Windows-Winsock-AFD'
@@ -57,11 +59,13 @@ $cv=Get-ItemProperty 'HKLM:\Software\Microsoft\Windows NT\CurrentVersion'
 $office="$hive\Software\Kingsoft\Office\6.0"
 $common=Get-ItemProperty "$office\Common" -ErrorAction SilentlyContinue
 $plugins=Get-ItemProperty "$office\plugins\kpluginmgr" -ErrorAction SilentlyContinue
+$update=Get-ItemProperty "$office\Common\updateinfo" -ErrorAction SilentlyContinue
 $version=(Get-Item "$Candidate\office6\wps.exe" -ErrorAction SilentlyContinue).VersionInfo.FileVersion
 [ordered]@{
     utc=$now.ToString('o'); build="$($cv.CurrentBuild).$($cv.UBR)"; user=$User
     adminMember=($sid -in (Get-LocalGroupMember -SID S-1-5-32-544).SID.Value)
     observer=$PID; tcp443=$probe; candidate=$Candidate; version=$version
+    forceUpdateOnStart=$update.ForceUpdateOnStart
     modopsend=$common.modopsend; disableGlobalInfoCollect=$common.disableGlobalInfoCollect
     forBiddenHost=$plugins.forBiddenHost; index=(Test-Path "$office\plugins\plgindex")
     pool=@(Get-ChildItem "$homeDir\AppData\Roaming\Kingsoft\wps\addons\pool" -Force -File -Recurse -ErrorAction SilentlyContinue).Count

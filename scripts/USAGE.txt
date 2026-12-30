@@ -1,0 +1,29 @@
+Unofficial pinned local installation tools for WPS International 12.2.0.23196 x86
+Revision 3. Tested on Windows 11 x64 with WOW64, en-US, build 26300.9457.
+
+WPS is proprietary. Review https://www.wps.com/eula/ before installation.
+Use only where licensed, with permission for local configuration and selection
+of components, including the interface and plugin registration changes. Obtain
+written permission where required. No rights to WPS are granted here. Do not
+redistribute the locally generated application. No vendor program is included
+in the public tools archive. The original Windows installer comes from WPS.
+
+Use an isolated standard account with no other WPS installation or plugin pool.
+Run wps.cmd, et.cmd or wpp.cmd (Scoop commands wps, et, wpp). Optionally pass
+one quoted local Word, Excel or PowerPoint document. First run initializes
+three local preferences on a clean profile. Complete the real vendor prompts.
+Do not launch Suite executables directly. The independent Guard checks hashes,
+paths and user settings before launch. It exits after starting the editor.
+"requested" reports a real update request. Network connections and update
+probes remain possible. No runtime interception or read-only ACL is installed.
+The user can change both tools and application. Validate the downloaded tool
+archive separately. This fixed version receives no automatic security updates.
+
+On refusal, run the command from a console for details. Preserve your documents
+and backups, close all editors normally, investigate the conflict and rebuild
+from verified inputs in a clean environment. Do not approve unknown hashes.
+With Scoop use "scoop uninstall wps" then "scoop install dev/wps". User files,
+HKCU settings and AppData remain. Do not delete shared Kingsoft folders.
+Manual installation with valid authorization: extract tools to an empty local
+folder. In 64-bit Windows PowerShell there, run (adjust paths):
+.\expand-suite.ps1 -Installer C:\Input\WPSOffice_23196.exe -Manifest .\Guard\23196.tsv -Suite .\Suite -SevenZip C:\Tools\7z.exe

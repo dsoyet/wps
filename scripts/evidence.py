@@ -213,9 +213,9 @@ if args.pinned:
     digest = hashlib.sha256(data).hexdigest().upper()
     guard = Path(__file__).with_name("verify-portable.ps1").read_text()
     if not re.search(rf"^\s*manifest='{digest}'$", guard, re.MULTILINE):
-        profile = read(Path(__file__).resolve().parents[1] / "profiles/portable-pinned-v2.json")
-        if digest != profile["runtimeSha256"]:
-            raise ValueError("Expected a trusted M25 or M28 manifest")
+        profiles = Path(__file__).resolve().parents[1] / "profiles"
+        if digest not in {read(profiles / f"portable-pinned-v{v}.json")["runtimeSha256"] for v in (2, 3)}:
+            raise ValueError("Expected a trusted M25, M28 or M31 manifest")
     for name, size, sha in csv.reader(data.decode().splitlines(), delimiter="\t"):
         manifest[candidate + name] = size, sha
 snapshots = {}

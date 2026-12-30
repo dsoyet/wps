@@ -52,3 +52,7 @@ tasks:
         msg: Trusted v2 entry missing or changed
     cmds:
       - pwsh -NoProfile -File dist/guard-v2/start-pinned.ps1 {{.CLI_ARGS}}
+  release:
+    desc: Build the private pinned v3 archive and the separate public tools
+    cmds:
+      - uv run --no-project python scripts/release.py {{.CLI_ARGS}}

@@ -83,11 +83,17 @@ consent = []
 root_denials = []
 pending = defaultdict(list)
 mutations = []
+settings_events = []
+file_activity = defaultdict(list)
+key_setting = re.compile(
+    r"\\(forbiddenhost|disableglobalinfocollect|modopsend|forceupdateonstart)$|\\plgindex(\\|$)", re.I
+)
 first_start = None
 lookups = Counter()
 watch = re.compile(
     r"wpsupdate|updateself|forceupdateonstart|updatemode|versionswitch|ksolaunch|wpscenter|"
     r"ksomisc|wpsoffice\.exe|kwinappinstaller|kuninstallui|repair|plgindex|"
+    r"forbiddenhost|disableglobalinfocollect|modopsend|kccsdkbak|updatepath|\.ini$|"
     r"\\pool(\\|$)|\\update|\\diffbase|klearningtips",
     re.IGNORECASE,
 )
@@ -95,6 +101,11 @@ code = re.compile(r"\.(exe|dll|sys|ocx|com|cab|zip|msi|vbs|js|ps1|cmd|bat)$", re
 service = re.compile(r"\\services(\\|$)", re.IGNORECASE)
 for row in rows("events.csv"):
     kind, target = row["kind"], row["detail"]
+    if kind == "registry" and key_setting.search(target):
+        settings_events.append(row)
+    if kind in ("create", "delete", "rename", "setlink", "write") and target != "?":
+        if row["subject"] or vendor.search(target):
+            file_activity[target.lower()].append(row)
     if kind == "token":
         if row["subject"]:
             tokens[row["subject"] + "/elevated=" + row["status"]] += 1
@@ -208,6 +219,8 @@ if args.pinned:
     for name, size, sha in csv.reader(data.decode().splitlines(), delimiter="\t"):
         manifest[candidate + name] = size, sha
 snapshots = {}
+inventory = {}
+live = defaultdict(dict)
 differences = {}
 baseline = None
 external = False
@@ -217,6 +230,16 @@ for path in sorted(root.glob("*.json")):
     info = read(path)
     phase = path.stem
     files = list(rows(phase + "-files.csv"))
+    inventory[phase] = {
+        r["Path"].lower(): [r["Bytes"], r["SHA256"], r["Version"]]
+        for r in files
+        if r["Path"].lower().startswith(candidate.lower()) or vendor.search(r["Path"]) or code.search(r["Path"])
+    }
+    if (root / (phase + "-images.csv")).exists():
+        for sample in rows(phase + "-images.csv"):
+            # A 32-bit observer can see redirected System32 names. Never join those to x64 disk hashes.
+            if not re.match(r"c:\\windows\\(system32|syswow64|winsxs|fonts)\\", sample["Path"], re.I):
+                live[sample["Path"].lower()][phase] = sample
     installed = {r["Path"]: r["SHA256"] for r in files if r["Path"].lower().startswith(candidate.lower())}
     if installed or not phase.endswith("-begin"):
         snapshots[phase] = {r["Path"].lower(): r for r in files if r["Path"] in installed}
@@ -367,6 +390,8 @@ for host, paths in modules.items():
             categories[image["class"]] += 1
             images[path] = image
         images[path]["hosts"].append(host)
+        if path in live:
+            images[path]["diskSamples"] = live[path]
 
 audit = {
     "manifest": digest,
@@ -407,5 +432,92 @@ with (root / "audit.md").open("w", encoding="utf-8") as out:
         "Path categories do not establish publishers. Hashes and versions come from disk snapshots, "
         "not memory. Lookups and write candidates require review. RPC transport status cannot establish "
         "application results. Check trace.json for coverage and losses before drawing conclusions.",
+        file=out,
+    )
+
+
+# Private, manual review. Event IDs 30 and 26 can reveal a file missed by every snapshot.
+# A write, rename or delete event alone does not establish that the operation succeeded.
+def scope(path):
+    if path.startswith(candidate.lower()):
+        return "candidate"
+    if code.search(path) or re.search(r"\\(pool|plgindex|startup|update|plugins?)(\\|$)", path):
+        return "externalReview"
+    if "\\kingsoft\\" in path:
+        return "vendorData"
+    return "other"
+
+
+changes = []
+last = None
+for phase in ordered:
+    files = inventory[phase]
+    if last is not None:
+        for path in sorted(last.keys() | files.keys()):
+            old, new = last.get(path), files.get(path)
+            if old == new:
+                continue
+            if not old or not new:
+                kind = "appeared" if new else "disappeared"
+            elif old[1] and new[1] and old[1] != new[1]:
+                kind = "hashChanged"
+            elif old[0] != new[0]:
+                kind = "sizeChanged"
+            else:
+                kind = "metadataOrCoverage"
+            changes.append(dict(phase=phase, path=path, scope=scope(path), kind=kind, before=old, after=new))
+    last = files
+
+transient = []
+activity = {}
+for raw, history in sorted(file_activity.items()):
+    path = raw
+    if volume and path.startswith(volume + "\\"):
+        path = candidate[:2].lower() + path[len(volume) :]
+    created = None
+    for event in history:
+        if event["kind"] == "create":
+            created = event
+        elif event["kind"] == "delete" and created:
+            transient.append(dict(path=path, scope=scope(path), create=created, delete=event))
+            created = None
+    if scope(path) in ("candidate", "externalReview") or path in images or watch.search(path):
+        activity[path] = dict(scope=scope(path), image=images.get(path), events=history)
+
+runtime = {
+    "phases": list(ordered),
+    "fileColumns": ["bytes", "sha256", "version"],
+    "changes": changes,
+    "createDeletePairs": transient,
+    "activity": activity,
+    "settings": settings_events,
+    "images": images,
+    "sampleOnly": {k: v for k, v in live.items() if k not in images},
+    "unresolvedWrites": writes["?"],
+    "externalWithoutHash": {
+        phase: [p for p, value in inventory[phase].items() if not value[1]] for phase in ordered
+    },
+}
+(root / "runtime.json").write_text(json.dumps(runtime, indent=2))
+with (root / "runtime.md").open("w", encoding="utf-8") as out:
+    print("# Runtime review\n", file=out)
+    print(
+        f"Snapshot changes = {len(changes)}. Create/delete pairs = {len(transient)}. "
+        f"Key setting events = {len(settings_events)}. Unmapped writes = {writes['?']}.\n",
+        file=out,
+    )
+    for row in changes:
+        print(f"- {row['phase']} {row['scope']} {row['kind']} {row['path']}", file=out)
+    for row in transient:
+        print(f"- Create/delete {row['scope']} {row['path']}", file=out)
+    for path, item in activity.items():
+        print(f"- Inspect {path} ({len(item['events'])} events, image event = {bool(item['image'])})", file=out)
+    for path, image in images.items():
+        if image["class"] == "external":
+            print(f"- External image {path} in {image['hosts']}, disk samples {image.get('diskSamples')}", file=out)
+    print(
+        "\nSee runtime.json for times, stages and hashes, audit.json for open results and service attempts. "
+        "Samples measure disk at snapshot time only. Unmapped paths, process exits, locked files, "
+        "other volumes and delegated writes can leave gaps. No path category confers trust.",
         file=out,
     )

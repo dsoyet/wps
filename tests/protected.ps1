@@ -1,4 +1,5 @@
 # Non-destructive access tests against a dedicated deployment and harmless sibling fixtures.
+param([ValidateSet('Guard','Guard30')][string]$GuardName='Guard')
 $ErrorActionPreference='Stop'
 if ($env:COMPUTERNAME -ne 'WPS-LAB' -or $env:USERNAME -ne 'Reader' -or
     [Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')) {
@@ -30,8 +31,8 @@ public static class AccessTest {
 $count=0
 $targets=@($base,"$base\Suite","$base\Suite\office6","$base\Suite\office6\startup",
     "$base\Suite\office6\addons","$base\Suite\office6\wps.exe","$base\Suite\office6\kshell.dll",
-    "$base\Guard","$base\Guard\23196.tsv","$base\Guard\verify-portable.ps1","$base\Guard\pinned-state.ps1",
-    "$base\Guard\start-pinned.ps1",$probe,"$probe\test.txt")
+    "$base\$GuardName","$base\$GuardName\23196.tsv","$base\$GuardName\verify-portable.ps1","$base\$GuardName\pinned-state.ps1",
+    "$base\$GuardName\start-pinned.ps1",$probe,"$probe\test.txt")
 foreach ($target in $targets) {
     if ([AccessTest]::Open($target,1)) {throw "Cannot read: $target"}
     $denied=@(2,4,16,256,65536,262144,524288)
@@ -63,7 +64,7 @@ $shadow="$env:LOCALAPPDATA\VirtualStore\Program Files\WPSLab28"
 if (Test-Path -LiteralPath $shadow) {throw "Unexpected existing overlay: $shadow"}
 $null=New-Item -ItemType Directory -Path $shadow -Force
 try {
-    $entry="$base\Guard\start-pinned.ps1"
+    $entry="$base\$GuardName\start-pinned.ps1"
     $argsList="-NoProfile -ExecutionPolicy RemoteSigned -File `"$entry`" -Candidate `"$base\Suite`" -Editor wps"
     $child=Start-Process "$PSHOME\powershell.exe" -ArgumentList $argsList -NoNewWindow -PassThru -Wait -RedirectStandardError C:\Run\negative.log
     if ($child.ExitCode -ne 1 -or (Get-Content C:\Run\negative.log -Raw) -notmatch 'unexpected VirtualStore') {

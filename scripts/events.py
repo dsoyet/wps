@@ -47,6 +47,7 @@ vendor = re.compile(
     re.IGNORECASE,
 )
 pattern = re.compile(
+    r"forbiddenhost|disableglobalinfocollect|modopsend|forceupdateonstart|plgindex|"
     r"kingsoft|wpscloud|wpsexternal|wpswake|wpsupdate|\\services\\|\\run(once)?$|\\taskcache\\", re.IGNORECASE
 )
 
@@ -139,7 +140,7 @@ def decode(r):
                 emit("lookup", name)
                 key = pid, d[:8]
                 pending_open.pop(key, None)
-                if pid in tracked and vendor.search(name):
+                if pid in tracked:
                     pending_open[key] = h.TimeStamp, name
         elif i == 24 and v == 0:
             # Optional OP_END. Report only close-in-time matches in the same process.
@@ -160,9 +161,9 @@ def decode(r):
         name = wide(d, offset)
         if i in (1, 2):
             name += "\\" + wide(d, offset + len(name.encode("utf-16le")) + 2)
+        if i in (5, 6):
+            name += "\\" + wide(d, offset + len(name.encode("utf-16le")) + 2)
         if pid in tracked or pattern.search(name):
-            if i in (5, 6):
-                name += "\\" + wide(d, offset + len(name.encode("utf-16le")) + 2)
             status = hex(number(16 if i in (1, 2) else 8))
             if i == 1:
                 status += "/" + str(number(20))  # disposition, only meaningful on success

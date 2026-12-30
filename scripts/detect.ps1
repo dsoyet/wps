@@ -102,9 +102,44 @@ foreach ($path in $paths) {
     if (!(Test-Path -LiteralPath $path)) {continue}
     Get-ChildItem -LiteralPath $path -File -Force -Recurse -ErrorAction Continue | ForEach-Object {
         $hash=if ($path -eq $Candidate) {(Get-FileHash -LiteralPath $_.FullName).Hash}
+        elseif ($_.FullName -match '\\Kingsoft\\|\.(exe|dll|ocx|com|sys|vbs|js|ps1|cmd|bat|cab|msi|zip)$' -and
+                !($_.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            # Transient files may disappear or be locked between enumeration and hashing.
+            try {(Get-FileHash -LiteralPath $_.FullName -ErrorAction Stop).Hash} catch {$null}
+        }
         [pscustomobject]@{Path=$_.FullName; Bytes=$_.Length; SHA256=$hash; Version=if ($hash -and $_.Extension -in '.exe','.dll') {$_.VersionInfo.FileVersion}; Modified=$_.LastWriteTimeUtc.Ticks}
     } | Export-Csv "$prefix-files.csv" -Append -NoTypeInformation -Encoding UTF8
 }
+# Separate live sampling from ETW image events. A process or module can exit during a scan.
+# Enumerate from a 32-bit process. The 64-bit view alone misses x86 editor DLLs.
+$live=& "$env:SystemRoot\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command {
+    $ProgressPreference="SilentlyContinue"
+    Get-Process -Name wps,et,wpp -ErrorAction SilentlyContinue | ForEach-Object {
+        $process=$_
+        try {
+            foreach ($item in $process.Modules) {
+                [pscustomobject]@{PID=$process.Id; HostName=$process.ProcessName; Path=$item.FileName}
+            }
+        } catch {Write-Warning "Could not enumerate PID $($process.Id)"}
+    }
+    exit 0
+}
+if ($LASTEXITCODE) {throw 'Live module scan failed'}
+# WOW64 may report a redirected System32 path. Keep OS attribution in ETW.
+$live | Where-Object {
+    !$_.Path.StartsWith("$Candidate\",[StringComparison]::OrdinalIgnoreCase) -and
+    $_.Path -notmatch '^C:\\Windows\\(System32|SysWOW64|WinSxS|Fonts)\\'
+} | Group-Object Path | ForEach-Object {
+    $name=$_.Name
+    $hash=$version=$null
+    if ($name -match '^C:\\' -and $name -notmatch ':.*:') {
+        try {
+            $hash=(Get-FileHash -LiteralPath $name).Hash
+            $version=(Get-Item -LiteralPath $name).VersionInfo.FileVersion
+        } catch {Write-Warning "Could not inspect $name"}
+    }
+    [pscustomobject]@{Path=$name; SHA256=$hash; Version=$version; Hosts=($_.Group.HostName | Sort-Object -Unique) -join ','}
+} | Export-Csv "$prefix-images.csv" -NoTypeInformation -Encoding UTF8
 if ($Phase -eq 'end') {
     Invoke-Trace query PortableAudit -ets | Out-File "$dir\session.txt"
     Invoke-Trace stop PortableAudit -ets

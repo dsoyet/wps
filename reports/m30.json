@@ -1,0 +1,447 @@
+{
+  "baseline": "portable-pinned-v2",
+  "stateV3Sha256": "9533C8B586C55347970748BD3D8CC5C9698B8AFEECB18C791E5C43D5381A06B8",
+  "build": "26300.9457",
+  "manifestSha256": "0099045CD6CAACB0ECB2E7223DE6BD31D07879400CBD5C7061A5F14F4A780E7A",
+  "grades": {
+    "V01": "pass-window",
+    "V02": "partial",
+    "V03": "partial",
+    "V04": "pass-window",
+    "V05": "partial",
+    "V06": "inherited-M28-plus-reopen",
+    "V07": "fail-M28",
+    "U01": "partial",
+    "U02": "partial",
+    "U03": "pass-limited",
+    "U04": "pass-window",
+    "U05": "documented"
+  },
+  "configBackupRotation": {
+    "priorSha256": "3A75E27E69C1E5A6101D7914579BEF76A82EBE6579620D6AC9795C42BDC05CD9",
+    "bytes": 65536,
+    "pid": 4408,
+    "utc": "08:25:18.372",
+    "v2Refusals": 2,
+    "v3RotationTest": [
+      "verified",
+      "extra.txt refused",
+      "pool refused",
+      "verified"
+    ]
+  },
+  "roAcl": {
+    "readable": 14,
+    "denied": 105,
+    "parentDeleteDenied": 2,
+    "probeDenied": 7,
+    "virtualStoreRefusalExit": 1
+  },
+  "windows": {
+    "run30": {
+      "etlSha256": "319B34FD35AC8546ADF6D1DDB86A75C8BFC7E5578EF77381680C64A7E3D73343",
+      "pcapSha256": "9AB214CAC43E740C363E8C3A3A07DEBB955129D17F9F785952B987EA36A02D45",
+      "probesMatched": true,
+      "etwLost": 0,
+      "unattributedFlows": 0,
+      "trackedFlows": 0,
+      "afd": 1,
+      "healthySnapshots": 4,
+      "configSha256InOrder": {
+        "autoinputtips\\help.dat": [
+          "7CF5385EC84DA3A1A2B0DE404F7E90ADAC3C7E53A38B3724C3024ECB72A4700B"
+        ],
+        "domain": [
+          "0D33ECB226A09183B835CFF881B9ABD72222BFFDE1D59085E8AE5A6A8595445A"
+        ],
+        "kccsdkbak\\bak\\mdbx.dat": [
+          "3A75E27E69C1E5A6101D7914579BEF76A82EBE6579620D6AC9795C42BDC05CD9",
+          "FCEC07BB611447C9A6B061A64742AB1BB21BE3AFC4940C593484019AB778DEB7"
+        ],
+        "kccsdkbak\\bak~\\mdbx.dat": [
+          "3A75E27E69C1E5A6101D7914579BEF76A82EBE6579620D6AC9795C42BDC05CD9"
+        ]
+      },
+      "forceUpdateOnStart": [
+        "true",
+        null,
+        null,
+        "true"
+      ],
+      "snapshotUTC": [
+        "08:24:50.175",
+        "08:25:26.174",
+        "08:26:41.522",
+        "08:27:42.025"
+      ],
+      "processes": [
+        0,
+        3,
+        4,
+        0
+      ],
+      "tokens": {
+        "wps.exe/elevated=0": 8,
+        "et.exe/elevated=0": 4,
+        "wpp.exe/elevated=0": 4
+      },
+      "lastStopUTC": "08:27:06.343",
+      "waitSeconds": 35.68,
+      "modulePathCounts": {
+        "candidate": 76,
+        "windowsPath": 108,
+        "external": 1
+      },
+      "externalImages": [
+        "mpoav.dll"
+      ],
+      "newExternalCodeOrPoolSnapshots": 0,
+      "transientPairs": {
+        "other": 3,
+        "vendorData": 8,
+        "externalReview": 1
+      },
+      "snapshotChanges": {
+        "vendorData": 36
+      },
+      "missingExternalHashes": [
+        0,
+        6,
+        7,
+        0
+      ],
+      "servicesRootDenied": 16,
+      "taskEvents": 9,
+      "trackedRpc": {},
+      "lookupCount": 13221,
+      "openResults": 13221,
+      "updaterResults": [
+        [
+          "08:25:11.263",
+          8824,
+          "wpsupdate.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:25:11.264",
+          8824,
+          "updateself.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:26:50.691",
+          8824,
+          "wpsupdate.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:26:50.691",
+          8824,
+          "updateself.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:27:06.317",
+          7740,
+          "wpsupdate.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:27:06.318",
+          7740,
+          "updateself.exe",
+          "0xc0000034"
+        ]
+      ],
+      "unresolvedWrites": 59,
+      "denialNextKeys": {
+        "WinSock2": 4,
+        "Tcpip": 12
+      },
+      "keyEvents": [
+        [
+          "08:25:11.264",
+          6,
+          "ForceUpdateOnStart",
+          "0x0"
+        ],
+        [
+          "08:25:11.264",
+          2,
+          "ForceUpdateOnStart",
+          "0xc0000034"
+        ],
+        [
+          "08:27:06.318",
+          5,
+          "ForceUpdateOnStart",
+          "0x0"
+        ]
+      ]
+    },
+    "resume30": {
+      "etlSha256": "E6F058DE713A6B8BB4E4CA65A13D4A75CCE1C86F1BCB5F5E5FE9BF9B0A81213F",
+      "pcapSha256": "8927CDFA02E6922519AA5FD4EBF78F796F3E9C74555971DE48B724CAFA468CBE",
+      "probesMatched": true,
+      "etwLost": 0,
+      "unattributedFlows": 0,
+      "trackedFlows": 0,
+      "afd": 0,
+      "healthySnapshots": 3,
+      "configSha256InOrder": {
+        "autoinputtips\\help.dat": [
+          "7CF5385EC84DA3A1A2B0DE404F7E90ADAC3C7E53A38B3724C3024ECB72A4700B"
+        ],
+        "domain": [
+          "0D33ECB226A09183B835CFF881B9ABD72222BFFDE1D59085E8AE5A6A8595445A"
+        ],
+        "kccsdkbak\\bak\\mdbx.dat": [
+          "FCEC07BB611447C9A6B061A64742AB1BB21BE3AFC4940C593484019AB778DEB7"
+        ],
+        "kccsdkbak\\bak~\\mdbx.dat": [
+          "3A75E27E69C1E5A6101D7914579BEF76A82EBE6579620D6AC9795C42BDC05CD9"
+        ]
+      },
+      "forceUpdateOnStart": [
+        "true",
+        null,
+        null
+      ],
+      "snapshotUTC": [
+        "08:28:47.732",
+        "08:29:30.288",
+        "08:30:27.087"
+      ],
+      "processes": [
+        0,
+        4,
+        0
+      ],
+      "tokens": {
+        "wps.exe/elevated=0": 4,
+        "et.exe/elevated=0": 2,
+        "wpp.exe/elevated=0": 2
+      },
+      "lastStopUTC": "08:29:46.099",
+      "waitSeconds": 40.99,
+      "modulePathCounts": {
+        "candidate": 66,
+        "windowsPath": 104,
+        "external": 1
+      },
+      "externalImages": [
+        "mpoav.dll"
+      ],
+      "newExternalCodeOrPoolSnapshots": 0,
+      "transientPairs": {
+        "other": 1,
+        "vendorData": 4
+      },
+      "snapshotChanges": {
+        "vendorData": 22
+      },
+      "missingExternalHashes": [
+        0,
+        7,
+        0
+      ],
+      "servicesRootDenied": 8,
+      "taskEvents": 13,
+      "trackedRpc": {},
+      "lookupCount": 6282,
+      "openResults": 6282,
+      "updaterResults": [
+        [
+          "08:29:20.660",
+          5160,
+          "wpsupdate.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:29:20.660",
+          5160,
+          "updateself.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:29:46.030",
+          5160,
+          "wpsupdate.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:29:46.031",
+          5160,
+          "updateself.exe",
+          "0xc0000034"
+        ]
+      ],
+      "unresolvedWrites": 30,
+      "denialNextKeys": {
+        "WinSock2": 2,
+        "Tcpip": 6
+      },
+      "keyEvents": [
+        [
+          "08:29:20.661",
+          6,
+          "ForceUpdateOnStart",
+          "0x0"
+        ],
+        [
+          "08:29:20.661",
+          2,
+          "ForceUpdateOnStart",
+          "0xc0000034"
+        ]
+      ]
+    },
+    "ro30": {
+      "etlSha256": "7B52C4554D6E52732ECF7D402A2F152FD0EE8923D2213AF7C1D677AB7219F2B5",
+      "pcapSha256": "7D44CB50080EB6DDB0A6268F3619DFFFAA23F6871AFC555B1365286978C38B27",
+      "probesMatched": true,
+      "etwLost": 0,
+      "unattributedFlows": 0,
+      "trackedFlows": 0,
+      "afd": 1,
+      "healthySnapshots": 3,
+      "configSha256InOrder": {
+        "autoinputtips\\help.dat": [
+          "AC8E13B31081B0824B98E0325A938E122064A3AE37A00C157B098B206D0FC7E7"
+        ],
+        "domain": [
+          "0D33ECB226A09183B835CFF881B9ABD72222BFFDE1D59085E8AE5A6A8595445A"
+        ],
+        "kccsdkbak\\bak\\mdbx.dat": [
+          "971D1B2D9EC0D18C7751B37B5EEF5549A4462D31669D842E62580F3B86BC6A13",
+          "4047D913C234692EBE140395431BCB71742D510E85BE389A8BE7790B582D2EA4"
+        ],
+        "kccsdkbak\\bak~\\mdbx.dat": [
+          "971D1B2D9EC0D18C7751B37B5EEF5549A4462D31669D842E62580F3B86BC6A13"
+        ]
+      },
+      "forceUpdateOnStart": [
+        null,
+        null,
+        null
+      ],
+      "snapshotUTC": [
+        "08:31:17.485",
+        "08:32:05.028",
+        "08:33:03.894"
+      ],
+      "processes": [
+        0,
+        4,
+        0
+      ],
+      "tokens": {
+        "wps.exe/elevated=0": 8,
+        "et.exe/elevated=0": 4,
+        "wpp.exe/elevated=0": 4
+      },
+      "lastStopUTC": "08:32:28.232",
+      "waitSeconds": 35.66,
+      "modulePathCounts": {
+        "candidate": 76,
+        "windowsPath": 107,
+        "external": 1
+      },
+      "externalImages": [
+        "mpoav.dll"
+      ],
+      "newExternalCodeOrPoolSnapshots": 0,
+      "transientPairs": {
+        "other": 3,
+        "vendorData": 7
+      },
+      "snapshotChanges": {
+        "vendorData": 33
+      },
+      "missingExternalHashes": [
+        0,
+        7,
+        0
+      ],
+      "servicesRootDenied": 16,
+      "taskEvents": 6,
+      "trackedRpc": {},
+      "lookupCount": 13396,
+      "openResults": 13396,
+      "updaterResults": [
+        [
+          "08:32:12.115",
+          8244,
+          "wpsupdate.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:32:12.115",
+          8244,
+          "updateself.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:32:19.496",
+          2712,
+          "wpsupdate.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:32:19.496",
+          2712,
+          "updateself.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:32:28.192",
+          2712,
+          "wpsupdate.exe",
+          "0xc0000034"
+        ],
+        [
+          "08:32:28.192",
+          2712,
+          "updateself.exe",
+          "0xc0000034"
+        ]
+      ],
+      "unresolvedWrites": 66,
+      "denialNextKeys": {
+        "WinSock2": 4,
+        "Tcpip": 12
+      },
+      "keyEvents": [
+        [
+          "08:32:12.115",
+          5,
+          "ForceUpdateOnStart",
+          "0x0"
+        ],
+        [
+          "08:32:19.496",
+          6,
+          "ForceUpdateOnStart",
+          "0x0"
+        ],
+        [
+          "08:32:19.496",
+          2,
+          "ForceUpdateOnStart",
+          "0xc0000034"
+        ]
+      ]
+    }
+  },
+  "externalImage": {
+    "name": "Windows Defender/MpOav.dll",
+    "host": "wpp.exe",
+    "version": "4.18.25080.5",
+    "signature": "Microsoft Windows (verified on resume30 and ro30)",
+    "sha256": "A5C15DC932B6C14498EF75D0E0E8C0A9EB34F9B3D22D324A356A5B4511C730BD",
+    "diskSamples": [
+      "run30",
+      "ro30"
+    ]
+  }
+}

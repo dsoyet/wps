@@ -18,4 +18,6 @@ scripts/start-pinned-v2.ps1 text eol=lf
 scripts/pinned-state-v3.ps1 text eol=lf
 scripts/expand-suite.ps1 text eol=lf
 scripts/launch.ps1 text eol=lf
+scripts/launch-v4.ps1 text eol=lf
+scripts/pinned-state-v4.ps1 text eol=lf
 scripts/USAGE.txt text eol=lf

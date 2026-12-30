@@ -53,10 +53,10 @@ tasks:
     cmds:
       - pwsh -NoProfile -File dist/guard-v2/start-pinned.ps1 {{.CLI_ARGS}}
   release:
-    desc: Build the private pinned v3 archive and the separate public tools
+    desc: Build private archive and public tools (pass -- --theme for pinned.5)
     cmds:
       - uv run --no-project python scripts/release.py {{.CLI_ARGS}}
   standalone:
-    desc: Verify pinned.4 and build a private single-ZIP Scoop payload after task release
+    desc: Build a verified private Scoop ZIP after release (use the same --theme flag)
     cmds:
-      - uv run --no-project python -B scripts/standalone.py
+      - uv run --no-project python -B scripts/standalone.py {{.CLI_ARGS}}

@@ -34,6 +34,18 @@ def source(name):
     return (scripts / name).read_bytes().replace(b"\r\n", b"\n")
 
 
+def usage(name, revision):
+    data = source(name)
+    if revision == 5:
+        data = data.replace(b"Revision 4.", b"Revision 5.").replace(b"-pinned.4", b"-pinned.5")
+        data += (
+            b"\nWPS follows the Windows app color mode by default. Only missing WPS skin\n"
+            b"preferences are initialized. Restart all editors if a change is delayed.\n"
+            b"The document and print colors are independent of the editor interface.\n"
+        )
+    return data
+
+
 def tools(p):
     base = profile(p["base"])
     data = checked((root / base["manifest"]).read_bytes().replace(b"\r\n", b"\n"), base["manifestSha256Lf"])
@@ -61,13 +73,14 @@ def tools(p):
     )
     worker = worker.replace(digest(source("pinned-state.ps1")).encode(), p["stateSha256"].encode())
     entry = source("start-pinned-v2.ps1").replace(base["workerSha256"].encode(), p["workerSha256"].encode())
+    state = source("pinned-state-v4.ps1" if p["revision"] == 5 else "pinned-state-v3.ps1")
     files = {
         "Guard/23196.tsv": checked(manifest(), p["runtimeSha256"]),
-        "Guard/pinned-state.ps1": checked(source("pinned-state-v3.ps1"), p["stateSha256"]),
+        "Guard/pinned-state.ps1": checked(state, p["stateSha256"]),
         "Guard/verify-portable.ps1": checked(worker, p["workerSha256"]),
         "Guard/start-pinned.ps1": checked(entry, p["entrySha256"]),
-        "launch.ps1": source("launch.ps1"),
-        "USAGE.txt": source("USAGE.txt"),
+        "launch.ps1": source("launch-v4.ps1" if p["revision"] == 5 else "launch.ps1"),
+        "USAGE.txt": usage("USAGE.txt", p["revision"]),
         "expand-suite.ps1": source("expand-suite.ps1"),
     }
     if (
@@ -103,10 +116,11 @@ def archive(work, name, contents):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--theme", action="store_true", help="Build pinned.5 with native system theme support")
     parser.add_argument("--installer", type=Path, default=dist / "WPSOffice_23196.exe")
     parser.add_argument("--seven-zip", default=shutil.which("7z.exe"))
     args = parser.parse_args()
-    p = profile("portable-pinned-v3")
+    p = profile("portable-pinned-v4" if args.theme else "portable-pinned-v3")
     files, rows = tools(p)
     dist.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dist) as temp:

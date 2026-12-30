@@ -856,3 +856,10 @@ M13 已实测独立 PDF 阅读器加载 pdfmain、pdfuil、pdfcore、pdftransact
 2. 沿用 §20.1 授权门槛。仅在确认相应再分发许可后，在 dsoyet/wps 创建独立 Release，上传完整 ZIP 和 SHA-256，保留历史资产。无法确认时仅保留本地归档，提供限适用许可范围内使用的个人恢复与安装方案。不得向公开仓库提交原厂文件或本机地址。
 3. 取得合法稳定的完整包下载地址后方可切换 dsoyet/dev 的 bucket/wps.json。独立清单只需取得单个 ZIP、校验、解压及注册三个命令 wps、et、wpp 与开始菜单快捷方式，无需原始 EXE、安装期裁剪或额外依赖。不设 checkver 或 autoupdate。支持普通安装及 scoop install wps -g，全局部署后仍由普通用户启动，各自写入 HKCU 和 AppData。
 4. 仅在 CS64 独立 QEMU 客体进行安装和运行实验。核对归档指纹、两种安装、三编辑器启动、保存、退出及卸载。不使用防火墙或外部网络阻断，不修改宿主 WPS 或 Scoop。核对实际发布资产、摘要、清单和安装命令，将两仓库本轮成果推送 main。
+
+## 22. M33 — 原生深色模式与系统主题跟随
+
+1. 针对固定的 WPS International 12.2.0.23196 核实 Light Mode、Dark Mode、Follow System 的原生支持，检查原厂配置、HKCU、皮肤资源和既有裁剪规则。仅在必要时恢复最小资源。
+2. 优先将原生 Follow System 设为默认。若只有原生亮色与深色，则验证能否在守卫通过后于启动时读取 Windows AppsUseLightTheme 并选择相应原生主题。允许下次启动生效，明确实际触发边界。实现不改系统主题，不引入监听服务或自制主题引擎。
+3. 在 CS64 独立 QEMU 客体分别验证 Writer、Spreadsheet、Presentation 的亮色、深色与系统应用模式切换，必要验收覆盖文档排版、打印和 PDF 导出。宿主现有 WPS 与 Scoop 保持不变。
+4. 保留固定版本、完整性守卫、原生锁定设置及 Scoop 普通和全局安装。延续 §20–21 发布权限和历史资产约束，更新发布包、清单和 README，两个仓库提交并推送 main。

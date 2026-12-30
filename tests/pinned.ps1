@@ -1,4 +1,5 @@
 # Disposable WPS-LAB overlay only. Never execute synthetic code.
+param([switch]$V2)
 $ErrorActionPreference='Stop'
 if ($env:COMPUTERNAME -ne 'WPS-LAB' -or $env:USERNAME -ne 'Guard' -or
     !(Test-Path -LiteralPath 'C:\Guard\23196.tsv')) {throw 'Expected dedicated Guard account and test copy'}
@@ -10,6 +11,7 @@ $index="$office\plugins\plgindex"
 $cache="$env:APPDATA\Kingsoft\office6\cache"
 $pool="$env:APPDATA\Kingsoft\wps\addons\pool"
 $png='C:\Suite\office6\StartScreenTile\ksolaunch\logo-small.png'
+if ($V2) {$png='C:\Suite\office6\mui\default\resource\autoshape\sound.png'}
 $extra='C:\Suite\extra-test.txt'
 function Test-Guard([string]$Case,[string]$Expected,[string]$Path='C:\Suite') {
     $params=@('-Candidate',$Path,'-LocalSettings')
@@ -59,6 +61,20 @@ try {
     New-Item 'C:\Checks\linked' -ItemType Junction -Target 'C:\Suite' | Out-Null
     Test-Guard reparse 'Reparse point' 'C:\Checks\linked'
 } finally {[IO.Directory]::Delete('C:\Checks\linked')}
+if ($V2) {
+    $old='HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\ksomisc.exe'
+    if (Test-Path $old) {throw 'Unexpected maintenance registration'}
+    try {
+        New-Item $old -Force | Out-Null
+        Test-Guard maintenance 'ksomisc.exe'
+    } finally {Remove-Item -LiteralPath $old}
+    $resource='C:\Suite\office6\wpsupdate_res.dll'
+    if (Test-Path $resource) {throw 'Unexpected update resource'}
+    try {
+        New-Item $resource -ItemType File | Out-Null
+        Test-Guard restored 'Unexpected file'
+    } finally {[IO.File]::Delete($resource)}
+}
 try {
     New-Item "$common\kdcinfoc\sdkpath" -Force | Out-Null
     Set-ItemProperty "$common\kdcinfoc\sdkpath" path 'C:\Elsewhere\kdcsdk.dll'

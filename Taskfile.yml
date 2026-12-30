@@ -41,3 +41,14 @@ tasks:
         msg: Trusted guard entry missing or changed
     cmds:
       - pwsh -NoProfile -File dist/guard/start-pinned.ps1 {{.CLI_ARGS}}
+  portable-pinned-v2:
+    desc: Build or verify the reduced v2 archive with its independent guard
+    cmds:
+      - pwsh -NoProfile -File scripts/portable.ps1 -PinnedV2 {{.CLI_ARGS}}
+  verify-portable-v2:
+    desc: Verify and optionally launch the v2 candidate
+    preconditions:
+      - sh: pwsh -NoProfile -Command "if ((Get-FileHash -LiteralPath dist/guard-v2/start-pinned.ps1 -ErrorAction Stop).Hash -ne (Get-Content profiles/portable-pinned-v2.json -Raw | ConvertFrom-Json).entrySha256) {exit 1}"
+        msg: Trusted v2 entry missing or changed
+    cmds:
+      - pwsh -NoProfile -File dist/guard-v2/start-pinned.ps1 {{.CLI_ARGS}}

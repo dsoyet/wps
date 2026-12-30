@@ -1,0 +1,33 @@
+{
+  "name": "portable-pinned-v2",
+  "version": "12.2.0.23196",
+  "source": "minimal-local-v2",
+  "manifest": "reports/m19/files.csv",
+  "manifestSha256Lf": "605050208DCE1A19746A18A66666E18DF1B51306C49A8F3FA26700BDE7C1E256",
+  "platform": "Win11",
+  "prefix": "WPS Office\\12.2.0.23196\\",
+  "include": [
+    "office6\\"
+  ],
+  "files": 2035,
+  "bytes": 465585169,
+  "exclude": [
+    "office6\\addons\\klearningtips\\",
+    "office6\\ksolaunch.exe",
+    "office6\\ksomisc.exe",
+    "office6\\kwinappinstaller.exe",
+    "office6\\wpscenter.exe",
+    "office6\\wpsoffice.exe",
+    "office6\\wpsupdate_res.dll",
+    "office6\\ksolaunch.VisualElementsManifest.xml",
+    "office6\\ksomisc.VisualElementsManifest.xml",
+    "office6\\StartScreenTile\\ksolaunch\\",
+    "office6\\StartScreenTile\\ksomisc\\",
+    "office6\\mui\\default\\ksomisc.rcc",
+    "office6\\mui\\en_US\\ksomisc.qm",
+    "office6\\addons\\kuninstallui\\"
+  ],
+  "runtimeSha256": "0099045CD6CAACB0ECB2E7223DE6BD31D07879400CBD5C7061A5F14F4A780E7A",
+  "workerSha256": "EA2AFC1FABD78BDBD8E0752E25CB388FE746AE970B0D8A22D4378E16503AF923",
+  "entrySha256": "B705FBDD5DDF513EB3D809A55C60A13B94D31913054C03E432F2F345C99B0A52"
+}

@@ -1,5 +1,33 @@
 # WPS International 12.2.0.23196 离线实验
 
+## 第十轮　固定版本 12.2.0.23196-pinned.4
+
+**非官方项目，限有权采用本地组件选择和界面配置的用户。** 安装前阅读 [WPS EULA](https://www.wps.com/eula/)，尤其是第 1、2 节的区域、用途、修改及分发限制。涉及修改时须取得适用的书面许可。仓库和 [GitHub Release](https://github.com/dsoyet/wps/releases/tag/v12.2.0.23196-pinned.4) 只提供项目工具、规则和校验材料，不授予 WPS 使用、修改或分发权。请勿上传本地完整归档。
+
+已测 Windows 11 Enterprise x64 26300.9457 en-US、WOW64、64 位 Windows PowerShell 5.1，WPS International x86。使用无其他 WPS 安装及用户插件的独立普通账户。三款编辑器支持本地文档、打印和 Writer PDF 导出。**仍会联网、检查更新并查找用户插件清单。** 固定版也不会自动接收官方安全修复。详见 [交付验收](reports/m31.md)、[固定版本报告](reports/version-lock.md)、[更新链](research/m29.md)、[运行期检测](research/m30.md)。
+
+### Scoop 安装
+
+已加入 [dev bucket](https://github.com/dsoyet/dev/blob/main/bucket/wps.json) 时直接运行 `scoop install wps`。首次添加自定义 bucket 若缺 Git，可先 `scoop install git`。与其他 bucket 的同名清单冲突时用 `scoop install dev/wps`。无需删除现有 bucket。
+
+~~~powershell
+scoop bucket add dev https://github.com/dsoyet/dev
+scoop install wps
+wps
+et "C:\Docs\季度 汇总.xlsx"
+wpp
+~~~
+
+Scoop 负责 7zip 依赖，分别校验工具 ZIP 和 WPS 官方原包。只在本地解包生成 Suite 和分离的 Guard。安装无需 Task、虚拟机、已有 WPS 或管理员。三个命令和开始菜单的 WPS Writer、WPS Spreadsheet、WPS Presentation 均调用守卫。可不带参数或给一个匹配的本地 DOC/DOCX、XLS/XLSX、PPT/PPTX。首次干净启动才初始化三项偏好，隐私和授权流程照常由用户完成。保留 HKCU、AppData、缓存与文档恢复数据。没有 checkver 或 autoupdate。需要冻结本项目后续修订时可自行执行 `scoop hold wps`。
+
+每次启动前校验程序文件和设置。看到 requested 表示 WPS 写过更新请求。直接运行厂商 EXE 可绕过预检。默认安装由当前用户控制，程序、工具可能被同权限进程修改，守卫不拦截运行期代码。可选 [M28 只读实验部署](research/m28.md) 仍独立使用 v2 包和对应工具，Scoop 不改 ACL。请勿跨版本混用清单和工具。
+
+如遇拒绝，从终端运行相应命令查看原因。退出编辑器并备份文档，保留异常证据，排查原有安装、外置插件、版本路径、关键设置和摘要，勿清空用户目录或就地批准新基线。`scoop uninstall wps` 仅卸载 Scoop 管理项，用户数据保留，7zip 单独管理。重装使用同一版本和原路径，已有异常仍会拒绝。回退到旧实验版请在独立干净环境按下文重建，避免已有 SDK 路径冲突。
+
+### 本地构建
+
+从 [固定来源](profiles/installer.json) 获取原包。在可信 Windows 构建机使用 Task、uv、7-Zip 和 Windows PowerShell。执行 `task release -- --installer C:\Input\WPSOffice_23196.exe`。生成器逐项复核并在 dist 下生成完整的 `portable-pinned-v3.zip`（仅本地）与 `wps-tools-12.2.0.23196-pinned.4.zip`（仅工具），各有 SHA-256 文件。完整包解压到新的本地普通目录后使用根部 wps.cmd、et.cmd、wpp.cmd。仅检查时用 64 位 PowerShell 在真实版本目录调用 `Guard\start-pinned.ps1 -Candidate <Suite 绝对路径>`，避免传入 Scoop 的 current 联接。
+
 ## 第九轮　portable-pinned-v2
 
 **固定 23196，适用独立、未装 WPS 的 Win11 普通用户环境。仍有自动更新检查和联网请求。** [验收与限制](reports/m28.md) · [固定版本专项](reports/version-lock.md) · [实际触发链](research/m26.md) · [裁剪矩阵](research/m27.md) · [可选只读保护](research/m28.md)

@@ -1,5 +1,5 @@
 Unofficial pinned local installation tools for WPS International 12.2.0.23196 x86
-Revision 3. Tested on Windows 11 x64 with WOW64, en-US, build 26300.9457.
+Revision 4. Tested on Windows 11 x64 with WOW64, en-US, build 26300.9457.
 
 WPS is proprietary. Review https://www.wps.com/eula/ before installation.
 Use only where licensed, with permission for local configuration and selection

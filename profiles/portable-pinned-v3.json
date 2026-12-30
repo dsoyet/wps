@@ -1,7 +1,7 @@
 {
   "name": "portable-pinned-v3",
   "version": "12.2.0.23196",
-  "revision": 3,
+  "revision": 4,
   "base": "portable-pinned-v2",
   "setup": {
     "path": "office6\\cfgs\\setup.cfg",

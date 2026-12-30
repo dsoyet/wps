@@ -1,10 +1,25 @@
 # WPS International 12.2.0.23196 离线实验
 
-## M33　原生深色模式与系统主题跟随
+## M34　通过 Scoop 安装
+
+本项目为非官方 WPS International x86 固定版，面向 64 位 Windows，已测 Windows 11 x64（WOW64）。安装前请核对 [WPS 许可](https://www.wps.com/eula/)，仅在获得所需许可的范围内使用。全局部署不授予额外使用或再分发权。[原厂来源与摘要](profiles/installer.json) 仅供溯源。
+
+已添加 [dev bucket](https://github.com/dsoyet/dev) 的用户任选一种安装方式。请使用没有其他 WPS 安装或外部插件的独立用户配置。
+
+| 范围 | 安装 | 卸载 |
+| --- | --- | --- |
+| 当前用户 | `scoop install wps` | `scoop uninstall wps` |
+| 全局（管理员终端） | `scoop install wps -g` | `scoop uninstall wps -g` |
+
+[清单](https://github.com/dsoyet/dev/blob/main/bucket/wps.json) 只下载一个 [完整 ZIP](https://github.com/dsoyet/wps/releases/download/v12.2.0.23196-pinned.5/wps-12.2.0.23196-pinned.5.zip)，由 Scoop 校验 [SHA-256](https://github.com/dsoyet/wps/releases/download/v12.2.0.23196-pinned.5/wps-12.2.0.23196-pinned.5.zip.sha256) 后直接解压。无需官方 EXE、安装期裁剪脚本或 7zip 依赖。
+
+两种安装均以普通用户运行 `wps`、`et`、`wpp` 或对应的开始菜单快捷方式。三个入口都先通过完整性守卫。首次使用请完成厂商提示。版本锁定在 pinned.5，未配置 checkver 或 autoupdate。已安装同版本的用户无需更新。需要重新获取时，退出全部编辑器，按原范围卸载后在原路径重装。卸载保留文档、HKCU 和 AppData。
+
+WPS 仍可能联网、检查更新，固定版不会自动接收安全修复。守卫核对固定 SDK 路径、程序树及用户状态，跨目录混装会被拒绝。遇到拒绝时请从终端查看原因，保留文档和异常证据，勿清空用户目录或重设基线。
+
+## 原生深色模式与系统主题跟随
 
 **当前版本为 [12.2.0.23196-pinned.5](https://github.com/dsoyet/wps/releases/tag/v12.2.0.23196-pinned.5)。** Writer、Spreadsheet、Presentation 默认跟随 Windows 的**应用模式**。在 Windows 11「设置 → 个性化 → 颜色」中使用自定义模式时，决定编辑器外观的是「选择默认应用模式」。Windows 桌面模式可以不同。文档页面、单元格和幻灯片仍使用文档自身的颜色。所测系统支持实时切换，若个别窗口延迟，请正常关闭全部编辑器后重开。
-
-安装前核对 [WPS 许可](https://www.wps.com/eula/) 及下文授权边界。已添加 [dev bucket](https://github.com/dsoyet/dev) 的用户执行 `scoop install wps`，全局部署用管理员终端执行 `scoop install wps -g`，使用时均以普通用户运行 `wps`、`et`、`wpp` 或打开开始菜单快捷方式。从公开 pinned.4 升级时，先退出全部编辑器，再执行 `scoop update wps`（全局版加 `-g`）。启动守卫只允许同一 Scoop 应用目录下由 .4 迁移至 .5 的固定 SDK 路径，仍核对版本、完整运行树和用户状态。跨目录混装仍会拒绝。无 checkver、autoupdate 或新增后台服务。WPS 自身的联网和更新检查仍可能发生。
 
 ### 原厂设置与守卫
 
@@ -19,22 +34,24 @@
 
 守卫只接受此分支中的已知层级、字段和取值。Roaming 下的 `Kingsoft\office6\skinsv3` 只放行三个编辑器各自的使用时间 INI，检查路径、长度和时间记录格式。未知皮肤名会拒绝启动。请勿从外部复制皮肤、插件或重设文件基线。
 
-### M33 构建与验收
+### pinned.5 产物与 M33 验收
 
-按下文本地构建条件准备原包，在 dist 中保留 `WPSOffice_23196.exe`，依次运行 `task release -- --theme` 和 `task standalone -- --theme`。省略参数仍可重建 M32。公开 Release 仅含项目工具和摘要，个人完整包仍按 M32 的授权条件本地保存。
+M34 直接发布 M33 已验收的完整包，保留原有工具资产。完整 ZIP 包含 Suite、独立 Guard、三个命令入口、启动脚本、使用说明和预建的空 `office6/startup` 目录。运行树清单 SHA-256 为 `dc93e689b57ca043e47044fe5aff9d8738009e5b32c8fefc716757387a0ed1e0`。
 
 | 产物 | SHA-256 |
 | --- | --- |
 | 公开 wps-tools-12.2.0.23196-pinned.5.zip | `398436e36cecbb5d2174383cac5f994bd0635ca1c17f429a99a8951a3c2e77e3` |
-| 本地 wps-12.2.0.23196-pinned.5.zip | `7a353a1c14524e11a48ea2ad16da126fd73d438af3369d6d6f0a86f7a84ece91` |
+| 完整 wps-12.2.0.23196-pinned.5.zip | `7a353a1c14524e11a48ea2ad16da126fd73d438af3369d6d6f0a86f7a84ece91` |
 
 CS64 独立 Windows 11 x64 客体分别以普通和全局 Scoop 布局验证。两个标准用户会话从相反的应用模式启动，保持 Windows 桌面模式为亮色。三款编辑器均验证了亮色、深色、运行中双向切换及关闭后重开。三路 Microsoft Print to PDF 分别为 2、1、2 页，Writer 原生导出 2 页。相同样本文档的 7 页输出在两种模式下页尺寸及 144 DPI 渲染像素逐页一致。验证了 .4 SDK 路径迁移和异常皮肤名拒绝。未覆盖其他 Windows 版本、高对比度或第三方皮肤。
 
-## M32　固定版本归档与独立 Scoop 分发
+## 历史实验记录
 
-**完整 ZIP 只在本地保留。** [WPS EULA](https://www.wps.com/eula/) 第 2 节限制复制、修改、拆分和再分发。未确认本版本具备相应书面授权，不公开上传原厂文件，不改历史 Release。[公开清单](https://github.com/dsoyet/dev/blob/main/bucket/wps.json) 依然需要官方 EXE、项目工具和 7zip。仅在适用许可或另行授权允许的范围内归档、安装和使用，个人备份或全局部署本身不会扩大许可。
+以下记录描述当时的构建、分发和验收环境。当前安装方式见文首 M34。
 
-持有合法本地归档时，按 [dev 个人清单说明](https://github.com/dsoyet/dev#从个人归档安装) 从可信目录生成本地清单。Scoop 用内置下载器读取一个 ZIP，验证摘要、解压并创建命令及快捷方式。无需官方链接、解包工具或本地裁剪。普通与全局安装任选其一，全局版由管理员部署，启动编辑器仍用普通账户。请勿将归档或含本机路径的清单放入公开 bucket。
+### M32　固定版本归档与独立 Scoop 分发
+
+M32 当时仅在本地保留完整包，公开清单使用官方 EXE、工具包和 7zip。该流程已由 M34 取代。
 
 | 固定输入或输出 | 字节 | SHA-256 |
 | --- | ---: | --- |
@@ -52,23 +69,9 @@ CS64 独立 Windows 11 x64 客体分别以普通和全局 Scoop 布局验证。�
 
 已测 Windows 11 Enterprise x64 26300.9457 en-US、WOW64、64 位 Windows PowerShell 5.1，WPS International x86。使用无其他 WPS 安装及用户插件的独立普通账户。三款编辑器支持本地文档、打印和 Writer PDF 导出。**仍会联网、检查更新并查找用户插件清单。** 固定版也不会自动接收官方安全修复。详见 [交付验收](reports/m31.md)、[固定版本报告](reports/version-lock.md)、[更新链](research/m29.md)、[运行期检测](research/m30.md)。
 
-### Scoop 安装
+### pinned.4 历史安装流程
 
-已加入 [dev bucket](https://github.com/dsoyet/dev/blob/main/bucket/wps.json) 时直接运行 `scoop install wps`。首次添加自定义 bucket 若缺 Git，可先 `scoop install git`。与其他 bucket 的同名清单冲突时用 `scoop install dev/wps`。无需删除现有 bucket。
-
-~~~powershell
-scoop bucket add dev https://github.com/dsoyet/dev
-scoop install wps
-wps
-et "C:\Docs\季度 汇总.xlsx"
-wpp
-~~~
-
-Scoop 负责 7zip 依赖，分别校验工具 ZIP 和 WPS 官方原包。只在本地解包生成 Suite 和分离的 Guard。安装无需 Task、虚拟机、已有 WPS 或管理员。三个命令和开始菜单的 WPS Writer、WPS Spreadsheet、WPS Presentation 均调用守卫。可不带参数或给一个匹配的本地 DOC/DOCX、XLS/XLSX、PPT/PPTX。首次干净启动才初始化三项偏好，隐私和授权流程照常由用户完成。保留 HKCU、AppData、缓存与文档恢复数据。没有 checkver 或 autoupdate。需要冻结本项目后续修订时可自行执行 `scoop hold wps`。
-
-每次启动前校验程序文件和设置。看到 requested 表示 WPS 写过更新请求。直接运行厂商 EXE 可绕过预检。默认安装由当前用户控制，程序、工具可能被同权限进程修改，守卫不拦截运行期代码。可选 [M28 只读实验部署](research/m28.md) 仍独立使用 v2 包和对应工具，Scoop 不改 ACL。请勿跨版本混用清单和工具。
-
-如遇拒绝，从终端运行相应命令查看原因。退出编辑器并备份文档，保留异常证据，排查原有安装、外置插件、版本路径、关键设置和摘要，勿清空用户目录或就地批准新基线。`scoop uninstall wps` 仅卸载 Scoop 管理项，用户数据保留，7zip 单独管理。重装使用同一版本和原路径，已有异常仍会拒绝。回退到旧实验版请在独立干净环境按下文重建，避免已有 SDK 路径冲突。
+当时的双源安装与本地裁剪流程见 [M31 交付报告](reports/m31.md)。
 
 ### 本地构建
 
